@@ -11,14 +11,14 @@ const BASE_HEADER =
 const EXPECTED: Record<string, string> = {
   overlay: `${BASE}${SECONDARY} bg-chip text-foreground border-none px-2.5 py-1 text-xs rounded-md shadow-sm`,
   "overlay-sm": `${BASE}${SECONDARY} bg-chip text-foreground border-none px-2.5 py-1 text-xs rounded-md shadow-sm`,
-  "stack-lg": `${BASE}${SECONDARY} px-5 py-2.5 text-sm bg-chip/80 text-foreground border-none rounded-md`,
-  "meta-tag": `${BASE}${SECONDARY} bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md whitespace-nowrap`,
-  tag: `${BASE}${SECONDARY} bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md`,
-  "tag-sm": `${BASE}${SECONDARY} bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md`,
-  experience: `${BASE}${SECONDARY} bg-accent text-muted-foreground border-none px-2.5 py-1 text-xs rounded-md`,
-  tech: `${BASE}${SECONDARY} bg-accent text-muted-foreground border-none px-2.5 py-1 text-xs rounded-md`,
-  "filter-active": `${BASE_HEADER} border-transparent hover:bg-secondary/20 px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-secondary text-white`,
-  "filter-inactive": `${BASE_HEADER} border-transparent px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-foreground hover:bg-chip`,
+  "stack-lg": `${BASE}${SECONDARY} px-5 py-2.5 text-sm bg-chip/80 text-subtitle border-none rounded-md`,
+  "meta-tag": `${BASE}${SECONDARY} bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md whitespace-nowrap`,
+  tag: `${BASE}${SECONDARY} bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
+  "tag-sm": `${BASE}${SECONDARY} bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
+  experience: `${BASE}${SECONDARY} bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
+  tech: `${BASE}${SECONDARY} bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
+  "filter-active": `${BASE_HEADER} border-transparent hover:bg-secondary/20 px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-white`,
+  "filter-inactive": `${BASE_HEADER} border-transparent px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground`,
 };
 
 describe("Badge chip variants render pinned class strings", () => {
@@ -55,6 +55,10 @@ describe("Badge non-chip consumers stay byte-identical (additive axis)", () => {
     [
       "secondary",
       "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary/10 text-secondary hover:bg-secondary/20",
+    ],
+    [
+      "neutral",
+      "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent cursor-default select-none",
     ],
     [
       "destructive",

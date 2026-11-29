@@ -36,7 +36,7 @@ export function TechStack({ data }: TechStackProps) {
         {data.skills.hard
           .filter((tech) => tech && tech.trim() !== "")
           .map((tech) => (
-            <Badge key={tech} variant="secondary" chip="tag">
+            <Badge key={tech} variant="neutral" chip="tag">
               {tech}
             </Badge>
           ))}
@@ -49,7 +49,6 @@ export function TechStack({ data }: TechStackProps) {
               key={item.title}
               variant="tile"
               padding="sm"
-              interactive="group"
             >
               <Stack margin="bottom-xs">
                 <Icon name={item.icon} fallback="Layers" size="lg" tone="dim" />

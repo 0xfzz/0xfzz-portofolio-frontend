@@ -16,7 +16,7 @@ export function ExperienceItem({ role, company, period, description, tags }: Exp
       <Stack direction="col-md-row" align="md-baseline" justify="between" gap="sm">
         <Stack direction="wrap" align="baseline" gap="baseline">
           <Text as="h3" variant="h3">{role}</Text>
-          <Text as="span" variant="meta">{company}</Text>
+          <Text as="span" variant="subtitle">{company}</Text>
         </Stack>
         <Text as="span" variant="meta" whitespace="nowrap">
           {period}
@@ -40,7 +40,7 @@ export function ExperienceItem({ role, company, period, description, tags }: Exp
         {tags
           .filter((tag) => tag && tag.trim() !== "")
           .map((tag) => (
-            <Badge key={tag} variant="secondary" chip="experience">
+            <Badge key={tag} variant="neutral" chip="experience">
               {tag}
             </Badge>
           ))}

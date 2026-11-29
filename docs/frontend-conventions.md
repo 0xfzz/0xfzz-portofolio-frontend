@@ -19,7 +19,7 @@ Reference implementations: `components/layout/PageContainer.tsx` (container + pa
 
 ## Pinned type scale
 
-Established by the blue-trio rebrand run (20260904-214756). One family: Inter everywhere via `body` `font-sans` inheritance — no per-component font classes. Fira Code stays for code (`--font-mono`) plus one deliberate brand exception: the `0xfzz` logo mark in `components/navbar/Logo.tsx` keeps its inline Fira Code styling. Uniform weight (`font-normal`): hierarchy uses tone colors (`text-foreground` vs `text-muted-foreground` vs `text-secondary`) and scale (`display`..`meta`) rather than bold/medium weights — including Hero's alternating word tones (`text-foreground` vs `text-muted-foreground`). One line-height rule: `leading-tight` on pinned headings; the Hero display h1's `leading-[1.1]` is the single pinned exception.
+Established by the blue-trio rebrand run (20260904-214756) and refined with a 4-tone ink hierarchy + blue redirect semantics. One family: Inter everywhere via `body` `font-sans` inheritance — no per-component font classes. Fira Code stays for code (`--font-mono`) plus one deliberate brand exception: the `0xfzz` logo mark in `components/navbar/Logo.tsx` keeps its inline Fira Code styling. Uniform weight (`font-normal`): hierarchy uses tone colors (`text-foreground` title -> `text-subtitle` subtitle -> `text-muted-foreground` content -> `text-meta` metadata, plus `text-link` cobalt blue reserved strictly for links and redirect actions) and scale (`display`..`meta`) rather than bold/medium weights — including Hero's alternating word tones (`text-foreground` vs `text-muted-foreground`). One line-height rule: `leading-tight` on pinned headings; the Hero display h1's `leading-[1.1]` is the single pinned exception.
 
 | Rung | Variant & Classes |
 |---|---|
@@ -28,9 +28,10 @@ Established by the blue-trio rebrand run (20260904-214756). One family: Inter ev
 | Section h2 | `h2`: `text-lg md:text-xl tracking-tight leading-tight text-foreground` |
 | Card / Role h3 | `h3`: `text-base tracking-tight leading-tight text-foreground` |
 | Section label / Tile title | `label`: `text-sm text-foreground` |
-| Subtitle / Lede | `lede`: `text-base md:text-lg text-muted-foreground leading-relaxed` |
-| Card / List body | `body`: `text-sm text-muted-foreground leading-relaxed` |
-| Meta / Caption | `meta`: `text-xs text-muted-foreground` |
+| Hero lede | `lede`: `text-base md:text-lg text-subtitle leading-relaxed` |
+| Page / Section subtitle | `subtitle`: `text-sm text-subtitle leading-relaxed` |
+| Card / List body content | `body`: `text-sm text-muted-foreground leading-relaxed` |
+| Meta / Caption | `meta`: `text-xs text-meta` |
 
 Naming debt (deliberate, do not "fix" silently): `--color-primary` and `--color-secondary` both revalued to `#0000E6` in this run — the token names predate the rebrand and are byte-pinned by unit tests; renaming either breaks ~20 pinned assertions and is its own future sign-off.
 

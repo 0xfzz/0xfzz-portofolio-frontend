@@ -52,21 +52,21 @@ export function Footer({ data, contacts = [] }: FooterProps) {
             >
               <Text as="span" variant="meta">{data.tagline}</Text>
               <Text as="span" variant="meta" opacity="40">•</Text>
-              <Stack direction="row" align="center" gap="xs" opacity="60">
+              <Stack direction="row" align="center" gap="xs">
                 <Stack as="span" direction="row" align="center" gap="2xs" title="Frontend Hash">
-                  <Text as="span" variant="mono-xs" opacity="50">f:</Text>
+                  <Text as="span" variant="mono-xs">f:</Text>
                   <Text as="span" variant="mono-xs">{process.env.NEXT_PUBLIC_COMMIT_HASH}</Text>
                 </Stack>
-                <Text as="span" variant="mono-xs" opacity="20">/</Text>
+                <Text as="span" variant="mono-xs" opacity="40">/</Text>
                 <Stack as="span" direction="row" align="center" gap="2xs" title="Content Hash">
-                  <Text as="span" variant="mono-xs" opacity="50">c:</Text>
+                  <Text as="span" variant="mono-xs">c:</Text>
                   <Text as="span" variant="mono-xs">{process.env.NEXT_PUBLIC_CONTENT_COMMIT_HASH}</Text>
                 </Stack>
               </Stack>
               <Text as="span" variant="meta" opacity="40">•</Text>
-              <Button asChild variant="nav" size="inline">
+              <Button asChild variant="link" size="inline">
                 <Link href="/components">
-                  <Text as="span" variant="meta">Components</Text>
+                  <Text as="span" variant="meta" tone="link">Components</Text>
                 </Link>
               </Button>
             </Stack>
@@ -78,7 +78,7 @@ export function Footer({ data, contacts = [] }: FooterProps) {
             <Button
               key={contact.platform}
               asChild
-              variant="icon-muted"
+              variant="icon-link"
               size="icon-sm"
             >
               <Link

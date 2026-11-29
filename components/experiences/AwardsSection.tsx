@@ -28,11 +28,11 @@ export function AwardsSection({
               <Stack gap="xs">
                 <Stack direction="row" justify="between" align="baseline" gap="md">
                   <Text as="h3" variant="h3">{award.title}</Text>
-                  <Text as="span" variant="meta-accent">
+                  <Text as="span" variant="meta" whitespace="nowrap">
                     {award.date}
                   </Text>
                 </Stack>
-                <Text variant="meta">
+                <Text variant="subtitle">
                   Issued by {award.issuer}
                 </Text>
                 <Text variant="body">

@@ -9,25 +9,30 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 border-none",
+          "bg-primary text-primary-foreground hover:bg-primary/90 border-none group",
+        ink:
+          "bg-foreground text-background hover:bg-foreground/85 border-none",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 border-none",
         outline:
           "border border-border-subtle bg-background hover:bg-tile-hover text-foreground",
+        "outline-link":
+          "border border-primary/35 bg-background text-link hover:bg-primary/5 hover:border-primary group",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/90 border-none",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/90 border-none group",
         accent:
           "bg-accent text-accent-foreground border border-border/50 hover:bg-accent/90",
         ghost: "hover:bg-accent hover:text-accent-foreground border-none",
-        link: "text-primary underline-offset-4 hover:underline border-none",
-        back: "text-muted-foreground hover:text-ink-strong border-none group",
-        "back-bold": "text-foreground/60 hover:text-foreground border-none group",
-        "inline-action": "text-foreground border-none hover:gap-3 transition-all",
-        nav: "text-muted-foreground hover:text-foreground border-none relative",
+        link: "text-link underline decoration-link/40 underline-offset-4 hover:decoration-link border-none",
+        back: "text-link hover:underline underline-offset-4 border-none group",
+        "back-bold": "text-link/80 hover:text-link border-none group",
+        "inline-action": "text-link underline-offset-4 hover:underline border-none group",
+        nav: "text-link/85 hover:text-link hover:underline underline-offset-4 border-none relative",
         "nav-active": "text-foreground border-none relative",
-        "nav-mobile": "text-lg text-muted-foreground hover:text-foreground border-none justify-start",
+        "nav-mobile": "text-lg text-link/85 hover:text-link hover:underline underline-offset-4 border-none justify-start",
         "nav-mobile-active": "text-lg text-foreground border-none justify-start",
         "icon-muted": "text-muted-foreground hover:text-foreground border-none",
+        "icon-link": "text-link/80 hover:text-link border-none",
       },
       size: {
         default: "h-9 px-4 py-2",

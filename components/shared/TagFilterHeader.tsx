@@ -17,7 +17,7 @@ export function TagFilterHeader({ title, subtitle, tags, activeTag, onTagClick }
         {tags.filter(tag => tag && tag.trim() !== "").map((tag) => (
           <Badge
             key={tag}
-            variant="secondary"
+            variant="neutral"
             chip={activeTag === tag ? "filter-active" : "filter-inactive"}
             onClick={() => onTagClick(tag)}
           >

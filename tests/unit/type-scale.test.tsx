@@ -23,9 +23,10 @@ vi.mock("@/components/ui/MarkdownRenderer", () => ({
 
 const H1_SCALE = "text-xl md:text-2xl tracking-tight leading-tight text-foreground";
 const H3_SCALE = "text-base tracking-tight leading-tight text-foreground";
+const H3_LINK_SCALE = "text-base tracking-tight leading-tight text-link group-hover:underline underline-offset-4 transition-colors";
 const LABEL_SCALE = "text-sm text-foreground";
-const LEDE_SCALE = "text-base md:text-lg text-muted-foreground leading-relaxed";
-const BODY_SCALE = "text-sm text-muted-foreground leading-relaxed";
+const LEDE_SCALE = "text-base md:text-lg text-subtitle leading-relaxed";
+const SUBTITLE_SCALE = "text-sm text-subtitle leading-relaxed";
 
 describe("PageHeader", () => {
   it("renders the unified h1 rung", () => {
@@ -35,10 +36,10 @@ describe("PageHeader", () => {
     );
   });
 
-  it("renders the body subtitle matching page content without a weight class", () => {
+  it("renders the subtitle tone distinct from body content without a weight class", () => {
     render(<PageHeader title="Blog" subtitle="Some subtitle" />);
     const p = screen.getByText("Some subtitle");
-    expect(p.className).toBe(`${BODY_SCALE} max-w-2xl`);
+    expect(p.className).toBe(`${SUBTITLE_SCALE} max-w-2xl`);
     expect(p.className).not.toContain("font-medium");
     expect(p.className).not.toContain("font-bold");
   });
@@ -69,10 +70,11 @@ describe("BlogCard", () => {
     slug: "post-one",
   };
 
-  it("renders the unified h3 card-title rung", () => {
-    render(<BlogCard {...base} />);
+  it("renders the blue link h3 card-title rung with an arrow cue", () => {
+    const { container } = render(<BlogCard {...base} />);
     const h2 = screen.getByRole("heading", { level: 2, name: "Post One" });
-    expect(h2.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
+    expect(h2.className).toBe(H3_LINK_SCALE);
+    expect(container.querySelector('[data-icon="ArrowRight"]')).toBeInTheDocument();
   });
 
   it("filters empty and whitespace-only tags", () => {
@@ -96,10 +98,11 @@ describe("ProjectCard", () => {
     technologies: ["Next.js"],
   };
 
-  it("renders the unified h3 card-title rung", () => {
-    render(<ProjectCard {...base} />);
+  it("renders the blue link h3 card-title rung with an arrow cue", () => {
+    const { container } = render(<ProjectCard {...base} />);
     const h3 = screen.getByRole("heading", { level: 3, name: "Proj One" });
-    expect(h3.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
+    expect(h3.className).toBe(H3_LINK_SCALE);
+    expect(container.querySelector('[data-icon="ArrowRight"]')).toBeInTheDocument();
   });
 
   it("renders a clean meta-tag chip without an image and filters whitespace techs", () => {
@@ -107,7 +110,7 @@ describe("ProjectCard", () => {
     expect(container.querySelector("img")).not.toBeInTheDocument();
     const chips = container.querySelectorAll("div.shrink-0 > div");
     expect(chips).toHaveLength(1);
-    expect(chips[0].className).toContain("bg-chip/40 text-foreground");
+    expect(chips[0].className).toContain("bg-chip/40 text-subtitle");
     expect(screen.getByText("Next.js")).toBeInTheDocument();
     expect(screen.queryByText("Go")).not.toBeInTheDocument();
   });
@@ -116,7 +119,7 @@ describe("ProjectCard", () => {
     const { container } = render(<ProjectCard {...base} image="/cover.png" />);
     expect(container.querySelector("img")).toBeInTheDocument();
     const chip = screen.getByText("Next.js");
-    expect(chip.className).toContain("bg-chip/40 text-foreground");
+    expect(chip.className).toContain("bg-chip/40 text-subtitle");
   });
 
   it("renders no chips when technologies is empty", () => {
@@ -215,15 +218,16 @@ describe("AwardsSection", () => {
 });
 
 describe("ContactCard", () => {
-  it("renders the unified h3 rung and a Nerd Font Icon inside tile frame", () => {
+  it("renders the blue link h3 rung and Nerd Font Icons for platform and external redirect", () => {
     const { container } = render(
       <ContactCard icon="Mail" title="Email" subtext="me@example.com" href="mailto:me@example.com" />
     );
     const h3 = screen.getByRole("heading", { level: 3, name: "Email" });
-    expect(h3.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
+    expect(h3.className).toBe(H3_LINK_SCALE);
     const icon = container.querySelector('[data-icon="Mail"]');
     expect(icon).toBeInTheDocument();
     expect(icon).toHaveClass("font-nerd", "bg-tile", "w-12", "h-12");
+    expect(container.querySelector('[data-icon="ExternalLink"]')).toBeInTheDocument();
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "mailto:me@example.com");
     expect(link).toHaveAttribute("target", "_blank");
@@ -258,13 +262,14 @@ describe("ProjectSidebar", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("renders one clean link per provided URL without decorative icons", () => {
+  it("renders one blue link per provided URL with ExternalLink icons", () => {
     const { container } = render(<ProjectSidebar liveUrl="https://x.dev" sourceUrl="https://github.com/x" />);
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "https://x.dev");
     expect(links[1]).toHaveAttribute("href", "https://github.com/x");
-    expect(container.querySelectorAll("[data-icon]")).toHaveLength(0);
+    expect(links[1].className).toContain("text-link");
+    expect(container.querySelectorAll('[data-icon="ExternalLink"]')).toHaveLength(2);
   });
 });
 

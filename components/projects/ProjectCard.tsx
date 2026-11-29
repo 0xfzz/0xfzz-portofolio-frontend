@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 
@@ -35,13 +36,16 @@ export function ProjectCard({ title, description, image, slug, technologies }: P
 
           <Stack gap="xs" className="flex-1 min-w-0">
             <Stack direction="row" align="baseline" justify="between" gap="md">
-              <Text as="h3" variant="h3" hover="ink">
-                {title}
-              </Text>
+              <Stack direction="row" align="center" gap="xs" className="min-w-0">
+                <Text as="h3" variant="h3" tone="link" hover="link-underline">
+                  {title}
+                </Text>
+                <Icon name="ArrowRight" size="xs" tone="link" motion="forward" />
+              </Stack>
               {featuredTech.length > 0 && (
                 <Stack direction="row" gap="xs" className="shrink-0">
                   {featuredTech.map((tech) => (
-                    <Badge key={tech} variant="secondary" chip="meta-tag">
+                    <Badge key={tech} variant="neutral" chip="meta-tag">
                       {tech}
                     </Badge>
                   ))}

@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { MermaidRenderer } from "./MermaidRenderer";
+import { Icon } from "./icon";
 
 interface MarkdownRendererProps {
   content: string;
@@ -19,27 +20,27 @@ export function MarkdownRenderer({
       remarkPlugins={[remarkGfm]}
       components={{
         h1: ({ children }) => (
-          <h1 className="text-3xl text-heading-ink tracking-tight leading-tight mt-8 mb-3 first:mt-0">
+          <h1 className="text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0">
             {children}
           </h1>
         ),
         h2: ({ children }) => (
-          <h2 className="text-2xl text-heading-ink tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
+          <h2 className="text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
             {children}
           </h2>
         ),
         h3: ({ children }) => (
-          <h3 className="text-lg text-ink-3 mt-5 mb-2">
+          <h3 className="text-lg text-subtitle mt-5 mb-2">
             {children}
           </h3>
         ),
         h4: ({ children }) => (
-          <h4 className="text-base text-ink-4 mt-4 mb-1.5">
+          <h4 className="text-base text-subtitle mt-4 mb-1.5">
             {children}
           </h4>
         ),
         p: ({ children }) => (
-          <p className="text-base text-table-text leading-relaxed mb-3.5 last:mb-0 text-pretty break-words">
+          <p className="text-base text-muted-foreground leading-relaxed mb-3.5 last:mb-0 text-pretty break-words">
             {children}
           </p>
         ),
@@ -54,13 +55,13 @@ export function MarkdownRenderer({
           </ol>
         ),
         li: ({ children }) => (
-          <li className="flex items-start gap-2.5 text-base text-table-text leading-relaxed">
+          <li className="flex items-start gap-2.5 text-base text-muted-foreground leading-relaxed">
             <span className="mt-2 shrink-0 w-1.5 h-1.5 rounded-full bg-list-dot" />
             <span>{children}</span>
           </li>
         ),
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-quote-border pl-4 my-4 text-quote-ink italic">
+          <blockquote className="border-l-4 border-quote-border pl-4 my-4 text-meta italic">
             {children}
           </blockquote>
         ),
@@ -136,29 +137,38 @@ export function MarkdownRenderer({
           <thead className="bg-table-head border-b border-table-border">{children}</thead>
         ),
         th: ({ children }) => (
-          <th className="px-5 py-3 text-xs text-table-head-text">
+          <th className="px-5 py-3 text-xs text-subtitle">
             {children}
           </th>
         ),
         td: ({ children }) => (
-          <td className="px-5 py-3 text-sm text-table-text border-b border-table-row-border last:border-0 leading-relaxed">
+          <td className="px-5 py-3 text-sm text-muted-foreground border-b border-table-row-border last:border-0 leading-relaxed">
             {children}
           </td>
         ),
         tr: ({ children }) => (
           <tr className="hover:bg-table-row-hover transition-colors">{children}</tr>
         ),
-        a: ({ children, href, title }) => (
-          <a
-            href={href}
-            title={title}
-            className="text-link underline decoration-link/40 underline-offset-2 hover:decoration-link transition-colors"
-            target={href?.startsWith("http") ? "_blank" : undefined}
-            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-          >
-            {children}
-          </a>
-        ),
+        a: ({ children, href, title }) => {
+          const isExternal = href?.startsWith("http");
+          return (
+            <a
+              href={href}
+              title={title}
+              className="text-link underline decoration-link/40 underline-offset-2 hover:decoration-link transition-colors"
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+            >
+              {children}
+              {isExternal && (
+                <>
+                  {" "}
+                  <Icon name="ExternalLink" size="xs" tone="link" />
+                </>
+              )}
+            </a>
+          );
+        },
       }}
     >
       {content || placeholder}

@@ -101,7 +101,8 @@ describe("TechStack", () => {
     expect(screen.getByText("Go")).toBeInTheDocument();
     expect(screen.getByText("Docker")).toBeInTheDocument();
     for (const badge of badges) {
-      expect(badge.className).toContain("bg-chip/40 text-foreground");
+      expect(badge.className).toContain("bg-chip/40 text-subtitle");
+      expect(badge.className).not.toContain("hover:bg-secondary/20");
     }
   });
 

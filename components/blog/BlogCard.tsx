@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 
@@ -30,7 +31,7 @@ export function BlogCard({ date, tags, title, description, slug }: BlogCardProps
               {tags
                 .filter((tag) => tag && tag.trim() !== "")
                 .map((tag) => (
-                  <Badge key={tag} variant="secondary" chip="meta-tag">
+                  <Badge key={tag} variant="neutral" chip="meta-tag">
                     {tag}
                   </Badge>
                 ))}
@@ -38,9 +39,12 @@ export function BlogCard({ date, tags, title, description, slug }: BlogCardProps
           </Stack>
 
           <Stack gap="xs">
-            <Text as="h2" variant="h3" hover="ink">
-              {title}
-            </Text>
+            <Stack direction="row" align="center" gap="xs" className="min-w-0">
+              <Text as="h2" variant="h3" tone="link" hover="link-underline">
+                {title}
+              </Text>
+              <Icon name="ArrowRight" size="xs" tone="link" motion="forward" />
+            </Stack>
             <Text variant="body" clamp="2">
               {description}
             </Text>

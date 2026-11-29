@@ -65,6 +65,7 @@ export function MobileMenu({ isOpen, onClose, navigation, resumeData }: MobileMe
           <DownloadCVButton
             data={resumeData}
             label="Download CV"
+            variant="outline"
             className="w-full"
           />
         </Stack>

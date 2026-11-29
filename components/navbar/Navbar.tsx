@@ -113,6 +113,7 @@ export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
               <DownloadCVButton
                 data={resumeData}
                 label="Download CV"
+                variant="outline"
                 size="sm"
               />
             </div>

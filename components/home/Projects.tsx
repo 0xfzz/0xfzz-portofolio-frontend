@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { Container, Section, Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { Project } from "@/lib/content";
@@ -29,13 +30,16 @@ export function Projects({
               {title}
             </Text>
             {subtitle && (
-              <Text variant="body">
+              <Text variant="subtitle">
                 {subtitle}
               </Text>
             )}
           </Stack>
           <Button asChild variant="inline-action" size="inline">
-            <Link href="/projects">View All</Link>
+            <Link href="/projects">
+              View All
+              <Icon name="ArrowRight" size="xs" motion="forward" />
+            </Link>
           </Button>
         </Stack>
 

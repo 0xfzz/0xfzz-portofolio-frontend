@@ -11,7 +11,7 @@ import type { ResumeData } from "@/lib/types";
 interface DownloadCVButtonProps {
   label: string;
   data?: ResumeData;
-  variant?: "default" | "secondary" | "outline" | "ghost" | "link" | "accent" | "destructive";
+  variant?: "default" | "ink" | "secondary" | "outline" | "outline-link" | "ghost" | "link" | "accent" | "destructive";
   size?: "default" | "sm" | "lg" | "icon" | "action" | "action-lg";
   showIcon?: boolean;
   className?: string;

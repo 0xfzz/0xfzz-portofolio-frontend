@@ -2,9 +2,8 @@ import { render, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { TagFilterHeader } from "@/components/shared/TagFilterHeader";
 
-// Pinpoint class fragments of the pinned chip recipes (Phase-0 baseline, token-mapped — see
-// badge-variants.test.tsx for the full effective strings): filter-active tail
-// "…bg-secondary text-white", filter-inactive tail "…bg-chip/80 text-foreground hover:bg-chip".
+// Pinpoint class fragments of the pinned chip recipes: filter-active tail
+// "…bg-foreground text-white", filter-inactive tail "…bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground".
 describe("TagFilterHeader", () => {
   it("renders one chip per non-empty tag with the active variant's pinned classes", () => {
     const onClick = vi.fn();
@@ -19,8 +18,8 @@ describe("TagFilterHeader", () => {
     );
     const chips = container.querySelectorAll(".cursor-pointer"); // or query all badge divs
     expect(chips).toHaveLength(2); // empty tag filtered out
-    expect(chips[0].className).toContain("bg-secondary text-white"); // filter-active
-    expect(chips[1].className).toContain("bg-chip/80 text-foreground hover:bg-chip"); // filter-inactive
+    expect(chips[0].className).toContain("bg-foreground text-white"); // filter-active
+    expect(chips[1].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground"); // filter-inactive
   });
 
   it("fires onTagClick with the clicked tag", () => {
@@ -88,9 +87,9 @@ describe("TagFilterHeader", () => {
     );
     const chips = container.querySelectorAll(".cursor-pointer");
     expect(chips).toHaveLength(3);
-    expect(chips[0].className).toContain("bg-chip/80 text-foreground hover:bg-chip"); // filter-inactive
-    expect(chips[0].className).not.toContain("bg-secondary text-white");
-    expect(chips[1].className).toContain("bg-secondary text-white"); // filter-active wins for active tag
-    expect(chips[2].className).toContain("bg-chip/80 text-foreground hover:bg-chip");
+    expect(chips[0].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground"); // filter-inactive
+    expect(chips[0].className).not.toContain("bg-foreground text-white");
+    expect(chips[1].className).toContain("bg-foreground text-white"); // filter-active wins for active tag
+    expect(chips[2].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground");
   });
 });

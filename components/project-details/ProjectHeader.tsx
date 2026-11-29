@@ -29,7 +29,7 @@ export function ProjectHeader({ title, technologies, description, image }: Proje
           {technologies
             .filter((tech) => tech && tech.trim() !== "")
             .map((tech) => (
-              <Badge key={tech} variant="secondary" chip="tag-sm">
+              <Badge key={tech} variant="neutral" chip="tag-sm">
                 {tech}
               </Badge>
             ))}
@@ -39,7 +39,7 @@ export function ProjectHeader({ title, technologies, description, image }: Proje
           {title}
         </Text>
 
-        <Text variant="body" measure="lg">
+        <Text variant="subtitle" measure="lg">
           {description}
         </Text>
       </Stack>

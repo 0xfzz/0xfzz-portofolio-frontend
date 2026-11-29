@@ -11,30 +11,32 @@ const badgeVariants = cva(
           "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
         secondary:
           "border-transparent bg-secondary/10 text-secondary hover:bg-secondary/20",
+        neutral:
+          "border-transparent cursor-default select-none",
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
       },
       chip: {
         "filter-active":
-          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-secondary text-white",
+          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-white",
         "filter-inactive":
-          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-foreground hover:bg-chip",
+          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground",
         "stack-lg":
-          "px-5 py-2.5 text-sm bg-chip/80 text-foreground border-none rounded-md",
+          "px-5 py-2.5 text-sm bg-chip/80 text-subtitle border-none rounded-md",
         overlay:
           "bg-chip text-foreground border-none px-2.5 py-1 text-xs rounded-md shadow-sm",
         "overlay-sm":
           "bg-chip text-foreground border-none px-2.5 py-1 text-xs rounded-md shadow-sm",
-        tag: "bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md",
+        tag: "bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md",
         "tag-sm":
-          "bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md",
+          "bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md",
         "meta-tag":
-          "bg-chip/40 text-foreground border-none px-2.5 py-1 text-xs rounded-md whitespace-nowrap",
+          "bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md whitespace-nowrap",
         experience:
-          "bg-accent text-muted-foreground border-none px-2.5 py-1 text-xs rounded-md",
+          "bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md",
         tech:
-          "bg-accent text-muted-foreground border-none px-2.5 py-1 text-xs rounded-md",
+          "bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md",
       },
     },
     defaultVariants: {

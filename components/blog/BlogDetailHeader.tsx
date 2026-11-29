@@ -33,7 +33,7 @@ export function BlogDetailHeader({ tags, date, title, image }: BlogDetailHeaderP
           {tags
             .filter((tag) => tag && tag.trim() !== "")
             .map((tag) => (
-              <Badge key={tag} variant="secondary" chip="tag">
+              <Badge key={tag} variant="neutral" chip="tag">
                 {tag}
               </Badge>
             ))}

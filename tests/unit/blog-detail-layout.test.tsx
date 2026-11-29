@@ -32,7 +32,7 @@ describe("BlogDetailHeader (blog article layout contract)", () => {
     const { container } = render(<BlogDetailHeader {...HEADER_BASE} />);
     const dateText = screen.getByText("Jul 4, 2026");
     expect(dateText.tagName).toBe("SPAN");
-    expect(dateText.className).toContain("text-xs text-muted-foreground whitespace-nowrap");
+    expect(dateText.className).toContain("text-xs text-meta whitespace-nowrap");
     expect(dateText.querySelector("[data-icon]")).toBeNull();
 
     const metaRow = dateText.parentElement!;

@@ -27,6 +27,8 @@ export const ICON_MAP = {
   Menu: "\uf0c9",
   Close: "\uf00d",
   ArrowLeft: "\uf060",
+  ArrowRight: "\uf061",
+  ChevronRight: "\uf054",
   ExternalLink: "\uf08e",
 
   // Tech & Expertise
@@ -69,18 +71,23 @@ const iconVariants = cva(
       },
       tone: {
         default: "text-foreground",
+        subtitle: "text-subtitle",
         muted: "text-muted-foreground",
+        meta: "text-meta",
+        link: "text-link",
         subtle: "text-foreground opacity-70",
         dim: "text-foreground opacity-80",
         inherit: "text-current",
       },
       frame: {
         none: "",
-        tile: "w-12 h-12 text-xl bg-tile rounded-xl text-foreground group-hover:bg-foreground group-hover:text-white transition-colors duration-300",
+        tile: "w-12 h-12 text-xl bg-tile rounded-xl text-link group-hover:bg-primary group-hover:text-white transition-colors duration-300",
       },
       motion: {
         none: "",
         back: "transition-transform group-hover:-translate-x-1",
+        forward: "transition-transform group-hover:translate-x-1",
+        "up-right": "transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
       },
     },
     defaultVariants: {

@@ -32,10 +32,10 @@ export function EducationSection({
             >
               <div>
                 <Text as="h3" variant="h3">{edu.institution}</Text>
-                <Text variant="body">{edu.degree}</Text>
+                <Text variant="subtitle">{edu.degree}</Text>
               </div>
               <div className="text-right md:text-right">
-                <Text variant="label">{edu.period}</Text>
+                <Text variant="meta">{edu.period}</Text>
                 <Text variant="meta">{edu.location}</Text>
               </div>
             </Stack>

@@ -8,7 +8,7 @@ const cardVariants = cva("", {
     variant: {
       default: "bg-white rounded-2xl border border-border-subtle",
       interactive:
-        "bg-white rounded-2xl border border-border-subtle transition-colors duration-200 group-hover:bg-muted hover:border-border-hover",
+        "bg-white rounded-2xl border border-border-subtle transition-colors duration-200 group-hover:bg-muted hover:border-link/40 group-hover:border-link/40",
       subtle: "bg-muted rounded-2xl border border-border-subtle",
       tile: "bg-white rounded-2xl border border-border-subtle flex flex-col items-center justify-center text-center",
       callout:

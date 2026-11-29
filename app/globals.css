@@ -29,7 +29,9 @@
   --color-accent-foreground: #000000;
   
   --color-muted: #f9fafb;
+  --color-subtitle: #3A3A40;
   --color-muted-foreground: #5F5F61;
+  --color-meta: #73737A;
   
   --color-border: #e5e7eb;
   --color-border-subtle: #e4e4e4;
@@ -53,7 +55,7 @@
   --color-inline-code-border: #ece0e3;
   --color-table-border: #e8e8e8;
   --color-table-head: #f8f8f8;
-  --color-table-text: #444444;
+  --color-table-text: #5F5F61;
   --color-table-row-border: #f0f0f0;
   --color-table-row-hover: #fafafa;
   --color-link: #0000E6;

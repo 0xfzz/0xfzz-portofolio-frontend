@@ -27,7 +27,8 @@ const TEXT_RUNGS = [
   { name: "h2", label: "H2 (Section Heading)", sample: "Featured Projects" },
   { name: "h3", label: "H3 (Card Title)", sample: "Backend Engineer" },
   { name: "label", label: "Label", sample: "Core Actions" },
-  { name: "lede", label: "Lede / Subtitle", sample: "Backend Developer & Cybersecurity Enthusiast focused on modularity." },
+  { name: "lede", label: "Lede (Hero Subtitle)", sample: "Backend Developer & Cybersecurity Enthusiast focused on modularity." },
+  { name: "subtitle", label: "Subtitle (Page / Section)", sample: "A curated selection of technical challenges and functional applications." },
   { name: "body", label: "Body (Cards & Lists)", sample: "Consistent 14px body copy across every card, timeline entry, and callout." },
   { name: "meta", label: "Meta / Caption", sample: "2024 — Present · Remote" },
   { name: "meta-accent", label: "Meta Accent", sample: "Winner · 2025" },
@@ -36,8 +37,10 @@ const TEXT_RUNGS = [
 
 const BUTTON_VARIANTS = [
   "default",
+  "ink",
   "secondary",
   "outline",
+  "outline-link",
   "accent",
   "ghost",
   "destructive",
@@ -47,11 +50,12 @@ const BUTTON_VARIANTS = [
   "inline-action",
   "nav",
   "nav-active",
+  "icon-link",
 ] as const;
 
 const BUTTON_SIZES = ["sm", "default", "lg", "action", "action-lg"] as const;
 
-const BADGE_VARIANTS = ["default", "secondary", "destructive", "outline"] as const;
+const BADGE_VARIANTS = ["default", "secondary", "neutral", "destructive", "outline"] as const;
 
 const BADGE_CHIPS = [
   "filter-active",
@@ -104,7 +108,7 @@ export default function ComponentsGalleryPage() {
       >
         <Stack direction="wrap" gap="sm">
           {GALLERY_ANCHORS.map((anchor) => (
-            <Button key={anchor.href} asChild variant="outline" size="sm">
+            <Button key={anchor.href} asChild variant="outline-link" size="sm">
               <Link href={anchor.href}>{anchor.label}</Link>
             </Button>
           ))}
@@ -126,7 +130,7 @@ export default function ComponentsGalleryPage() {
                 <Card key={rung.name} variant="subtle" padding="sm">
                   <Stack gap="xs">
                     <Stack direction="row" justify="between" align="center" gap="md">
-                      <Badge variant="secondary" chip="meta-tag">
+                      <Badge variant="neutral" chip="meta-tag">
                         {rung.name}
                       </Badge>
                       <Text as="span" variant="mono-xs">
@@ -183,7 +187,7 @@ export default function ComponentsGalleryPage() {
               {ICON_NAMES.map((name) => {
                 const code = ICON_MAP[name].codePointAt(0)?.toString(16);
                 return (
-                  <Card key={name} variant="tile" padding="sm" interactive="group">
+                  <Card key={name} variant="tile" padding="sm">
                     <Stack align="center" gap="xs">
                       <Icon name={name} size="xl" tone="dim" />
                       <Text as="h3" variant="label">
@@ -245,7 +249,7 @@ export default function ComponentsGalleryPage() {
                   </Text>
                   <Stack direction="wrap" align="center" gap="sm-md">
                     {BUTTON_SIZES.map((size) => (
-                      <Button key={size} variant="secondary" size={size}>
+                      <Button key={size} variant="default" size={size}>
                         size=&quot;{size}&quot;
                       </Button>
                     ))}
@@ -292,7 +296,7 @@ export default function ComponentsGalleryPage() {
                   </Text>
                   <Stack direction="wrap" align="center" gap="sm">
                     {BADGE_CHIPS.map((chip) => (
-                      <Badge key={chip} variant="secondary" chip={chip}>
+                      <Badge key={chip} variant="neutral" chip={chip}>
                         {chip}
                       </Badge>
                     ))}

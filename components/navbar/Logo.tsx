@@ -14,18 +14,18 @@ export function Logo({ className, onClick }: LogoProps) {
       href="/"
       onClick={onClick}
       className={cn(
-        "tracking-tight text-foreground group inline-flex items-center",
+        "tracking-tight text-foreground hover:text-link transition-colors group inline-flex items-center",
         className
       )}
     >
       <Stack as="span" direction="row" align="center" gap="sm">
-        <Text as="span" variant="mono">
+        <Text as="span" variant="mono" hover="link-color">
           0xfzz
         </Text>
         <Text as="span" variant="logo-sep">
           |
         </Text>
-        <Text as="span" variant="mono">
+        <Text as="span" variant="mono" hover="link-color">
           Faiz Nurdiana
         </Text>
       </Stack>

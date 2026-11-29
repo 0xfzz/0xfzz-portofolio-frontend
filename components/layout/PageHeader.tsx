@@ -22,7 +22,7 @@ export function PageHeader({
           {title}
         </Text>
         {subtitle && (
-          <Text variant="body" measure="lg">
+          <Text variant="subtitle" measure="lg">
             {subtitle}
           </Text>
         )}

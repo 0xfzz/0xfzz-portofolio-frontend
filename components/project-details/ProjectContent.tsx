@@ -24,7 +24,7 @@ export function ProjectContent({ technologies, content }: ProjectContentProps) {
             {technologies
               .filter((tech) => tech && tech.trim() !== "")
               .map((tech) => (
-                <Badge key={tech} variant="secondary" chip="tech">
+                <Badge key={tech} variant="neutral" chip="tech">
                   {tech}
                 </Badge>
               ))}

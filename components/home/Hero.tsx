@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { Container, Section, Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import type { HeroConfig, ResumeData } from "@/lib/types";
@@ -51,9 +52,12 @@ export function Hero({
             {data.subtitle}
           </Text>
           <Stack direction="wrap" gap="sm-md">
-            <DownloadCVButton data={resumeData} label={resumeLabel} />
-            <Button asChild variant="outline" size="lg">
-              <Link href="/contact">Get in Touch</Link>
+            <DownloadCVButton data={resumeData} label={resumeLabel} variant="outline" />
+            <Button asChild variant="default" size="lg">
+              <Link href="/contact">
+                Get in Touch
+                <Icon name="ArrowRight" size="xs" motion="forward" />
+              </Link>
             </Button>
           </Stack>
         </Stack>

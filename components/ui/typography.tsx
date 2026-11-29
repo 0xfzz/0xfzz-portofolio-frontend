@@ -10,18 +10,22 @@ const textVariants = cva("", {
       h2: "text-lg md:text-xl tracking-tight leading-tight text-foreground",
       h3: "text-base tracking-tight leading-tight text-foreground",
       label: "text-sm text-foreground",
-      lede: "text-base md:text-lg text-muted-foreground leading-relaxed",
+      lede: "text-base md:text-lg text-subtitle leading-relaxed",
+      subtitle: "text-sm text-subtitle leading-relaxed",
       body: "text-sm text-muted-foreground leading-relaxed",
-      meta: "text-xs text-muted-foreground",
-      "meta-accent": "text-xs text-secondary whitespace-nowrap",
+      meta: "text-xs text-meta",
+      "meta-accent": "text-xs text-subtitle whitespace-nowrap",
       mono: "font-mono text-base md:text-lg text-foreground",
-      "mono-xs": "font-mono text-xs text-muted-foreground",
+      "mono-xs": "font-mono text-xs text-meta",
       "logo-sep": "text-muted-foreground/30",
     },
     tone: {
       default: "",
       foreground: "text-foreground",
+      subtitle: "text-subtitle",
       muted: "text-muted-foreground",
+      meta: "text-meta",
+      link: "text-link",
       accent: "text-secondary",
     },
     weight: {
@@ -36,6 +40,9 @@ const textVariants = cva("", {
       none: "",
       ink: "group-hover:text-black transition-colors",
       foreground: "group-hover:text-foreground transition-colors",
+      link: "group-hover:text-link group-hover:underline underline-offset-4 transition-colors",
+      "link-color": "group-hover:text-link transition-colors",
+      "link-underline": "group-hover:underline underline-offset-4 transition-colors",
     },
     clamp: {
       none: "",
@@ -96,7 +103,8 @@ export interface TextProps
 }
 
 /**
- * Single typography primitive enforcing a cohesive 8-rung type scale and 2-tone text hierarchy.
+ * Single typography primitive enforcing a cohesive type scale and 4-tone ink hierarchy
+ * (foreground title -> subtitle -> content body -> meta, plus blue link tone).
  */
 function Text({
   as = "p",
