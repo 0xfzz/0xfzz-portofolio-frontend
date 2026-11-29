@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: "NerdFontsSymbols";
@@ -18,6 +19,7 @@
   
   --color-background: #ffffff;
   --color-foreground: #000000;
+  --color-surface: #ffffff;
   
   --color-primary: #0000E6;
   --color-primary-foreground: #ffffff;
@@ -79,6 +81,63 @@
   --radius-sm: calc(var(--radius-lg) - 4px);
 }
 
+.dark {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-surface: #111114;
+
+  --color-primary: #2b59ff;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #2b59ff;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #1c1c22;
+  --color-accent-foreground: #fafafa;
+
+  --color-muted: #141418;
+  --color-subtitle: #d4d4d8;
+  --color-muted-foreground: #a1a1aa;
+  --color-meta: #82828c;
+
+  --color-border: #27272a;
+  --color-border-subtle: #242429;
+  --color-border-hover: #3f3f46;
+  --color-input: #27272a;
+  --color-ring: #e4e4e7;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-chip: #27272e;
+
+  --color-ink-strong: #fafafa;
+  --color-tile: #18181d;
+  --color-tile-hover: #1f1f26;
+  --color-code-block: #121216;
+  --color-code-text: #d4d4d8;
+  --color-inline-code: #f472b6;
+  --color-inline-code-bg: #251620;
+  --color-inline-code-border: #3d2233;
+  --color-table-border: #27272a;
+  --color-table-head: #141418;
+  --color-table-text: #a1a1aa;
+  --color-table-row-border: #202026;
+  --color-table-row-hover: #18181f;
+  --color-link: #7096ff;
+  --color-heading-ink: #fafafa;
+  --color-ink-3: #e4e4e7;
+  --color-ink-4: #d4d4d8;
+  --color-list-dot: #71717a;
+  --color-quote-border: #3f3f46;
+  --color-quote-ink: #a1a1aa;
+  --color-hr: #27272a;
+  --color-window-label: #a1a1aa;
+  --color-window-bar: #1a1a20;
+  --color-window-bar-border: #2a2a33;
+  --color-table-head-text: #d4d4d8;
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -122,7 +181,7 @@
 
 /* Mermaid Styling */
 .mermaid {
-  @apply flex justify-center my-10 bg-white p-6 rounded-2xl border border-border shadow-sm overflow-x-auto transition-all hover:shadow-md;
+  @apply flex justify-center my-10 bg-surface p-6 rounded-2xl border border-border shadow-sm overflow-x-auto transition-all hover:shadow-md;
 }
 .mermaid svg {
   @apply max-w-full h-auto;

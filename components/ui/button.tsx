@@ -15,7 +15,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 border-none",
         outline:
-          "border border-border-subtle bg-background hover:bg-tile-hover text-foreground",
+          "border border-border-hover bg-muted text-subtitle hover:bg-accent hover:text-foreground",
         "outline-link":
           "border border-primary/35 bg-background text-link hover:bg-primary/5 hover:border-primary group",
         secondary:
@@ -33,6 +33,8 @@ const buttonVariants = cva(
         "nav-mobile-active": "text-lg text-foreground border-none justify-start",
         "icon-muted": "text-muted-foreground hover:text-foreground border-none",
         "icon-link": "text-link/80 hover:text-link border-none",
+        "dropdown-item": "justify-start text-subtitle hover:bg-muted hover:text-foreground border-none rounded-md",
+        "dropdown-item-active": "justify-start bg-muted text-foreground border-none rounded-md",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -19,7 +19,7 @@ const badgeVariants = cva(
       },
       chip: {
         "filter-active":
-          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-white",
+          "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-background",
         "filter-inactive":
           "px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground",
         "stack-lg":

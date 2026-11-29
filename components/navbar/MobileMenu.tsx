@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Section, Stack } from "@/components/ui/layout";
 import type { ResumeData } from "@/lib/types";
@@ -61,11 +62,12 @@ export function MobileMenu({ isOpen, onClose, navigation, resumeData }: MobileMe
           })}
         </Stack>
 
-        <Stack margin="auto-top" padding="top-xl" border="top">
+        <Stack margin="auto-top" gap="sm" padding="top-xl" border="top">
+          <ThemeToggle placement="up" fullWidth className="w-full" />
           <DownloadCVButton
             data={resumeData}
             label="Download CV"
-            variant="outline"
+            variant="ink"
             className="w-full"
           />
         </Stack>

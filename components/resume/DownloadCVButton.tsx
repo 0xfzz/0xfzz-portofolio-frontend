@@ -22,9 +22,9 @@ const emptySubscribe = () => () => {};
 export function DownloadCVButton({
   label,
   data,
-  variant = "secondary",
+  variant = "ink",
   size = "lg",
-  showIcon = true,
+  showIcon = false,
   className,
 }: DownloadCVButtonProps) {
   const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);

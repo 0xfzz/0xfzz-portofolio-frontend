@@ -78,7 +78,7 @@ const sectionVariants = cva("", {
       background: "bg-background",
       drawer: "bg-background shadow-2xl",
       glass: "bg-background/70 backdrop-blur-md",
-      scrim: "backdrop-blur-md bg-black/5",
+      scrim: "backdrop-blur-md bg-black/15 dark:bg-black/50",
     },
     padding: {
       none: "",
@@ -212,6 +212,12 @@ const stackVariants = cva("flex", {
       default: "",
       "60": "opacity-60",
     },
+    placement: {
+      none: "",
+      relative: "relative",
+      "dropdown-menu": "absolute right-0 top-full mt-1.5 z-50 min-w-28",
+      "dropdown-menu-up": "absolute left-0 right-0 bottom-full mb-1.5 z-50",
+    },
   },
   defaultVariants: {
     direction: "col",
@@ -224,6 +230,7 @@ const stackVariants = cva("flex", {
     scroll: "none",
     motion: "none",
     opacity: "default",
+    placement: "none",
   },
 });
 
@@ -245,6 +252,7 @@ function Stack({
   scroll,
   motion,
   opacity,
+  placement,
   className,
   children,
   ...props
@@ -264,6 +272,7 @@ function Stack({
           scroll,
           motion,
           opacity,
+          placement,
         }),
         className
       )}

@@ -30,6 +30,9 @@ export const ICON_MAP = {
   ArrowRight: "\uf061",
   ChevronRight: "\uf054",
   ExternalLink: "\uf08e",
+  Sun: "\uf185",
+  Monitor: "\uf108",
+  Moon: "\uf186",
 
   // Tech & Expertise
   Layers: "\uebd2",

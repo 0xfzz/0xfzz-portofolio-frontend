@@ -67,6 +67,8 @@ export const viewport = {
 };
 
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export default async function RootLayout({
@@ -79,20 +81,25 @@ export default async function RootLayout({
   const contactData = await getContactData();
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className={`${inter.variable} ${firaCode.variable} font-sans antialiased text-foreground bg-background`}>
-        <Navbar
-          title={siteConfig.metadata.title}
-          navigation={siteConfig.navigation}
-          visibility={siteConfig.visibility}
-          resumeData={resumeData}
-        />
-        {children}
-        <Footer
-          data={siteConfig.footer}
-          contacts={contactData.methods}
-          visibility={siteConfig.visibility}
-        />
+        <ThemeProvider>
+          <Navbar
+            title={siteConfig.metadata.title}
+            navigation={siteConfig.navigation}
+            visibility={siteConfig.visibility}
+            resumeData={resumeData}
+          />
+          {children}
+          <Footer
+            data={siteConfig.footer}
+            contacts={contactData.methods}
+            visibility={siteConfig.visibility}
+          />
+        </ThemeProvider>
         <JsonLd />
         <GoogleAnalytics gaId="G-N92LKQB8QN" />
       </body>

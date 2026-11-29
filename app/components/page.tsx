@@ -14,6 +14,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ContactCard } from "@/components/contact/ContactCard";
 import { ExperienceItem } from "@/components/experiences/ExperienceItem";
 import { CollaboratingCTA } from "@/components/shared/CollaboratingCTA";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Component Gallery | 0xfzz",
@@ -69,7 +70,7 @@ const BADGE_CHIPS = [
 ] as const;
 
 const CARD_VARIANTS = [
-  { variant: "default", padding: "md", label: "Default (bg-white, p-5)" },
+  { variant: "default", padding: "md", label: "Default (bg-surface, p-5)" },
   { variant: "interactive", padding: "md", label: "Interactive (hover bg-muted)" },
   { variant: "subtle", padding: "md", label: "Subtle (bg-muted, p-5)" },
   { variant: "tile", padding: "sm", label: "Tile (centered, p-4)" },
@@ -256,6 +257,7 @@ export default function ComponentsGalleryPage() {
                     <Button variant="outline" size="icon" aria-label="Menu">
                       <Icon name="Menu" size="md" />
                     </Button>
+                    <ThemeToggle />
                   </Stack>
                 </Stack>
               </Stack>

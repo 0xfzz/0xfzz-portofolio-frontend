@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Container, Stack } from "@/components/ui/layout";
@@ -107,13 +108,16 @@ export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
             })}
           </Stack>
 
-          {/* Desktop CV & Mobile Toggle */}
-          <Stack direction="row" align="center" gap="md">
+          {/* Desktop Theme, CV & Mobile Toggle */}
+          <Stack direction="row" align="center" gap="sm">
+            <div className="hidden md:block">
+              <ThemeToggle />
+            </div>
             <div className="hidden md:block">
               <DownloadCVButton
                 data={resumeData}
                 label="Download CV"
-                variant="outline"
+                variant="ink"
                 size="sm"
               />
             </div>

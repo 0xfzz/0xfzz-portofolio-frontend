@@ -6,14 +6,15 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva("", {
   variants: {
     variant: {
-      default: "bg-white rounded-2xl border border-border-subtle",
+      default: "bg-surface rounded-2xl border border-border-subtle",
       interactive:
-        "bg-white rounded-2xl border border-border-subtle transition-colors duration-200 group-hover:bg-muted hover:border-link/40 group-hover:border-link/40",
+        "bg-surface rounded-2xl border border-border-subtle transition-colors duration-200 group-hover:bg-muted hover:border-link/40 group-hover:border-link/40",
       subtle: "bg-muted rounded-2xl border border-border-subtle",
-      tile: "bg-white rounded-2xl border border-border-subtle flex flex-col items-center justify-center text-center",
+      tile: "bg-surface rounded-2xl border border-border-subtle flex flex-col items-center justify-center text-center",
       callout:
         "bg-muted rounded-2xl border border-border-subtle flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6",
       outline: "rounded-2xl border border-border-subtle",
+      dropdown: "bg-surface rounded-xl border border-border-subtle shadow-lg p-1",
       "media-card": "relative aspect-video rounded-xl overflow-hidden border border-border-subtle",
       "media-article": "relative aspect-21/9 rounded-2xl overflow-hidden border border-border-subtle",
       "media-showcase": "relative aspect-video rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50",

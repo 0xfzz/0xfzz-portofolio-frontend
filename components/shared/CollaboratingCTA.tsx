@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
@@ -36,13 +35,12 @@ export function CollaboratingCTA({
         <DownloadCVButton
           data={resumeData}
           label={primaryActionLabel}
-          variant="outline"
+          variant="ink"
           size="lg"
         />
         <Button asChild variant="default" size="lg" className="w-full sm:w-auto">
           <Link href="/contact">
             {secondaryActionLabel}
-            <Icon name="ArrowRight" size="xs" motion="forward" />
           </Link>
         </Button>
       </Stack>

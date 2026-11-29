@@ -17,7 +17,7 @@ const EXPECTED: Record<string, string> = {
   "tag-sm": `${BASE}${SECONDARY} bg-chip/40 text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
   experience: `${BASE}${SECONDARY} bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
   tech: `${BASE}${SECONDARY} bg-accent text-subtitle border-none px-2.5 py-1 text-xs rounded-md`,
-  "filter-active": `${BASE_HEADER} border-transparent hover:bg-secondary/20 px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-white`,
+  "filter-active": `${BASE_HEADER} border-transparent hover:bg-secondary/20 px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-foreground text-background`,
   "filter-inactive": `${BASE_HEADER} border-transparent px-4 py-1.5 text-xs rounded-md transition-all cursor-pointer border-none bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground`,
 };
 

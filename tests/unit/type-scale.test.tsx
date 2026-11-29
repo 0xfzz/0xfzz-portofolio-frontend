@@ -262,14 +262,14 @@ describe("ProjectSidebar", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("renders one blue link per provided URL with ExternalLink icons", () => {
+  it("renders one blue link per provided URL without decorative icons", () => {
     const { container } = render(<ProjectSidebar liveUrl="https://x.dev" sourceUrl="https://github.com/x" />);
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "https://x.dev");
     expect(links[1]).toHaveAttribute("href", "https://github.com/x");
     expect(links[1].className).toContain("text-link");
-    expect(container.querySelectorAll('[data-icon="ExternalLink"]')).toHaveLength(2);
+    expect(container.querySelectorAll("[data-icon]")).toHaveLength(0);
   });
 });
 

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { TagFilterHeader } from "@/components/shared/TagFilterHeader";
 
 // Pinpoint class fragments of the pinned chip recipes: filter-active tail
-// "…bg-foreground text-white", filter-inactive tail "…bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground".
+// "…bg-foreground text-background", filter-inactive tail "…bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground".
 describe("TagFilterHeader", () => {
   it("renders one chip per non-empty tag with the active variant's pinned classes", () => {
     const onClick = vi.fn();
@@ -18,7 +18,7 @@ describe("TagFilterHeader", () => {
     );
     const chips = container.querySelectorAll(".cursor-pointer"); // or query all badge divs
     expect(chips).toHaveLength(2); // empty tag filtered out
-    expect(chips[0].className).toContain("bg-foreground text-white"); // filter-active
+    expect(chips[0].className).toContain("bg-foreground text-background"); // filter-active
     expect(chips[1].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground"); // filter-inactive
   });
 
@@ -88,8 +88,8 @@ describe("TagFilterHeader", () => {
     const chips = container.querySelectorAll(".cursor-pointer");
     expect(chips).toHaveLength(3);
     expect(chips[0].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground"); // filter-inactive
-    expect(chips[0].className).not.toContain("bg-foreground text-white");
-    expect(chips[1].className).toContain("bg-foreground text-white"); // filter-active wins for active tag
+    expect(chips[0].className).not.toContain("bg-foreground text-background");
+    expect(chips[1].className).toContain("bg-foreground text-background"); // filter-active wins for active tag
     expect(chips[2].className).toContain("bg-chip/80 text-subtitle hover:bg-chip hover:text-foreground");
   });
 });
