@@ -84,7 +84,7 @@ const sectionVariants = cva("", {
       none: "",
       "inset-x-sm": "px-2",
       "inset-x-md": "px-4",
-      drawer: "p-6 pt-24",
+      drawer: "p-6",
     },
     margin: {
       none: "",
@@ -151,7 +151,7 @@ const stackVariants = cva("flex", {
       md: "gap-4",
       lg: "gap-6",
       xl: "gap-8",
-      "hero-words": "gap-x-5 gap-y-0",
+      "hero-words": "gap-x-3 md:gap-x-5 gap-y-0",
       meta: "gap-x-4 gap-y-2",
       baseline: "gap-x-3",
     },

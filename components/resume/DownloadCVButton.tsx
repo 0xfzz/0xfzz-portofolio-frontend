@@ -6,6 +6,7 @@ import { ResumePDF } from "@/lib/cv/ResumePDF";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
+import { cn } from "@/lib/utils";
 import type { ResumeData } from "@/lib/types";
 
 interface DownloadCVButtonProps {
@@ -43,7 +44,11 @@ export function DownloadCVButton({
     <PDFDownloadLink
       document={<ResumePDF data={data} />}
       fileName={`${data.name.replace(/\s+/g, "_")}_Resume.pdf`}
-      className="inline-block"
+      className={cn(
+        "inline-block",
+        className?.includes("w-full") && "w-full",
+        className?.includes("sm:w-auto") && "sm:w-auto"
+      )}
     >
       {({ loading }) => (
         <Button

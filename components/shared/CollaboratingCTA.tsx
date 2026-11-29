@@ -31,12 +31,13 @@ export function CollaboratingCTA({
           {description}
         </Text>
       </Stack>
-      <Stack direction="wrap" justify="center" gap="sm-md">
+      <Stack direction="wrap" justify="center" gap="sm-md" className="w-full lg:w-auto">
         <DownloadCVButton
           data={resumeData}
           label={primaryActionLabel}
           variant="ink"
           size="lg"
+          className="w-full sm:w-auto"
         />
         <Button asChild variant="default" size="lg" className="w-full sm:w-auto">
           <Link href="/contact">

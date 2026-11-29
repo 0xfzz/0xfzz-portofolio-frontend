@@ -53,7 +53,7 @@ export default function ExperiencesLoading() {
                 <Skeleton className="h-7 w-64" />
                 <Skeleton className="h-4 w-40" />
               </Stack>
-              <Stack align="end" gap="sm" className="text-right">
+              <Stack align="start" gap="sm" className="text-left md:items-end md:text-right">
                 <Skeleton className="h-4 w-20" />
                 <Skeleton className="h-3 w-32" />
               </Stack>

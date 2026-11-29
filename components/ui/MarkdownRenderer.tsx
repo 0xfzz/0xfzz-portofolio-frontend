@@ -20,12 +20,12 @@ export function MarkdownRenderer({
       remarkPlugins={[remarkGfm]}
       components={{
         h1: ({ children }) => (
-          <h1 className="text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0">
+          <h1 className="text-2xl md:text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0">
             {children}
           </h1>
         ),
         h2: ({ children }) => (
-          <h2 className="text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
+          <h2 className="text-xl md:text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
             {children}
           </h2>
         ),
@@ -113,7 +113,7 @@ export function MarkdownRenderer({
                     {codeContent}
                   </SyntaxHighlighter>
                 ) : (
-                  <pre className="p-6 overflow-x-auto text-sm font-mono leading-relaxed text-code-text bg-code-block m-0">
+                  <pre className="p-4 md:p-6 overflow-x-auto text-sm font-mono leading-relaxed text-code-text bg-code-block m-0">
                     {codeContent}
                   </pre>
                 )}
@@ -137,17 +137,26 @@ export function MarkdownRenderer({
           <thead className="bg-table-head border-b border-table-border">{children}</thead>
         ),
         th: ({ children }) => (
-          <th className="px-5 py-3 text-xs text-subtitle">
+          <th className="px-3 py-2.5 md:px-5 md:py-3 text-xs text-subtitle">
             {children}
           </th>
         ),
         td: ({ children }) => (
-          <td className="px-5 py-3 text-sm text-muted-foreground border-b border-table-row-border last:border-0 leading-relaxed">
+          <td className="px-3 py-2.5 md:px-5 md:py-3 text-sm text-muted-foreground border-b border-table-row-border last:border-0 leading-relaxed">
             {children}
           </td>
         ),
         tr: ({ children }) => (
           <tr className="hover:bg-table-row-hover transition-colors">{children}</tr>
+        ),
+        img: ({ src, alt }) => (
+          // Markdown images come from dynamic content with arbitrary dimensions
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt || ""}
+            className="max-w-full h-auto rounded-xl border border-border-subtle my-6"
+          />
         ),
         a: ({ children, href, title }) => {
           const isExternal = href?.startsWith("http");
