@@ -24,7 +24,7 @@ export function BlogList({
       uniqueTags={uniqueTags}
       getTags={a => a.tags}
       getKey={a => a.slug}
-      gridClassName="grid grid-cols-1 gap-6"
+      gridClassName="flex flex-col gap-3"
       emptyMessage="No articles found for this tag."
       header={(activeTag, onTagClick) => (
         <TagFilterHeader title={title} subtitle={subtitle} tags={uniqueTags} activeTag={activeTag} onTagClick={onTagClick} />

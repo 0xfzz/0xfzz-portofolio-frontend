@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CodeIcon as Code } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface ProjectCardProps {
   title: string;
@@ -12,64 +14,46 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ title, description, image, slug, technologies }: ProjectCardProps) {
+  const featuredTech = technologies.filter((tech) => tech && tech.trim() !== "").slice(0, 1);
+
   return (
-    <div className="group bg-white rounded-2xl p-4 border border-border-subtle">
-      {image && (
-        <div className="relative aspect-[16/10] rounded-xl overflow-hidden mb-6 border border-border-subtle">
-          <Image
-            src={image}
-            alt={title}
-            fill
-            className="object-cover"
-          />
-          <div className="absolute top-3 right-3 flex gap-2">
-            {technologies.filter(tech => tech && tech.trim() !== "").slice(0, 1).map((tech) => (
-              <Badge
-                key={tech}
-                variant="secondary"
-                chip="overlay"
-              >
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      )}
+    <Link href={`/projects/${slug}`} className="block group">
+      <Card variant="interactive" padding="md">
+        <Stack direction="col-md-row" gap="md" align="md-center">
+          {image && (
+            <div className="w-full md:w-48 shrink-0">
+              <Card variant="media-card">
+                <Image
+                  src={image}
+                  alt={title}
+                  fill
+                  className="object-cover"
+                />
+              </Card>
+            </div>
+          )}
 
-      {!image && (
-        <div className="mb-6 flex gap-2">
-          {technologies.filter(tech => tech && tech.trim() !== "").slice(0, 1).map((tech) => (
-            <Badge
-              key={tech}
-              variant="secondary"
-              chip="overlay-sm"
-            >
-              {tech}
-            </Badge>
-          ))}
-        </div>
-      )}
-
-      <div className="px-2 space-y-4">
-        <div className="space-y-2">
-          <h3 className="text-2xl font-bold tracking-tight leading-tight text-foreground group-hover:text-black transition-colors">
-            {title}
-          </h3>
-          <p className="text-muted-foreground leading-relaxed text-sm line-clamp-3">
-            {description}
-          </p>
-        </div>
-
-        <div className="pt-4 border-t border-border/40">
-          <Link
-            href={`/projects/${slug}`}
-            className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:gap-3 transition-all"
-          >
-            <Code className="w-4 h-4 opacity-70" weight="duotone" />
-            View Details
-          </Link>
-        </div>
-      </div>
-    </div>
+          <Stack gap="xs" className="flex-1 min-w-0">
+            <Stack direction="row" align="baseline" justify="between" gap="md">
+              <Text as="h3" variant="h3" hover="ink">
+                {title}
+              </Text>
+              {featuredTech.length > 0 && (
+                <Stack direction="row" gap="xs" className="shrink-0">
+                  {featuredTech.map((tech) => (
+                    <Badge key={tech} variant="secondary" chip="meta-tag">
+                      {tech}
+                    </Badge>
+                  ))}
+                </Stack>
+              )}
+            </Stack>
+            <Text variant="body" clamp="2">
+              {description}
+            </Text>
+          </Stack>
+        </Stack>
+      </Card>
+    </Link>
   );
 }

@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeftIcon as ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface ProjectHeaderProps {
   title: string;
@@ -12,43 +16,45 @@ interface ProjectHeaderProps {
 
 export function ProjectHeader({ title, technologies, description, image }: ProjectHeaderProps) {
   return (
-    <header className="w-full max-w-5xl mx-auto px-4 py-8 md:py-12">
-      <div className="space-y-6">
-        <Link 
-          href="/projects"
-          className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-ink-strong transition-colors mb-4"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" weight="duotone" />
+    <Stack gap="md" margin="bottom-xl">
+      <Button asChild variant="back" size="inline" className="self-start">
+        <Link href="/projects">
+          <Icon name="ArrowLeft" size="sm" motion="back" />
           Back to Projects
         </Link>
-        <div className="flex gap-2 flex-wrap">
-          {technologies.filter(tech => tech && tech.trim() !== "").map((tech) => (
-            <Badge key={tech} variant="secondary" chip="tag-sm">
-              {tech}
-            </Badge>
-          ))}
-        </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight max-w-4xl">
+      </Button>
+
+      <Stack gap="sm">
+        <Stack direction="wrap" gap="sm">
+          {technologies
+            .filter((tech) => tech && tech.trim() !== "")
+            .map((tech) => (
+              <Badge key={tech} variant="secondary" chip="tag-sm">
+                {tech}
+              </Badge>
+            ))}
+        </Stack>
+
+        <Text as="h1" variant="h1" measure="xl">
           {title}
-        </h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+        </Text>
+
+        <Text variant="body" measure="lg">
           {description}
-        </p>
-      </div>
+        </Text>
+      </Stack>
 
       {image && (
-        <div className="mt-8 w-full max-w-5xl mx-auto">
-          <div className="relative aspect-[21/9] rounded-[2rem] overflow-hidden shadow-2xl ring-1 ring-border/50">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-        </div>
+        <Card variant="media-article" className="w-full">
+          <Image
+            src={image}
+            alt={title}
+            fill
+            className="object-cover"
+            priority
+          />
+        </Card>
       )}
-    </header>
+    </Stack>
   );
 }

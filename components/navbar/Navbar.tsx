@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { DownloadCVButton } from "../resume/DownloadCVButton";
-
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { MenuToggle } from "./MenuToggle";
+import { cn } from "@/lib/utils";
+import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Container, Stack } from "@/components/ui/layout";
+import type { ResumeData } from "@/lib/types";
 import { MobileMenu } from "./MobileMenu";
 import { Logo } from "./Logo";
 
 interface NavbarProps {
-  title: string;
+  title?: string;
   navigation: {
     home: string;
     projects: string;
@@ -25,19 +27,19 @@ interface NavbarProps {
     blog?: boolean;
     contact?: boolean;
   };
-  resumeData: any;
+  resumeData?: ResumeData;
 }
 
-export function Navbar({ title, navigation, visibility, resumeData }: NavbarProps) {
+export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close menu when pathname changes
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
-  // Lock scroll when menu is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -57,7 +59,7 @@ export function Navbar({ title, navigation, visibility, resumeData }: NavbarProp
     { label: navigation.contact, href: "/contact" },
   ];
 
-  const activeLinks = NAV_LINKS.filter(link => {
+  const activeLinks = NAV_LINKS.filter((link) => {
     if (link.href === "/") return true;
     if (link.href === "/projects") return visibility?.projects !== false;
     if (link.href === "/experiences") return visibility?.experiences !== false;
@@ -68,50 +70,64 @@ export function Navbar({ title, navigation, visibility, resumeData }: NavbarProp
 
   return (
     <div>
-      <nav className={`fixed top-0 left-0 right-0 bg-background/70 backdrop-blur-md border-b border-border/40 ${isOpen ? "" : "z-50"}`}>
-        <div className="container mx-auto max-w-5xl px-4 md:px-8 h-16 flex items-center justify-between">
+      <nav
+        className={cn(
+          "fixed top-0 left-0 right-0 bg-background/70 backdrop-blur-md border-b border-border/40",
+          !isOpen && "z-50"
+        )}
+      >
+        <Container rhythm="navbar">
           <Logo className="text-lg md:text-2xl" />
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <Stack direction="row" align="center" gap="lg" className="hidden md:flex">
             {activeLinks.map((link) => {
-              const isActive = link.href === "/"
-                ? pathname === "/"
-                : link.href.startsWith("/#")
-                  ? false
-                  : pathname === link.href || pathname?.startsWith(link.href + "/");
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : link.href.startsWith("/#")
+                    ? false
+                    : pathname === link.href || pathname?.startsWith(link.href + "/");
 
               return (
-                <Link
+                <Button
                   key={link.label}
-                  href={link.href}
-                  className={cn(
-                    "text-sm font-medium transition-colors relative py-1",
-                    isActive
-                      ? "text-foreground after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
+                  asChild
+                  variant={isActive ? "nav-active" : "nav"}
+                  size="nav"
                 >
-                  {link.label}
-                </Link>
+                  <Link href={link.href}>
+                    {link.label}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground" />
+                    )}
+                  </Link>
+                </Button>
               );
             })}
-          </div>
+          </Stack>
 
           {/* Desktop CV & Mobile Toggle */}
-          <div className="flex items-center gap-4">
+          <Stack direction="row" align="center" gap="md">
             <div className="hidden md:block">
               <DownloadCVButton
                 data={resumeData}
-                label={resumeData.label}
+                label="Download CV"
                 size="sm"
               />
             </div>
             <div className="md:hidden">
-              <MenuToggle isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label="Toggle Menu"
+              >
+                <Icon name={isOpen ? "Close" : "Menu"} size="lg" />
+              </Button>
             </div>
-          </div>
-        </div>
+          </Stack>
+        </Container>
       </nav>
       <MobileMenu
         isOpen={isOpen}

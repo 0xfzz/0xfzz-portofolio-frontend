@@ -5,7 +5,7 @@ const getCommitHash = (dir: string | null = null) => {
   try {
     const command = dir ? `git -C ${dir} rev-parse --short HEAD` : "git rev-parse --short HEAD";
     return execSync(command).toString().trim();
-  } catch (e) {
+  } catch {
     return "unknown";
   }
 };

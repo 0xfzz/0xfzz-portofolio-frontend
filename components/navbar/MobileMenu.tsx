@@ -2,71 +2,73 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { DownloadCVButton } from "../resume/DownloadCVButton";
-
+import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
+import { Button } from "@/components/ui/button";
+import { Section, Stack } from "@/components/ui/layout";
+import type { ResumeData } from "@/lib/types";
 import { Logo } from "./Logo";
 
 interface MobileMenuProps {
-    isOpen: boolean;
-    onClose: () => void;
-    navigation: { label: string; href: string }[];
-    resumeData: any;
+  isOpen: boolean;
+  onClose: () => void;
+  navigation: { label: string; href: string }[];
+  resumeData?: ResumeData;
 }
 
 export function MobileMenu({ isOpen, onClose, navigation, resumeData }: MobileMenuProps) {
-    const pathname = usePathname();
+  const pathname = usePathname();
 
-    return (
-        <div>
-            {isOpen && (
-                <>
-                    <div
-                        onClick={onClose}
-                        className="fixed inset-0 z-40 backdrop-blur-md bg-black/5"
-                    />
+  if (!isOpen) return null;
 
-                    <div
-                        className="fixed right-0 top-0 bottom-0 z-50 w-[280px] bg-background border-l border-border shadow-2xl p-6 pt-24 flex flex-col"
-                    >
-                        <nav className="flex flex-col gap-6">
-                            <Logo 
-                                className="text-xl mb-4" 
-                                onClick={onClose} 
-                            />
-                            {navigation.map((link) => {
-                                const isActive = link.href === "/"
-                                    ? pathname === "/"
-                                    : pathname === link.href || pathname?.startsWith(link.href + "/");
+  return (
+    <div>
+      <Section
+        as="div"
+        surface="scrim"
+        onClick={onClose}
+        className="fixed inset-0 z-40"
+      />
 
-                                return (
-                                    <Link
-                                        key={link.label}
-                                        href={link.href}
-                                        onClick={onClose}
-                                        className={cn(
-                                            "text-lg font-medium transition-colors",
-                                            isActive
-                                                ? "text-foreground"
-                                                : "text-muted-foreground hover:text-foreground"
-                                        )}
-                                    >
-                                        {link.label}
-                                    </Link>
-                                );
-                            })}
-                        </nav>
+      <Section
+        as="div"
+        surface="drawer"
+        border="left"
+        padding="drawer"
+        className="fixed right-0 top-0 bottom-0 z-50 w-70 flex flex-col"
+      >
+        <Stack as="nav" gap="lg">
+          <Stack margin="bottom-md">
+            <Logo className="text-xl" onClick={onClose} />
+          </Stack>
+          {navigation.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname === link.href || pathname?.startsWith(link.href + "/");
 
-                        <div className="mt-auto pt-10 border-t border-border/40">
-                            <DownloadCVButton
-                                data={resumeData}
-                                label={resumeData.label || "Download CV"}
-                                className="w-full"
-                            />
-                        </div>
-                    </div>
-                </>
-            )}
-        </div>
-    );
+            return (
+              <Button
+                key={link.label}
+                asChild
+                variant={isActive ? "nav-mobile-active" : "nav-mobile"}
+                size="inline"
+              >
+                <Link href={link.href} onClick={onClose}>
+                  {link.label}
+                </Link>
+              </Button>
+            );
+          })}
+        </Stack>
+
+        <Stack margin="auto-top" padding="top-xl" border="top">
+          <DownloadCVButton
+            data={resumeData}
+            label="Download CV"
+            className="w-full"
+          />
+        </Stack>
+      </Section>
+    </div>
+  );
 }

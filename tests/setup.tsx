@@ -19,4 +19,4 @@ vi.mock("next/image", () => ({
     return <img {...rest} />;
   },
 }));
-// next/link needs no mock (renders <a>); mermaid/@phosphor/react are out of test scope.
+// next/link needs no mock (renders <a>); mermaid is out of test scope.

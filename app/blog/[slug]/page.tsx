@@ -1,9 +1,10 @@
 import { BlogDetailHeader } from "@/components/blog/BlogDetailHeader";
-import { BlogDetailContent } from "@/components/blog/BlogDetailContent";
+import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { getArticleBySlug, getArticles, getSiteConfig } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
-import type { Metadata } from 'next';
+import { Section } from "@/components/ui/layout";
+import type { Metadata } from "next";
 
 export async function generateStaticParams() {
   const articles = await getArticles();
@@ -12,14 +13,18 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   const siteConfig = await getSiteConfig();
 
   if (!article || siteConfig.visibility?.blog === false) {
     return {
-      title: 'Article Not Found',
+      title: "Article Not Found",
     };
   }
 
@@ -29,13 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: article.title,
       description: article.description,
-      type: 'article',
+      type: "article",
       publishedTime: article.date,
       authors: [siteConfig.metadata.name],
       images: article.image ? [{ url: article.image }] : undefined,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: article.title,
       description: article.description,
       images: article.image ? [article.image] : undefined,
@@ -46,7 +51,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   const siteConfig = await getSiteConfig();
@@ -58,14 +67,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   return (
     <PageContainer>
       <article>
-        <BlogDetailHeader 
+        <BlogDetailHeader
           title={article.title}
           date={article.date}
           tags={article.tags}
           image={article.image}
         />
 
-        <BlogDetailContent content={article.body} />
+        <Section rhythm="section" border="top" className="w-full">
+          <MarkdownRenderer content={article.body} />
+        </Section>
       </article>
     </PageContainer>
   );

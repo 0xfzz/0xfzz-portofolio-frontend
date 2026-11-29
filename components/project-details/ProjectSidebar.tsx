@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowSquareOutIcon as ExternalLink, CodeIcon as Code } from "@phosphor-icons/react/dist/ssr";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface ProjectSidebarProps {
   liveUrl?: string;
@@ -8,28 +9,26 @@ interface ProjectSidebarProps {
 
 export function ProjectSidebar({ liveUrl, sourceUrl }: ProjectSidebarProps) {
   return (
-    <div className="space-y-6">
-      <h4 className="text-sm font-bold text-foreground">
+    <Stack gap="sm">
+      <Text as="h4" variant="label">
         Core Actions
-      </h4>
-      <div className="flex flex-col gap-3">
+      </Text>
+      <Stack direction="wrap" gap="sm-md">
         {liveUrl && (
-          <Button asChild className="w-full bg-secondary hover:bg-secondary/90 text-white gap-2 h-12 font-bold rounded-lg border-none justify-between px-4">
+          <Button asChild variant="secondary" size="lg">
             <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-              <span>Live Demo</span>
-              <ExternalLink className="w-4 h-4 opacity-70" weight="duotone" />
+              Live Demo
             </a>
           </Button>
         )}
         {sourceUrl && (
-          <Button asChild variant="outline" className="w-full bg-white hover:bg-tile-hover text-foreground border border-border gap-2 h-12 font-bold rounded-lg justify-between px-4">
+          <Button asChild variant="outline" size="lg">
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
-              <span>Source Code</span>
-              <Code className="w-4 h-4 opacity-70" weight="duotone" />
+              Source Code
             </a>
           </Button>
         )}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

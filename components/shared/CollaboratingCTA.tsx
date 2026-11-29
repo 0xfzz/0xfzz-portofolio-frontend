@@ -1,47 +1,49 @@
-import { Button } from "@/components/ui/button";
-
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
+import type { ResumeData } from "@/lib/types";
 
 interface CollaboratingCTAProps {
   title?: string;
   description?: string;
   primaryActionLabel?: string;
   secondaryActionLabel?: string;
-  resumeData?: any;
+  resumeData?: ResumeData;
 }
 
-export function CollaboratingCTA({ 
-  title = "Interested in collaborating?", 
-  description = "I am always open to discussing architecture or potential leadership opportunities.", 
-  primaryActionLabel = "Download Resume", 
+export function CollaboratingCTA({
+  title = "Interested in collaborating?",
+  description = "I am always open to discussing architecture or potential leadership opportunities.",
+  primaryActionLabel = "Download Resume",
   secondaryActionLabel = "Get in Touch",
-  resumeData
+  resumeData,
 }: CollaboratingCTAProps) {
   return (
-    <div className="bg-border/40 rounded-2xl p-6 md:p-8 border border-border-subtle flex flex-col lg:flex-row items-center justify-between gap-8">
-      <div className="max-w-md text-center lg:text-left">
-        <h3 className="text-2xl font-bold tracking-tight leading-tight text-foreground mb-3">
+    <Card variant="callout" padding="lg">
+      <Stack gap="sm-md" className="max-w-md text-center lg:text-left">
+        <Text as="h3" variant="h3">
           {title}
-        </h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        </Text>
+        <Text variant="body">
           {description}
-        </p>
-      </div>
-      <div className="flex flex-wrap justify-center gap-4">
-        <DownloadCVButton 
-          data={resumeData} 
-          label={primaryActionLabel} 
-          variant="default"
+        </Text>
+      </Stack>
+      <Stack direction="wrap" justify="center" gap="sm-md">
+        <DownloadCVButton
+          data={resumeData}
+          label={primaryActionLabel}
+          variant="secondary"
           size="lg"
-          className="bg-secondary hover:bg-secondary/90 text-white px-8 h-12 text-sm font-bold rounded-lg border-none"
         />
-        <Link href="/contact" passHref>
-          <Button variant="outline" className="bg-white hover:bg-white/90 border border-border-subtle text-foreground px-8 h-12 text-sm font-bold rounded-lg w-full sm:w-auto">
+        <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+          <Link href="/contact">
             {secondaryActionLabel}
-          </Button>
-        </Link>
-      </div>
-    </div>
+          </Link>
+        </Button>
+      </Stack>
+    </Card>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { Section } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface TagFilterGridProps<T> {
   items: T[];
@@ -35,9 +37,9 @@ export function TagFilterGrid<T>({
         {filteredItems.length > 0 ? (
           filteredItems.map(item => <Fragment key={getKey(item)}>{renderItem(item)}</Fragment>)
         ) : (
-          <div className="col-span-full py-12 text-center">
-            <p className="text-muted-foreground">{emptyMessage}</p>
-          </div>
+          <Section as="div" rhythm="empty" className="col-span-full">
+            <Text variant="body">{emptyMessage}</Text>
+          </Section>
         )}
       </div>
     </>

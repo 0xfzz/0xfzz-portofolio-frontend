@@ -1,27 +1,31 @@
-import React from "react";
+import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface ContactCardProps {
-  icon: React.ElementType;
+  icon: string;
   title: string;
   subtext: string;
   href: string;
 }
 
-export function ContactCard({ icon: Icon, title, subtext, href }: ContactCardProps) {
+export function ContactCard({ icon, title, subtext, href }: ContactCardProps) {
   return (
-    <a 
-      href={href} 
-      target="_blank" 
-      rel="noopener noreferrer"
-      className="group block p-6 bg-white rounded-2xl border border-border-subtle text-center"
-    >
-      <div className="w-16 h-16 bg-tile rounded-xl flex items-center justify-center mx-auto mb-6 group-hover:bg-foreground transition-colors duration-500">
-        <Icon className="w-8 h-8 text-foreground group-hover:text-white transition-colors duration-500" weight="duotone" />
-      </div>
-      <h3 className="text-lg font-bold leading-tight text-foreground mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground font-medium group-hover:text-foreground transition-colors">
-        {subtext}
-      </p>
-    </a>
+    <Card asChild variant="interactive" padding="md" interactive="group">
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <Stack direction="row" align="center" gap="md">
+          <Icon name={icon} fallback="Mail" frame="tile" size="lg" />
+          <Stack gap="2xs">
+            <Text as="h3" variant="h3" hover="ink">
+              {title}
+            </Text>
+            <Text variant="body" hover="foreground">
+              {subtext}
+            </Text>
+          </Stack>
+        </Stack>
+      </a>
+    </Card>
   );
 }

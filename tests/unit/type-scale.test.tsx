@@ -12,42 +12,38 @@ import { ProjectContent } from "@/components/project-details/ProjectContent";
 import { ProjectSidebar } from "@/components/project-details/ProjectSidebar";
 import { Hero } from "@/components/home/Hero";
 import { Badge } from "@/components/ui/badge";
+import type { ResumeData } from "@/lib/types";
 
-// DownloadCVButton statically imports @react-pdf/renderer (out of unit scope per the plan's
-// test strategy) — mock it so Hero/CollaboratingCTA render without the pdf runtime.
 vi.mock("@/components/resume/DownloadCVButton", () => ({
   DownloadCVButton: (props: { label?: string }) => <button type="button">{props.label}</button>,
 }));
-// MarkdownRenderer internals are out of unit scope; ProjectContent's surface here is the
-// h4 rung + tech filtering, so the markdown body is a passthrough.
 vi.mock("@/components/ui/MarkdownRenderer", () => ({
   MarkdownRenderer: (props: { content: string }) => <div>{props.content}</div>,
 }));
 
-// Pinned rung strings from the contract's type-scale table (D9). jsdom has no CSS engine,
-// so every assertion pins class strings.
-const CARD_TITLE = "text-2xl font-bold tracking-tight leading-tight text-foreground";
-const SMALL_CARD = "text-lg font-bold leading-tight text-foreground";
-const SECTION_LABEL_H4 = "text-sm font-bold text-foreground";
-const LISTING_H1 = "text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-tight";
+const H1_SCALE = "text-xl md:text-2xl tracking-tight leading-tight text-foreground";
+const H3_SCALE = "text-base tracking-tight leading-tight text-foreground";
+const LABEL_SCALE = "text-sm text-foreground";
+const LEDE_SCALE = "text-base md:text-lg text-muted-foreground leading-relaxed";
+const BODY_SCALE = "text-sm text-muted-foreground leading-relaxed";
 
-describe("PageHeader (W3.2 — AC13)", () => {
-  it("renders the pinned listing-h1 string on the h1", () => {
+describe("PageHeader", () => {
+  it("renders the unified h1 rung", () => {
     render(<PageHeader title="Projects That I've Made" />);
     expect(screen.getByRole("heading", { level: 1, name: "Projects That I've Made" }).className).toBe(
-      LISTING_H1
+      H1_SCALE
     );
   });
 
-  it("renders the subtitle without a weight class (no font-medium/font-bold)", () => {
+  it("renders the body subtitle matching page content without a weight class", () => {
     render(<PageHeader title="Blog" subtitle="Some subtitle" />);
     const p = screen.getByText("Some subtitle");
-    expect(p.className).toBe("text-lg text-muted-foreground leading-relaxed max-w-2xl");
+    expect(p.className).toBe(`${BODY_SCALE} max-w-2xl`);
     expect(p.className).not.toContain("font-medium");
     expect(p.className).not.toContain("font-bold");
   });
 
-  it("renders no paragraph when subtitle is absent or empty (falsy-prop edge)", () => {
+  it("renders no paragraph when subtitle is absent or empty", () => {
     for (const subtitle of [undefined, ""]) {
       const { container } = render(<PageHeader title="T" subtitle={subtitle} />);
       expect(container.querySelector("p")).not.toBeInTheDocument();
@@ -64,7 +60,7 @@ describe("PageHeader (W3.2 — AC13)", () => {
   });
 });
 
-describe("BlogCard (W3.3 — AC14)", () => {
+describe("BlogCard", () => {
   const base = {
     date: "2026-01-01",
     tags: ["React"],
@@ -73,31 +69,26 @@ describe("BlogCard (W3.3 — AC14)", () => {
     slug: "post-one",
   };
 
-  it("renders the card-title rung without the retired md:text-3xl", () => {
+  it("renders the unified h3 card-title rung", () => {
     render(<BlogCard {...base} />);
     const h2 = screen.getByRole("heading", { level: 2, name: "Post One" });
-    expect(h2.className).toBe(
-      "text-2xl font-bold tracking-tight text-foreground leading-tight group-hover:text-black transition-colors"
-    );
-    expect(h2.className).not.toContain("md:text-3xl");
-    expect(h2.className).toContain("tracking-tight");
-    expect(h2.className).toContain("leading-tight");
+    expect(h2.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
   });
 
-  it("filters empty and whitespace-only tags (bad-input edge)", () => {
+  it("filters empty and whitespace-only tags", () => {
     const { container } = render(<BlogCard {...base} tags={["React", "", "   "]} />);
-    expect(container.querySelectorAll("div.flex.items-center.gap-1\\.5 > div")).toHaveLength(1);
+    expect(container.querySelectorAll("div.no-scrollbar > div")).toHaveLength(1);
   });
 
   it("renders no tag badges and a valid link when tags is empty", () => {
     const { container } = render(<BlogCard {...base} tags={[]} />);
-    expect(container.querySelectorAll("div[class*='overflow-x-auto'] > div")).toHaveLength(0);
+    expect(container.querySelectorAll("div.no-scrollbar > div")).toHaveLength(0);
     const link = screen.getByRole("link", { name: /Post One/ });
     expect(link).toHaveAttribute("href", "/blog/post-one");
   });
 });
 
-describe("ProjectCard (W3.3 — AC14)", () => {
+describe("ProjectCard", () => {
   const base = {
     title: "Proj One",
     description: "First project",
@@ -105,40 +96,37 @@ describe("ProjectCard (W3.3 — AC14)", () => {
     technologies: ["Next.js"],
   };
 
-  it("renders the card-title rung with tracking-tight + leading-tight", () => {
+  it("renders the unified h3 card-title rung", () => {
     render(<ProjectCard {...base} />);
     const h3 = screen.getByRole("heading", { level: 3, name: "Proj One" });
-    expect(h3.className).toBe(
-      `${CARD_TITLE} group-hover:text-black transition-colors`
-    );
+    expect(h3.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
   });
 
-  it("renders the overlay-sm chip path without an image and filters whitespace techs", () => {
+  it("renders a clean meta-tag chip without an image and filters whitespace techs", () => {
     const { container } = render(<ProjectCard {...base} technologies={["", "  ", "Next.js", "Go"]} />);
     expect(container.querySelector("img")).not.toBeInTheDocument();
-    const chips = container.querySelectorAll("div.mb-6.flex > div");
-    expect(chips).toHaveLength(1); // slice(0, 1) after filtering
-    expect(chips[0].className).toContain("bg-chip text-foreground"); // overlay tail, token names
+    const chips = container.querySelectorAll("div.shrink-0 > div");
+    expect(chips).toHaveLength(1);
+    expect(chips[0].className).toContain("bg-chip/40 text-foreground");
     expect(screen.getByText("Next.js")).toBeInTheDocument();
     expect(screen.queryByText("Go")).not.toBeInTheDocument();
   });
 
-  it("renders the overlay chip path with an image (next/image mocked in setup)", () => {
+  it("renders the media thumbnail and meta-tag chip with an image", () => {
     const { container } = render(<ProjectCard {...base} image="/cover.png" />);
     expect(container.querySelector("img")).toBeInTheDocument();
-    const chips = container.querySelectorAll("div.absolute > div");
-    expect(chips).toHaveLength(1);
-    expect(chips[0].className).toContain("bg-chip text-foreground");
+    const chip = screen.getByText("Next.js");
+    expect(chip.className).toContain("bg-chip/40 text-foreground");
   });
 
-  it("renders no chips when technologies is empty (empty-input edge)", () => {
+  it("renders no chips when technologies is empty", () => {
     const { container } = render(<ProjectCard {...base} technologies={[]} />);
-    expect(container.querySelectorAll("div.mb-6.flex > div")).toHaveLength(0);
+    expect(container.querySelectorAll("div.flex.flex-row.shrink-0")).toHaveLength(0);
     expect(screen.getByRole("heading", { level: 3, name: "Proj One" })).toBeInTheDocument();
   });
 });
 
-describe("ExperienceItem (W3.3 — AC14)", () => {
+describe("ExperienceItem", () => {
   const base = {
     role: "Backend Engineer",
     company: "Acme",
@@ -147,21 +135,21 @@ describe("ExperienceItem (W3.3 — AC14)", () => {
     tags: ["Go", ""],
   };
 
-  it("renders the card-title rung on the role h3", () => {
+  it("renders the unified h3 rung on the role", () => {
     render(<ExperienceItem {...base} />);
     expect(screen.getByRole("heading", { level: 3, name: "Backend Engineer" }).className).toBe(
-      CARD_TITLE
+      H3_SCALE
     );
   });
 
-  it("filters empty/whitespace description points and tags (bad-input edge)", () => {
+  it("filters empty/whitespace description points and tags", () => {
     const { container } = render(<ExperienceItem {...base} />);
     expect(container.querySelectorAll("ul > li")).toHaveLength(1);
-    expect(container.querySelectorAll("div.flex.flex-wrap > div")).toHaveLength(1); // badges
+    expect(container.querySelectorAll("div.flex.flex-row.flex-wrap > div")).toHaveLength(1);
     expect(screen.getByText("Go")).toBeInTheDocument();
   });
 
-  it("renders no bullets or badges for empty arrays (empty-input edge)", () => {
+  it("renders no bullets or badges for empty arrays", () => {
     const { container } = render(
       <ExperienceItem role="R" company="C" period="P" description={[]} tags={[]} />
     );
@@ -170,16 +158,16 @@ describe("ExperienceItem (W3.3 — AC14)", () => {
   });
 });
 
-describe("CollaboratingCTA (W3.3 — AC14)", () => {
-  it("renders the card-title rung with mb-3 and the mocked CV button label", () => {
+describe("CollaboratingCTA", () => {
+  it("renders the unified h3 rung and the mocked CV button label", () => {
     render(<CollaboratingCTA />);
     const h3 = screen.getByRole("heading", { level: 3, name: "Interested in collaborating?" });
-    expect(h3.className).toBe(`${CARD_TITLE} mb-3`);
+    expect(h3.className).toBe(H3_SCALE);
     expect(screen.getByRole("button", { name: "Download Resume" })).toBeInTheDocument();
     expect(screen.getByText("Get in Touch")).toBeInTheDocument();
   });
 
-  it("honors custom props (no defaults leak)", () => {
+  it("honors custom props", () => {
     render(<CollaboratingCTA title="Hire me" description="Custom" secondaryActionLabel="Email" />);
     expect(screen.getByRole("heading", { level: 3, name: "Hire me" })).toBeInTheDocument();
     expect(screen.getByText("Email")).toBeInTheDocument();
@@ -187,146 +175,141 @@ describe("CollaboratingCTA (W3.3 — AC14)", () => {
   });
 });
 
-describe("EducationSection (W3.4 — AC15 + small-card rung)", () => {
-  it("renders the section-label h4 rung (text-sm, no text-[13px]) and the small-card title rung", () => {
+describe("EducationSection", () => {
+  it("renders the label h4 rung and unified h3 rung", () => {
     render(
       <EducationSection
         data={[{ institution: "ITU", degree: "BSc", period: "2019", location: "Jakarta" }]}
       />
     );
     const h4 = screen.getByRole("heading", { level: 4, name: "Education" });
-    expect(h4.className).toBe(`${SECTION_LABEL_H4} mb-6`);
-    expect(h4.className).not.toContain("text-[13px]");
+    expect(h4.className).toBe(LABEL_SCALE);
     const h3 = screen.getByRole("heading", { level: 3, name: "ITU" });
-    expect(h3.className).toBe(SMALL_CARD);
+    expect(h3.className).toBe(H3_SCALE);
   });
 
-  it("renders no entries for an empty data array (empty-input edge)", () => {
+  it("renders no entries for an empty data array", () => {
     render(<EducationSection data={[]} />);
     expect(screen.getByRole("heading", { level: 4, name: "Education" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
   });
 });
 
-describe("AwardsSection (W3.4 — AC15)", () => {
-  it("renders the section-label h4 rung (text-sm, no text-[13px]) and the small-card title rung", () => {
+describe("AwardsSection", () => {
+  it("renders the label h4 rung and unified h3 rung", () => {
     render(
       <AwardsSection
         data={[{ title: "Winner", issuer: "Google", date: "2025", description: "Cloud comp" }]}
       />
     );
     const h4 = screen.getByRole("heading", { level: 4, name: "Awards & Recognitions" });
-    expect(h4.className).toBe(`${SECTION_LABEL_H4} mb-6`);
-    expect(h4.className).not.toContain("text-[13px]");
-    expect(screen.getByRole("heading", { level: 3, name: "Winner" }).className).toBe(
-      "text-lg font-bold text-foreground leading-tight"
-    );
+    expect(h4.className).toBe(LABEL_SCALE);
+    expect(screen.getByRole("heading", { level: 3, name: "Winner" }).className).toBe(H3_SCALE);
   });
 
-  it("renders no cards for an empty data array (empty-input edge)", () => {
+  it("renders no cards for an empty data array", () => {
     render(<AwardsSection data={[]} />);
     expect(screen.getByRole("heading", { level: 4, name: "Awards & Recognitions" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
   });
 });
 
-describe("ContactCard (W3.4 — small-card rung)", () => {
-  const FakeIcon = (props: { className?: string; weight?: string }) => (
-    <svg data-testid="fake-icon" className={props.className} />
-  );
-
-  it("renders the small-card title rung with leading-tight and mb-2", () => {
-    render(
-      <ContactCard icon={FakeIcon} title="Email" subtext="me@example.com" href="mailto:me@example.com" />
+describe("ContactCard", () => {
+  it("renders the unified h3 rung and a Nerd Font Icon inside tile frame", () => {
+    const { container } = render(
+      <ContactCard icon="Mail" title="Email" subtext="me@example.com" href="mailto:me@example.com" />
     );
     const h3 = screen.getByRole("heading", { level: 3, name: "Email" });
-    expect(h3.className).toBe(`${SMALL_CARD} mb-2`);
-    expect(screen.getByTestId("fake-icon")).toBeInTheDocument();
+    expect(h3.className).toBe(`${H3_SCALE} group-hover:text-black transition-colors`);
+    const icon = container.querySelector('[data-icon="Mail"]');
+    expect(icon).toBeInTheDocument();
+    expect(icon).toHaveClass("font-nerd", "bg-tile", "w-12", "h-12");
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "mailto:me@example.com");
     expect(link).toHaveAttribute("target", "_blank");
   });
 });
 
-describe("ProjectContent (W3.4 — AC15)", () => {
-  it("renders the section-label h4 rung without opacity-80", () => {
+describe("ProjectContent", () => {
+  it("renders the label h4 rung without opacity-80", () => {
     render(<ProjectContent technologies={["Go", "", "  "]} content="# Body" />);
     const h4 = screen.getByRole("heading", { level: 4, name: "Technologies Leveraged" });
-    expect(h4.className).toBe(`${SECTION_LABEL_H4} mb-4`);
+    expect(h4.className).toBe(LABEL_SCALE);
     expect(h4.className).not.toContain("opacity-80");
-    expect(screen.getByText("# Body")).toBeInTheDocument(); // mocked passthrough
+    expect(screen.getByText("# Body")).toBeInTheDocument();
   });
 
-  it("filters empty/whitespace technologies and renders no spans for an empty list", () => {
+  it("filters empty/whitespace technologies using Badge chip='tech'", () => {
     const { container, rerender } = render(<ProjectContent technologies={["Go", "  "]} content="" />);
-    expect(container.querySelectorAll("section > div > span")).toHaveLength(1);
+    const badges = container.querySelectorAll("section div.flex-wrap > div");
+    expect(badges).toHaveLength(1);
+    expect(badges[0].className).toContain("bg-accent");
     rerender(<ProjectContent technologies={[]} content="" />);
-    expect(container.querySelectorAll("section > div > span")).toHaveLength(0);
+    expect(container.querySelectorAll("section div.flex-wrap > div")).toHaveLength(0);
   });
 });
 
-describe("ProjectSidebar (W3.4 — AC15)", () => {
-  it("renders the section-label h4 rung without opacity-80 and no mb class", () => {
+describe("ProjectSidebar", () => {
+  it("renders the label h4 rung without opacity-80", () => {
     render(<ProjectSidebar />);
     const h4 = screen.getByRole("heading", { level: 4, name: "Core Actions" });
-    expect(h4.className).toBe(SECTION_LABEL_H4);
+    expect(h4.className).toBe(LABEL_SCALE);
     expect(h4.className).not.toContain("opacity-80");
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("renders one link per provided URL (both-url edge)", () => {
-    render(<ProjectSidebar liveUrl="https://x.dev" sourceUrl="https://github.com/x" />);
+  it("renders one clean link per provided URL without decorative icons", () => {
+    const { container } = render(<ProjectSidebar liveUrl="https://x.dev" sourceUrl="https://github.com/x" />);
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "https://x.dev");
     expect(links[1]).toHaveAttribute("href", "https://github.com/x");
-    expect(screen.getByText("Live Demo")).toBeInTheDocument();
-    expect(screen.getByText("Source Code")).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-icon]")).toHaveLength(0);
   });
 });
 
-describe("Hero (AC16 — pinned display exception, read-only guardrail)", () => {
+describe("Hero", () => {
   const base = {
     data: { title: "Hi There Folks", subtitle: "Backend engineer" },
-    resumeData: {},
+    resumeData: {} as ResumeData,
     resumeLabel: "Download Resume",
     name: "Faiz",
     images: {},
   };
 
-  it("keeps leading-[1.1] + md:text-8xl on every per-word h1 with the weight alternation", () => {
+  it("keeps leading-display + md:text-7xl on every per-word h1 with tone-color alternation and no weight bump", () => {
     render(<Hero {...base} />);
     const h1s = screen.getAllByRole("heading", { level: 1 });
-    expect(h1s).toHaveLength(3); // one h1 per word
+    expect(h1s).toHaveLength(3);
     h1s.forEach((h1) => {
-      expect(h1.className).toContain("text-5xl md:text-8xl tracking-tight leading-[1.1] text-foreground");
+      expect(h1.className).toContain("text-5xl md:text-7xl tracking-tight leading-display");
       expect(h1.className).not.toContain("leading-tight");
+      expect(h1.className).not.toContain("font-semibold");
+      expect(h1.className).not.toContain("font-medium");
     });
-    expect(h1s[1].className).toContain("font-normal");
-    expect(h1s[1].className).not.toContain("font-extrabold");
-    expect(h1s[0].className).toContain("font-extrabold");
-    expect(h1s[2].className).toContain("font-extrabold");
+    expect(h1s[1].className).toContain("text-muted-foreground");
+    expect(h1s[1].className).not.toContain("text-foreground");
+    expect(h1s[0].className).toContain("text-foreground");
+    expect(h1s[2].className).toContain("text-foreground");
   });
 
-  it("renders the canonical lede without a weight class", () => {
+  it("renders the unified lede without a weight class", () => {
     render(<Hero {...base} />);
     const lede = screen.getByText("Backend engineer");
-    expect(lede.className).toBe("text-lg md:text-xl text-muted-foreground mb-6 max-w-xl leading-relaxed");
+    expect(lede.className).toBe(`${LEDE_SCALE} max-w-xl`);
     expect(lede.className).not.toContain("font-");
   });
 
-  it("renders a single font-extrabold h1 for a one-word title (single-element boundary)", () => {
+  it("renders a single foreground h1 without bold weights for a one-word title", () => {
     render(<Hero {...base} data={{ title: "Hi", subtitle: "S" }} />);
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0].className).toContain("font-extrabold");
+    expect(h1s[0].className).toContain("text-foreground");
+    expect(h1s[0].className).not.toContain("font-semibold");
   });
 });
 
-describe("Badge chip-axis semantics (badge-variants EXPECTED map guardrail)", () => {
-  // Semantic redundancy for the pinned byte-tests in badge-variants.test.tsx: the 9-chip
-  // contract set and the merge contract (variant="secondary" contributes hover:bg-secondary/20
-  // to every chip EXCEPT filter-inactive, whose own hover:bg-chip wins last).
+describe("Badge chip-axis semantics", () => {
   const CHIPS = [
     "overlay",
     "overlay-sm",
@@ -335,11 +318,12 @@ describe("Badge chip-axis semantics (badge-variants EXPECTED map guardrail)", ()
     "tag",
     "tag-sm",
     "experience",
+    "tech",
     "filter-active",
     "filter-inactive",
   ] as const;
 
-  it("renders exactly the wiki's 9-chip contract set with the merge contract intact", () => {
+  it("renders the 10-chip contract set with the merge contract intact", () => {
     for (const chip of CHIPS) {
       const { container } = render(
         <Badge variant="secondary" chip={chip}>
@@ -357,13 +341,12 @@ describe("Badge chip-axis semantics (badge-variants EXPECTED map guardrail)", ()
     }
   });
 
-  it("an unknown chip key degrades to the plain secondary variant (cva fallback edge)", () => {
+  it("an unknown chip key degrades to the plain secondary variant", () => {
     const { container } = render(
       <Badge variant="secondary" chip={"nonexistent" as never}>
         x
       </Badge>
     );
-    // cva drops the unresolvable chip key, leaving plain variant="secondary" output.
     expect(container.firstElementChild!.className).toContain("bg-secondary/10 text-secondary");
     expect(container.firstElementChild!.className).not.toContain("bg-primary");
   });

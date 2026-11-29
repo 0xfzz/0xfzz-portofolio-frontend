@@ -1,73 +1,63 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-
+import Link from "next/link";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
-import { HeroConfig } from "@/lib/types";
-import { cn } from "@/lib/utils";
-
-
+import { Button } from "@/components/ui/button";
+import { Container, Section, Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
+import type { HeroConfig, ResumeData } from "@/lib/types";
 
 export function Hero({
   data,
   resumeData,
   resumeLabel,
-  name,
-  images
+  images,
 }: {
   data: HeroConfig;
-  resumeData: any;
+  resumeData: ResumeData;
   resumeLabel: string;
-  name: string;
+  name?: string;
   images: Record<string, string>;
 }) {
   return (
-    <section className="pt-20 pb-8 md:pt-24 md:pb-4">
-      <div className="container mx-auto max-w-5xl px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-8 py-4 md:py-8">
-        <div className="max-w-2xl text-left">
-          <div className="flex flex-wrap items-end gap-x-5 ">
+    <Section rhythm="hero">
+      <Container rhythm="hero">
+        <Stack gap="md" className="max-w-2xl text-left">
+          <Stack direction="wrap" align="end" gap="hero-words">
             {data.title.split(" ").map((word, index) => (
-              <div key={index} className="flex items-end gap-3">
+              <Stack key={index} direction="row" align="end" gap="sm-md">
                 {index === 2 && (
-                  <div className="animate-float mb-3 md:mb-6">
+                  <Stack margin="bottom-xs" motion="float">
                     <Image
-                      className="rounded-2xl rotate-[-8deg] shadow-2xl w-[60px] h-auto md:w-[110px]"
+                      className="rounded-2xl -rotate-8 shadow-2xl w-12 h-auto md:w-20"
                       src={images.hero || "/face.JPEG"}
                       alt="smile"
                       width={110}
                       height={140}
                       priority
                     />
-                  </div>
+                  </Stack>
                 )}
-                <h1 
-                  className={cn(
-                    "text-5xl md:text-8xl tracking-tight leading-[1.1] text-foreground",
-                    index === 1 ? "font-normal" : "font-extrabold"
-                  )}
+                <Text
+                  as="h1"
+                  variant="display"
+                  tone={index === 1 ? "muted" : "default"}
                 >
                   {word}
-                </h1>
-              </div>
+                </Text>
+              </Stack>
             ))}
-          </div>
-          <p className="text-lg md:text-xl text-muted-foreground mb-6 max-w-xl leading-relaxed">
+          </Stack>
+          <Text variant="lede" measure="md">
             {data.subtitle}
-          </p>
-          <div className="flex flex-wrap gap-4">
+          </Text>
+          <Stack direction="wrap" gap="sm-md">
             <DownloadCVButton data={resumeData} label={resumeLabel} />
-          </div>
-        </div>
-
-        {/* <div className="relative w-full max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-border-subtle bg-muted text-ink-strong">
-          <Image
-            src={data.image}
-            alt={name}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div> */}
-      </div>
-    </section>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/contact">Get in Touch</Link>
+            </Button>
+          </Stack>
+        </Stack>
+      </Container>
+    </Section>
   );
 }

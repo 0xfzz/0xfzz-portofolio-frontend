@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import { Stack } from "@/components/ui/layout";
 
 interface LoadingHeaderProps {
   className?: string;
@@ -7,34 +7,31 @@ interface LoadingHeaderProps {
   hasChildren?: boolean;
 }
 
-export function LoadingHeader({ 
+export function LoadingHeader({
   className,
   hasSubtitle = true,
-  hasChildren = false
+  hasChildren = false,
 }: LoadingHeaderProps) {
   return (
-    <div className={cn("space-y-4 mb-8 md:mb-10", className)}>
-      <div className="space-y-4">
-        {/* Title Skeleton */}
-        <Skeleton className="h-12 md:h-14 w-3/4 max-w-md" />
-        
-        {/* Subtitle Skeleton */}
+    <Stack gap="sm-md" margin="bottom-header" className={className}>
+      <Stack gap="xs">
+        <Skeleton className="h-7 md:h-8 w-48 max-w-md" />
+
         {hasSubtitle && (
-          <div className="space-y-2 mt-4">
-            <Skeleton className="h-5 w-2/3 max-w-xl" />
-            <Skeleton className="h-5 w-1/2 max-w-lg" />
-          </div>
+          <Stack gap="xs">
+            <Skeleton className="h-4 w-2/3 max-w-xl" />
+            <Skeleton className="h-4 w-1/2 max-w-lg" />
+          </Stack>
         )}
-      </div>
-      
-      {/* Optional Children (e.g. Tags) */}
+      </Stack>
+
       {hasChildren && (
-        <div className="pt-6 flex flex-wrap gap-4">
+        <Stack direction="wrap" gap="sm" padding="top-xs">
           {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-10 w-24 rounded-full" />
+            <Skeleton key={i} variant="circle" size="chip" />
           ))}
-        </div>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 }

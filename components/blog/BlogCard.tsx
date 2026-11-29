@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface BlogCardProps {
   date: string;
@@ -12,39 +15,38 @@ interface BlogCardProps {
 export function BlogCard({ date, tags, title, description, slug }: BlogCardProps) {
   return (
     <Link href={`/blog/${slug}`} className="block group">
-      <div className="bg-border/10 border border-border/40 rounded-xl p-6 transition-all duration-300 group-hover:bg-border/20 hover:border-border-hover">
-        <div className="space-y-4">
-          {/* Meta line */}
-          <div className="flex items-center gap-4">
-            <span className="text-sm font-medium text-foreground/60 whitespace-nowrap">
+      <Card variant="interactive" padding="md">
+        <Stack gap="sm-md">
+          <Stack direction="row" align="center" gap="md">
+            <Text as="span" variant="meta" whitespace="nowrap">
               {date}
-            </span>
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {tags.filter(tag => tag && tag.trim() !== "").map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="secondary"
-                  chip="meta-tag"
-                >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </div>
+            </Text>
+            <Stack
+              direction="row"
+              align="center"
+              gap="xs"
+              scroll="hidden-x"
+            >
+              {tags
+                .filter((tag) => tag && tag.trim() !== "")
+                .map((tag) => (
+                  <Badge key={tag} variant="secondary" chip="meta-tag">
+                    {tag}
+                  </Badge>
+                ))}
+            </Stack>
+          </Stack>
 
-          <div className="space-y-2">
-            {/* Title */}
-            <h2 className="text-2xl font-bold tracking-tight text-foreground leading-tight group-hover:text-black transition-colors">
+          <Stack gap="xs">
+            <Text as="h2" variant="h3" hover="ink">
               {title}
-            </h2>
-            
-            {/* Description */}
-            <p className="text-foreground/70 text-base leading-relaxed line-clamp-2">
+            </Text>
+            <Text variant="body" clamp="2">
               {description}
-            </p>
-          </div>
-        </div>
-      </div>
+            </Text>
+          </Stack>
+        </Stack>
+      </Card>
     </Link>
   );
 }

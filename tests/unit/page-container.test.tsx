@@ -15,12 +15,12 @@ describe("PageContainer", () => {
     // capture channel. Tightened by QA (20260904-191406 cycle 1) from fragment containment to full
     // string equality so no extra/dropped token can slip past the canonical-string contract.
     expect(className).toBe(
-      "pt-20 pb-12 md:pt-28 md:pb-16 container mx-auto max-w-5xl px-4 md:px-8"
+      "container mx-auto px-4 md:px-8 max-w-5xl pt-20 pb-8 md:pt-24 md:pb-10"
     );
     expect(className).toContain("max-w-5xl");
     expect(className).toContain("container");
     expect(className).toContain("px-4 md:px-8");
-    expect(className).toContain("md:pt-28 md:pb-16");
+    expect(className).toContain("md:pt-24 md:pb-10");
     expect(className).not.toContain("min-h-[70vh]");
   });
 

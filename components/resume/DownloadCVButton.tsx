@@ -1,40 +1,39 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import { ResumePDF } from "@/lib/cv/ResumePDF";
-import { Button } from "../ui/button";
-import { DownloadSimpleIcon as Download } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Stack } from "@/components/ui/layout";
+import type { ResumeData } from "@/lib/types";
 
 interface DownloadCVButtonProps {
   label: string;
-  data: any;
-  variant?: "default" | "secondary" | "outline" | "ghost" | "link";
-  size?: "default" | "sm" | "lg" | "icon";
+  data?: ResumeData;
+  variant?: "default" | "secondary" | "outline" | "ghost" | "link" | "accent" | "destructive";
+  size?: "default" | "sm" | "lg" | "icon" | "action" | "action-lg";
   showIcon?: boolean;
   className?: string;
 }
 
-export function DownloadCVButton({ 
-  label, 
-  data, 
-  variant = "secondary", 
-  size = "lg", 
+const emptySubscribe = () => () => {};
+
+export function DownloadCVButton({
+  label,
+  data,
+  variant = "secondary",
+  size = "lg",
   showIcon = true,
-  className
+  className,
 }: DownloadCVButtonProps) {
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const iconSize = size === "sm" ? "xs" : "sm";
 
-  // Prevent hydration mismatch for client-only PDF generation
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
+  if (!isMounted || !data) {
     return (
-      <Button size={size} variant={variant} className={cn("rounded-md gap-2 font-semibold", className)}>
-        {showIcon && <Download className={size === "sm" ? "w-3 h-3" : "w-4 h-4"} />}
+      <Button size={size} variant={variant} className={className}>
+        {showIcon && <Icon name="Download" size={iconSize} />}
         {label}
       </Button>
     );
@@ -44,20 +43,20 @@ export function DownloadCVButton({
     <PDFDownloadLink
       document={<ResumePDF data={data} />}
       fileName={`${data.name.replace(/\s+/g, "_")}_Resume.pdf`}
-      style={{ textDecoration: 'none' }}
+      className="inline-block"
     >
       {({ loading }) => (
-        <Button 
-          size={size} 
-          variant={variant} 
-          className={cn("rounded-md gap-2 font-semibold", className)}
+        <Button
+          size={size}
+          variant={variant}
+          className={className}
           disabled={loading}
           asChild={false}
         >
-          <div className="flex items-center gap-2">
-            {showIcon && <Download className={size === "sm" ? "w-3 h-3" : "w-4 h-4"} />}
+          <Stack as="span" direction="row" align="center" gap="sm">
+            {showIcon && <Icon name="Download" size={iconSize} />}
             <span>{loading ? "Preparing..." : label}</span>
-          </div>
+          </Stack>
         </Button>
       )}
     </PDFDownloadLink>

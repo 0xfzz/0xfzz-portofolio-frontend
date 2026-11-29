@@ -118,7 +118,7 @@ const cleanUrl = (url: string) => {
   return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 };
 
-import { ResumeData } from "../types";
+import { ResumeData, ContactMethod, Experience } from "../types";
 
 interface ResumePDFProps {
   data: ResumeData;
@@ -133,7 +133,7 @@ export function ResumePDF({ data }: ResumePDFProps) {
           <Text style={styles.name}>{data.name}</Text>
           <Text style={styles.title}>{data.title}</Text>
           <View style={styles.contactRow}>
-            {data.contact.methods.map((method: any, idx: number) => (
+            {data.contact.methods.map((method: ContactMethod, idx: number) => (
               <View key={method.platform} style={{ flexDirection: "row" }}>
                 {idx > 0 && <Text>  |  </Text>}
                 <Text>{method.platform === "Email" ? "" : `${method.platform}: `}</Text>
@@ -177,7 +177,7 @@ export function ResumePDF({ data }: ResumePDFProps) {
         {data.otherExperiences && data.otherExperiences.length > 0 && (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Other Experience</Text>
-            {data.otherExperiences.map((exp: any, idx: number) => (
+            {data.otherExperiences.map((exp: Experience, idx: number) => (
               <View key={idx} style={styles.entry}>
                 <View style={styles.entryHeader}>
                   <Text style={styles.entryTitle}>{exp.role}</Text>

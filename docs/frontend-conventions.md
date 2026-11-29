@@ -9,29 +9,28 @@ The only allowed values for touched code. Reuse these exact class strings instea
 | Concern | Pinned classes |
 |---|---|
 | Container | `container mx-auto max-w-5xl px-4 md:px-8` |
-| Page rhythm | `pt-20 pb-12 md:pt-28 md:pb-16` |
-| Section rhythm | `py-10 md:py-14` |
-| Grid gaps | `gap-6` (single-col lists) · `gap-8` (card grids) |
-| Card padding | `p-6` (text cards) · `p-4` (image cards) · `p-6` (expertise/CTA tiles) |
-| Heading → content | `mb-8 md:mb-10` |
+| Page rhythm | `pt-20 pb-8 md:pt-24 md:pb-10` |
+| Section rhythm | `py-6 md:py-8` |
+| List & grid gaps | `gap-3` (project, blog, contact, awards stacks) |
+| Card padding | `p-5` (text cards) · `p-4` (image/tile cards) · `p-5 md:p-6` (callout cards) |
+| Heading → content | `mb-5 md:mb-6` |
 
 Reference implementations: `components/layout/PageContainer.tsx` (container + page rhythm), `components/home/{AboutMe,TechStack,Projects}.tsx` (section rhythm), `components/layout/PageHeader.tsx` (heading rhythm).
 
 ## Pinned type scale
 
-Established by the blue-trio rebrand run (20260904-214756). One family: Inter everywhere via `body` `font-sans` inheritance — no per-component font classes. Fira Code stays for code (`--font-mono`) plus one deliberate brand exception: the `0xfzz` logo mark in `components/navbar/Logo.tsx` keeps its inline Fira Code styling. One line-height rule: `leading-tight` on pinned headings; the Hero display h1's `leading-[1.1]` is the single pinned exception (per-word flex boxes need it at `md:text-8xl`). Subtitles carry no weight class.
+Established by the blue-trio rebrand run (20260904-214756). One family: Inter everywhere via `body` `font-sans` inheritance — no per-component font classes. Fira Code stays for code (`--font-mono`) plus one deliberate brand exception: the `0xfzz` logo mark in `components/navbar/Logo.tsx` keeps its inline Fira Code styling. Uniform weight (`font-normal`): hierarchy uses tone colors (`text-foreground` vs `text-muted-foreground` vs `text-secondary`) and scale (`display`..`meta`) rather than bold/medium weights — including Hero's alternating word tones (`text-foreground` vs `text-muted-foreground`). One line-height rule: `leading-tight` on pinned headings; the Hero display h1's `leading-[1.1]` is the single pinned exception.
 
-| Rung | Pinned classes |
+| Rung | Variant & Classes |
 |---|---|
-| Hero display h1 | `text-5xl md:text-8xl tracking-tight leading-[1.1] text-foreground` + per-word `font-extrabold`/`font-normal` |
-| Detail h1 | `text-4xl md:text-6xl font-bold tracking-tight leading-tight text-foreground` |
-| Listing h1 | `text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-tight` |
-| Section h2 | `text-4xl md:text-[2.75rem] font-bold tracking-tight leading-tight text-foreground` |
-| Card title | `text-2xl font-bold tracking-tight leading-tight text-foreground` |
-| Small-card title | `text-lg font-bold leading-tight text-foreground` |
-| Section-label h4 | `text-sm font-bold text-foreground` |
-| Subtitle | `text-lg text-muted-foreground leading-relaxed` (no weight class) |
-| Lede (hero/detail only) | `text-lg md:text-xl text-muted-foreground leading-relaxed` |
+| Hero display h1 | `display`: `text-5xl md:text-7xl tracking-tight leading-display text-foreground` (+ `tone="muted"` for secondary words) |
+| Page h1 (all detail/listing pages) | `h1`: `text-xl md:text-2xl tracking-tight leading-tight text-foreground` |
+| Section h2 | `h2`: `text-lg md:text-xl tracking-tight leading-tight text-foreground` |
+| Card / Role h3 | `h3`: `text-base tracking-tight leading-tight text-foreground` |
+| Section label / Tile title | `label`: `text-sm text-foreground` |
+| Subtitle / Lede | `lede`: `text-base md:text-lg text-muted-foreground leading-relaxed` |
+| Card / List body | `body`: `text-sm text-muted-foreground leading-relaxed` |
+| Meta / Caption | `meta`: `text-xs text-muted-foreground` |
 
 Naming debt (deliberate, do not "fix" silently): `--color-primary` and `--color-secondary` both revalued to `#0000E6` in this run — the token names predate the rebrand and are byte-pinned by unit tests; renaming either breaks ~20 pinned assertions and is its own future sign-off.
 
@@ -43,12 +42,20 @@ Screen UI must be sentence case: **no `uppercase` and no `tracking-wide[rst]` cl
 rg -n 'uppercase|tracking-wider|tracking-widest|tracking-wide' app components lib --glob '!lib/cv/ResumePDF.tsx'   # expected: zero hits
 ```
 
-## Component conventions
+## Component & Primitive Conventions
 
-- **Primitive-first.** Never raw-override shared primitives with `className` for looks that can be named: extend the primitive with a variant instead. Example: the `chip` axis on `components/ui/badge.tsx` — call sites pass `chip="overlay"`, they don't spell out `bg-… px-… rounded-…`. Raw `className` on `Badge`/`Button` is reserved for one-off geometry, not color/typography overhauls.
-- **Tokens over hex.** `@theme` color tokens in `app/globals.css` are the single source of truth (`--color-*` namespace, lowercase kebab). No raw hex values in TSX `className` strings. JSX inline style objects (react-pdf, react-syntax-highlighter, mermaid `themeVariables`) are out of scope for this rule.
-- **`cn()` is `twMerge(clsx(...))`** (`lib/utils.ts`) — last-wins per tailwind-merge conflict group. A later class only replaces an earlier one when twMerge considers them the same group; modifier-prefixed classes (`hover:bg-*`) only conflict within the same modifier. Don't hand-compute merge output — assert it in tests if parity matters.
-- **Tag-filtered lists** use `components/shared/TagFilterHeader.tsx` (header + filter chips) and `components/shared/TagFilterGrid.tsx` (single filter state, grid, empty state). Don't re-implement `useState("All")` filtering anywhere else.
+- **1 primitive per concern (`components/ui/`).**
+  - Layout & spacing: `Container`, `Section`, `Stack`, `Grid`, `BulletDot` (`components/ui/layout.tsx`)
+  - Surfaces & cards: `Card` (`components/ui/card.tsx`)
+  - Typography: `Text` (`components/ui/typography.tsx`)
+  - Icons: `Icon` (`components/ui/icon.tsx`, powered by self-hosted `SymbolsNerdFont.woff2` / `--font-nerd`)
+  - Controls & indicators: `Button` (`components/ui/button.tsx`), `Badge` (`components/ui/badge.tsx`), `Skeleton` (`components/ui/skeleton.tsx`)
+- **Only make a new component when existing primitives cannot cover it.** Never create orphan wrappers or self-made raw HTML chips/cards/headers.
+- **Linted spacing.** `eslint.config.mjs` enforces `shadcn/no-restyle` (denying spacing/margin/padding overrides on primitives) and `design-system/no-raw-spacing` (forbidding raw `p-*`, `m-*`, `gap-*`, `space-*` classes outside `components/ui/**`).
+- **Component Gallery.** View all primitives, Nerd Font icons, and composed components live at `/components` (`app/components/page.tsx`).
+- **Tokens over hex & brackets.** `@theme` tokens in `app/globals.css` (`--color-*`, `--text-*`, `--leading-*`, `--font-*`) are the single source of truth. Zero arbitrary bracket classes.
+- **`cn()` is extended `twMerge(clsx(...))`** (`lib/utils.ts`) with custom `@theme` `font-size`, `leading`, and `font-family` groups registered.
+- **Tag-filtered lists** use `components/shared/TagFilterHeader.tsx` and `components/shared/TagFilterGrid.tsx`. Don't re-implement `useState("All")` filtering anywhere else.
 
 ## Known exceptions (deliberate, do not "fix" silently)
 

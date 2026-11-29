@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface LogoProps {
   className?: string;
@@ -12,23 +14,21 @@ export function Logo({ className, onClick }: LogoProps) {
       href="/"
       onClick={onClick}
       className={cn(
-        "font-bold tracking-tight text-foreground flex items-center gap-2 group",
+        "tracking-tight text-foreground group inline-flex items-center",
         className
       )}
     >
-      <span 
-        className="font-mono text-base md:text-lg" 
-        style={{ fontFamily: 'var(--font-fira-code), monospace' }}
-      >
-        0xfzz
-      </span>
-      <span className="font-extralight text-muted-foreground/30">|</span>
-      <span 
-        className="font-mono text-base md:text-lg" 
-        style={{ fontFamily: 'var(--font-fira-code), monospace' }}
-      >
-        Faiz Nurdiana
-      </span>
+      <Stack as="span" direction="row" align="center" gap="sm">
+        <Text as="span" variant="mono">
+          0xfzz
+        </Text>
+        <Text as="span" variant="logo-sep">
+          |
+        </Text>
+        <Text as="span" variant="mono">
+          Faiz Nurdiana
+        </Text>
+      </Stack>
     </Link>
   );
 }

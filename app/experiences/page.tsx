@@ -2,26 +2,31 @@ import { ExperienceItem } from "@/components/experiences/ExperienceItem";
 import { EducationSection } from "@/components/experiences/EducationSection";
 import { AwardsSection } from "@/components/experiences/AwardsSection";
 import { CollaboratingCTA } from "@/components/shared/CollaboratingCTA";
-import { 
-  getExperiencesData, 
+import {
+  getExperiencesData,
   getOtherExperiencesData,
-  getSiteConfig, 
+  getSiteConfig,
   getEducationData,
   getAwardsData,
-  getResumeData
+  getResumeData,
 } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
-import type { Metadata } from 'next';
+import { Section, Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
+import type { Metadata } from "next";
+import { Experience } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
   return {
     title: `Experiences | ${siteConfig.metadata.name}`,
-    description: siteConfig.pages?.experiences?.subtitle || `Explore the professional journey of ${siteConfig.metadata.name}.`,
+    description:
+      siteConfig.pages?.experiences?.subtitle ||
+      `Explore the professional journey of ${siteConfig.metadata.name}.`,
     alternates: {
-      canonical: 'https://www.0xfzz.my.id/experiences',
+      canonical: "https://www.0xfzz.my.id/experiences",
     },
   };
 }
@@ -41,46 +46,50 @@ export default async function ExperiencesPage() {
 
   return (
     <PageContainer>
-      <div className="space-y-8 mb-16">
-        <PageHeader 
-          title={siteConfig.pages?.experiences?.title || "Experience"}
-          subtitle={siteConfig.pages?.experiences?.subtitle}
-        />
+      <PageHeader
+        title={siteConfig.pages?.experiences?.title || "Experience"}
+        subtitle={siteConfig.pages?.experiences?.subtitle}
+      />
 
-        <div className="mb-10">
-          <h4 className="text-sm font-bold text-foreground mb-6">
+      <Section rhythm="section" border="top">
+        <Stack gap="md">
+          <Text as="h4" variant="label">
             {siteConfig.pages?.experiences?.sections?.work || "Work Experience"}
-          </h4>
-          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border/40 before:to-transparent">
-            {experiences.map((exp: any, index: number) => (
+          </Text>
+          <Stack gap="lg">
+            {experiences.map((exp: Experience, index: number) => (
               <ExperienceItem key={index} {...exp} />
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
+      </Section>
 
-        {otherExperiences.length > 0 && (
-          <div className="mb-10">
-            <h4 className="text-sm font-bold text-foreground mb-6">
+      {otherExperiences.length > 0 && (
+        <Section rhythm="section" border="top">
+          <Stack gap="md">
+            <Text as="h4" variant="label">
               {siteConfig.pages?.experiences?.sections?.other || "Other Experience"}
-            </h4>
-            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border/40 before:to-transparent">
-              {otherExperiences.map((exp: any, index: number) => (
+            </Text>
+            <Stack gap="lg">
+              {otherExperiences.map((exp: Experience, index: number) => (
                 <ExperienceItem key={index} {...exp} />
               ))}
-            </div>
-          </div>
-        )}
-      </div>
+            </Stack>
+          </Stack>
+        </Section>
+      )}
 
-      <EducationSection 
-        data={educationData} 
+      <EducationSection
+        data={educationData}
         title={siteConfig.pages?.experiences?.sections?.education}
       />
-      <AwardsSection 
-        data={awardsData} 
+      <AwardsSection
+        data={awardsData}
         title={siteConfig.pages?.experiences?.sections?.awards}
       />
-      <CollaboratingCTA resumeData={resumeData} />
+      <Section rhythm="section" border="top">
+        <CollaboratingCTA resumeData={resumeData} />
+      </Section>
     </PageContainer>
   );
 }

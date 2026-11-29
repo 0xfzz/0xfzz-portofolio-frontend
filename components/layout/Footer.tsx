@@ -1,12 +1,8 @@
-import { 
-  GithubLogo as Github, 
-  LinkedinLogo as Linkedin, 
-  Envelope as Mail, 
-  TwitterLogo as Twitter, 
-  GlobeIcon as Globe, 
-  DribbbleLogo as Dribbble 
-} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
+import { Button } from "@/components/ui/button";
+import { Container, Section, Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface FooterData {
   copyright: string;
@@ -32,66 +28,72 @@ interface FooterProps {
   };
 }
 
-const IconMap: { [key: string]: any } = {
-  Github,
-  Linkedin,
-  Mail,
-  Twitter,
-  Globe,
-  Dribbble
-};
-
-export function Footer({ data, contacts = [], visibility }: FooterProps) {
+export function Footer({ data, contacts = [] }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const copyrightText = data?.copyright.replace("{year}", currentYear.toString()) || `© ${currentYear} 0xfzz. Built with love.`;
+  const copyrightText =
+    data?.copyright.replace("{year}", currentYear.toString()) ||
+    `© ${currentYear} 0xfzz. Built with love.`;
 
-  // Slice contacts based on the configuration (default to 3 if not set)
   const displayContacts = contacts.slice(0, data?.contactCount || 3);
 
   return (
-    <footer className="py-8 border-t border-border/40">
-      <div className="container mx-auto max-w-5xl px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-        <div className="space-y-1">
-          <p className="text-sm font-bold text-foreground">
+    <Section as="footer" rhythm="footer" border="top">
+      <Container rhythm="footer">
+        <Stack gap="xs">
+          <Text variant="label">
             {copyrightText}
-          </p>
+          </Text>
           {data?.tagline && (
-            <div className="text-[10px] text-muted-foreground flex items-center justify-center md:justify-start gap-2 h-4">
-              <span>{data.tagline}</span>
-              <span className="opacity-40">•</span>
-              <div className="flex items-center gap-1.5 font-mono opacity-60">
-                <span title="Frontend Hash" className="flex items-center gap-0.5">
-                  <span className="text-[8px] opacity-50">f:</span>
-                  <span>{process.env.NEXT_PUBLIC_COMMIT_HASH}</span>
-                </span>
-                <span className="opacity-20">/</span>
-                <span title="Content Hash" className="flex items-center gap-0.5">
-                  <span className="text-[8px] opacity-50">c:</span>
-                  <span>{process.env.NEXT_PUBLIC_CONTENT_COMMIT_HASH}</span>
-                </span>
-              </div>
-            </div>
+            <Stack
+              direction="wrap"
+              align="center"
+              justify="md-start"
+              gap="sm"
+            >
+              <Text as="span" variant="meta">{data.tagline}</Text>
+              <Text as="span" variant="meta" opacity="40">•</Text>
+              <Stack direction="row" align="center" gap="xs" opacity="60">
+                <Stack as="span" direction="row" align="center" gap="2xs" title="Frontend Hash">
+                  <Text as="span" variant="mono-xs" opacity="50">f:</Text>
+                  <Text as="span" variant="mono-xs">{process.env.NEXT_PUBLIC_COMMIT_HASH}</Text>
+                </Stack>
+                <Text as="span" variant="mono-xs" opacity="20">/</Text>
+                <Stack as="span" direction="row" align="center" gap="2xs" title="Content Hash">
+                  <Text as="span" variant="mono-xs" opacity="50">c:</Text>
+                  <Text as="span" variant="mono-xs">{process.env.NEXT_PUBLIC_CONTENT_COMMIT_HASH}</Text>
+                </Stack>
+              </Stack>
+              <Text as="span" variant="meta" opacity="40">•</Text>
+              <Button asChild variant="nav" size="inline">
+                <Link href="/components">
+                  <Text as="span" variant="meta">Components</Text>
+                </Link>
+              </Button>
+            </Stack>
           )}
-        </div>
+        </Stack>
 
-        <div className="flex items-center gap-6">
-          {displayContacts.map((contact) => {
-            const IconComponent = IconMap[contact.icon] || Globe;
-            return (
+        <Stack direction="row" align="center" gap="lg">
+          {displayContacts.map((contact) => (
+            <Button
+              key={contact.platform}
+              asChild
+              variant="icon-muted"
+              size="icon-sm"
+            >
               <Link
-                key={contact.platform}
                 href={contact.href}
-                className="text-muted-foreground hover:text-foreground transition-colors"
                 title={contact.platform}
+                aria-label={contact.platform}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <IconComponent className="w-5 h-5" weight="duotone" />
+                <Icon name={contact.icon} fallback="Globe" size="md" />
               </Link>
-            );
-          })}
-        </div>
-      </div>
-    </footer>
+            </Button>
+          ))}
+        </Stack>
+      </Container>
+    </Section>
   );
 }

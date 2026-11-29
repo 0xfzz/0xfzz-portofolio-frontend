@@ -1,86 +1,87 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { LoadingHeader } from "@/components/layout/LoadingHeader";
+import { Card } from "@/components/ui/card";
+import { Grid, Stack } from "@/components/ui/layout";
 
 export default function ExperiencesLoading() {
   return (
     <PageContainer>
       <LoadingHeader />
 
-      {/* Work Experience Section Skeleton */}
-      <div className="mb-10">
-        <Skeleton className="h-4 w-32 mb-6" />
-        <div className="space-y-8">
+      <Stack gap="lg" margin="bottom-2xl">
+        <Skeleton className="h-4 w-32" />
+        <Stack gap="xl">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="group">
-              <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-6 gap-2">
-                <div className="flex flex-wrap items-baseline gap-x-3">
+            <Stack key={i} gap="lg" className="group">
+              <Stack direction="col-md-row" align="md-baseline" justify="between" gap="sm">
+                <Stack direction="wrap" align="baseline" gap="baseline">
                   <Skeleton className="h-8 w-64" />
                   <Skeleton className="h-4 w-24" />
-                </div>
+                </Stack>
                 <Skeleton className="h-4 w-24" />
-              </div>
-              
-              <ul className="space-y-4 mb-8">
+              </Stack>
+
+              <Stack as="ul" gap="md">
                 {[...Array(3)].map((_, j) => (
-                  <li key={j} className="flex items-start gap-3">
-                    <Skeleton className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" />
-                    <div className="space-y-2 w-full">
+                  <Stack key={j} as="li" direction="row" align="start" gap="sm-md">
+                    <Skeleton variant="circle" size="dot" />
+                    <Stack gap="sm" className="w-full">
                       <Skeleton className="h-4 w-full" />
                       {j === 0 && <Skeleton className="h-4 w-5/6" />}
-                    </div>
-                  </li>
+                    </Stack>
+                  </Stack>
                 ))}
-              </ul>
+              </Stack>
 
-              <div className="flex flex-wrap gap-2">
+              <Stack direction="wrap" gap="sm">
                 {[...Array(4)].map((_, j) => (
-                  <Skeleton key={j} className="h-6 w-16 rounded-md" />
+                  <Skeleton key={j} variant="default" className="h-6 w-16" />
                 ))}
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           ))}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
 
-      {/* Education Section Skeleton */}
-      <div className="mb-16">
-        <Skeleton className="h-4 w-24 mb-6" />
-        <div className="space-y-8">
+      <Stack gap="lg" margin="bottom-3xl">
+        <Skeleton className="h-4 w-24" />
+        <Stack gap="xl">
           {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex flex-col md:flex-row md:items-baseline justify-between gap-2">
-              <div className="space-y-2">
+            <Stack key={i} direction="col-md-row" align="md-baseline" justify="between" gap="sm">
+              <Stack gap="sm">
                 <Skeleton className="h-7 w-64" />
                 <Skeleton className="h-4 w-40" />
-              </div>
-              <div className="text-right flex flex-col items-end gap-2">
+              </Stack>
+              <Stack align="end" gap="sm" className="text-right">
                 <Skeleton className="h-4 w-20" />
                 <Skeleton className="h-3 w-32" />
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           ))}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
 
-      {/* Awards Section Skeleton */}
-      <div className="mb-16">
-        <Skeleton className="h-4 w-32 mb-6" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <Stack gap="lg" margin="bottom-3xl">
+        <Skeleton className="h-4 w-32" />
+        <Grid cols="2" gap="lg">
           {[...Array(2)].map((_, i) => (
-            <div key={i} className="space-y-3 p-6 rounded-xl border border-border-subtle">
-              <div className="flex justify-between items-start gap-4">
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-3 w-12" />
-              </div>
-              <Skeleton className="h-3 w-1/2" />
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
-              </div>
-            </div>
+            <Card key={i} variant="subtle" padding="md">
+              <Stack gap="sm-md">
+                <Stack direction="row" justify="between" align="start" gap="md">
+                  <Skeleton className="h-6 w-3/4" />
+                  <Skeleton className="h-3 w-12" />
+                </Stack>
+                <Skeleton className="h-3 w-1/2" />
+                <Stack gap="sm">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-5/6" />
+                </Stack>
+              </Stack>
+            </Card>
           ))}
-        </div>
-      </div>
+        </Grid>
+      </Stack>
     </PageContainer>
   );
 }

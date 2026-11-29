@@ -19,37 +19,37 @@ export function MarkdownRenderer({
       remarkPlugins={[remarkGfm]}
       components={{
         h1: ({ children }) => (
-          <h1 className="text-3xl font-bold text-heading-ink tracking-tight leading-tight mt-10 mb-4 first:mt-0">
+          <h1 className="text-3xl text-heading-ink tracking-tight leading-tight mt-8 mb-3 first:mt-0">
             {children}
           </h1>
         ),
         h2: ({ children }) => (
-          <h2 className="text-2xl font-semibold text-heading-ink tracking-tight mt-8 mb-3 border-t border-table-border pt-6 first:mt-0 first:pt-0 first:border-0">
+          <h2 className="text-2xl text-heading-ink tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
             {children}
           </h2>
         ),
         h3: ({ children }) => (
-          <h3 className="text-lg font-semibold text-ink-3 mt-6 mb-2">
+          <h3 className="text-lg text-ink-3 mt-5 mb-2">
             {children}
           </h3>
         ),
         h4: ({ children }) => (
-          <h4 className="text-base font-semibold text-ink-4 mt-5 mb-2">
+          <h4 className="text-base text-ink-4 mt-4 mb-1.5">
             {children}
           </h4>
         ),
         p: ({ children }) => (
-          <p className="text-base text-table-text leading-relaxed mb-4 last:mb-0 text-pretty [word-break:break-word]">
+          <p className="text-base text-table-text leading-relaxed mb-3.5 last:mb-0 text-pretty break-words">
             {children}
           </p>
         ),
         ul: ({ children }) => (
-          <ul className="my-4 space-y-2 pl-0 list-none">
+          <ul className="my-3 space-y-1.5 pl-0 list-none">
             {children}
           </ul>
         ),
         ol: ({ children }) => (
-          <ol className="my-4 space-y-2 pl-5 list-decimal">
+          <ol className="my-3 space-y-1.5 pl-5 list-decimal">
             {children}
           </ol>
         ),
@@ -60,20 +60,20 @@ export function MarkdownRenderer({
           </li>
         ),
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-quote-border pl-5 my-6 text-quote-ink italic">
+          <blockquote className="border-l-4 border-quote-border pl-4 my-4 text-quote-ink italic">
             {children}
           </blockquote>
         ),
         hr: () => (
-          <hr className="my-8 border-none border-t border-hr" />
+          <hr className="my-6 border-none border-t border-hr" />
         ),
         strong: ({ children }) => (
-          <strong className="font-semibold text-heading-ink">{children}</strong>
+          <strong className="text-foreground">{children}</strong>
         ),
         em: ({ children }) => (
           <em className="italic text-inherit">{children}</em>
         ),
-        code: ({ node, inline, className, children, ...props }: any) => {
+        code: ({ inline, className, children, ...props }: { inline?: boolean; className?: string; children?: React.ReactNode }) => {
           const match = /language-(\w+)/.exec(className || "");
           const language = match ? match[1] : "";
           const codeContent = String(children).replace(/\n$/, "");
@@ -86,7 +86,7 @@ export function MarkdownRenderer({
             return (
               <div className="my-6 rounded-md overflow-hidden border border-table-border shadow-sm">
                 <div className="bg-window-bar px-4 py-2.5 flex items-center justify-between border-b border-window-bar-border">
-                  <span className="text-[11px] font-mono font-bold text-window-label">
+                  <span className="text-xs font-mono text-window-label">
                     {language || "plaintext"}
                   </span>
                   <div className="flex gap-1.5">
@@ -112,7 +112,7 @@ export function MarkdownRenderer({
                     {codeContent}
                   </SyntaxHighlighter>
                 ) : (
-                  <pre className="p-6 overflow-x-auto text-[13px] font-mono leading-relaxed text-code-text bg-code-block" style={{ margin: 0 }}>
+                  <pre className="p-6 overflow-x-auto text-sm font-mono leading-relaxed text-code-text bg-code-block m-0">
                     {codeContent}
                   </pre>
                 )}
@@ -121,7 +121,7 @@ export function MarkdownRenderer({
           }
 
           return (
-            <code className="px-1.5 py-0.5 rounded text-[13px] font-mono text-inline-code bg-inline-code-bg border border-inline-code-border mx-0.5 align-middle">
+            <code className="px-1.5 py-0.5 rounded text-sm font-mono text-inline-code bg-inline-code-bg border border-inline-code-border mx-0.5 align-middle">
               {children}
             </code>
           );
@@ -136,7 +136,7 @@ export function MarkdownRenderer({
           <thead className="bg-table-head border-b border-table-border">{children}</thead>
         ),
         th: ({ children }) => (
-          <th className="px-5 py-3 text-[11px] font-bold text-table-head-text">
+          <th className="px-5 py-3 text-xs text-table-head-text">
             {children}
           </th>
         ),
@@ -152,7 +152,7 @@ export function MarkdownRenderer({
           <a
             href={href}
             title={title}
-            className="text-link underline decoration-link/40 underline-offset-2 hover:decoration-link transition-colors font-medium"
+            className="text-link underline decoration-link/40 underline-offset-2 hover:decoration-link transition-colors"
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
           >

@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { AboutMe } from "@/components/home/AboutMe";
 import { TechStack } from "@/components/home/TechStack";
 import { Projects } from "@/components/home/Projects";
+import { Container, Section, Stack } from "@/components/ui/layout";
 import { getSiteConfig, getProjects, getTechStackData, getResumeData } from "@/lib/content";
 
 export default async function Home() {
@@ -19,20 +20,22 @@ export default async function Home() {
         name={siteConfig.metadata.name}
         images={siteConfig.images}
       />
-      <AboutMe summary={siteConfig.summary} />
-      {siteConfig.visibility?.techStack !== false && (
-        <div id="tech-stack">
-          <TechStack data={techStackData} />
-        </div>
-      )}
+      <Section rhythm="section" border="top">
+        <Container>
+          <Stack direction="col-md-row" align="start" justify="between" gap="lg">
+            <AboutMe summary={siteConfig.summary} />
+            {siteConfig.visibility?.techStack !== false && (
+              <TechStack data={techStackData} />
+            )}
+          </Stack>
+        </Container>
+      </Section>
       {siteConfig.visibility?.projects !== false && (
-        <div id="projects">
-          <Projects
-            projects={projects}
-            title={siteConfig.pages?.home?.projects?.title}
-            subtitle={siteConfig.pages?.home?.projects?.subtitle}
-          />
-        </div>
+        <Projects
+          projects={projects}
+          title={siteConfig.pages?.home?.projects?.title}
+          subtitle={siteConfig.pages?.home?.projects?.subtitle}
+        />
       )}
     </main>
   );

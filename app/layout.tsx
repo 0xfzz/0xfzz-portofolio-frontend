@@ -66,10 +66,8 @@ export const viewport = {
   maximumScale: 5, // Allow zooming for accessibility
 };
 
-import MermaidLoader from "@/components/providers/MermaidLoader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { IconProvider } from "@/components/providers/IconProvider";
 
 export default async function RootLayout({
   children,
@@ -83,23 +81,20 @@ export default async function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} ${firaCode.variable} font-sans antialiased text-foreground bg-background`}>
-        <IconProvider>
-          <Navbar
-            title={siteConfig.metadata.title}
-            navigation={siteConfig.navigation}
-            visibility={siteConfig.visibility}
-            resumeData={resumeData}
-          />
-          {children}
-          <Footer
-            data={siteConfig.footer}
-            contacts={contactData.methods}
-            visibility={siteConfig.visibility}
-          />
-          <MermaidLoader />
-          <JsonLd />
-          <GoogleAnalytics gaId="G-N92LKQB8QN" />
-        </IconProvider>
+        <Navbar
+          title={siteConfig.metadata.title}
+          navigation={siteConfig.navigation}
+          visibility={siteConfig.visibility}
+          resumeData={resumeData}
+        />
+        {children}
+        <Footer
+          data={siteConfig.footer}
+          contacts={contactData.methods}
+          visibility={siteConfig.visibility}
+        />
+        <JsonLd />
+        <GoogleAnalytics gaId="G-N92LKQB8QN" />
       </body>
     </html>
   );

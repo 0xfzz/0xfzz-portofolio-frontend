@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { Stack } from "@/components/ui/layout";
 
 interface TagFilterHeaderProps {
   title: string;
@@ -12,7 +13,7 @@ interface TagFilterHeaderProps {
 export function TagFilterHeader({ title, subtitle, tags, activeTag, onTagClick }: TagFilterHeaderProps) {
   return (
     <PageHeader title={title} subtitle={subtitle}>
-      <div className="flex flex-wrap gap-4">
+      <Stack direction="wrap" gap="sm">
         {tags.filter(tag => tag && tag.trim() !== "").map((tag) => (
           <Badge
             key={tag}
@@ -23,7 +24,7 @@ export function TagFilterHeader({ title, subtitle, tags, activeTag, onTagClick }
             {tag}
           </Badge>
         ))}
-      </div>
+      </Stack>
     </PageHeader>
   );
 }

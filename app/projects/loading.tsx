@@ -1,18 +1,18 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { LoadingHeader } from "@/components/layout/LoadingHeader";
+import { Stack } from "@/components/ui/layout";
 
 export default function ProjectsLoading() {
   return (
     <PageContainer>
       <LoadingHeader hasChildren={true} />
 
-      {/* Project Grid Skeleton */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {[...Array(6)].map((_, i) => (
-          <Skeleton key={i} className="h-[450px] w-full rounded-2xl" />
+      <Stack gap="sm-md">
+        {[...Array(4)].map((_, i) => (
+          <Skeleton key={i} variant="card" size="card-sm" />
         ))}
-      </div>
+      </Stack>
     </PageContainer>
   );
 }

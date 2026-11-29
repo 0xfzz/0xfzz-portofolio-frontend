@@ -1,9 +1,10 @@
 
 
 export function JsonLd() {
-  const personSchema = {
+  const personSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://www.0xfzz.my.id/#person",
     "name": "Faiz Nurdiana",
     "alternateName": "0xfzz",
     "url": "https://www.0xfzz.my.id",
@@ -27,9 +28,6 @@ export function JsonLd() {
       "@id": "https://www.0xfzz.my.id/#person"
     }
   };
-
-  // Add ID to person schema for reference
-  (personSchema as any)["@id"] = "https://www.0xfzz.my.id/#person";
 
   return (
     <>

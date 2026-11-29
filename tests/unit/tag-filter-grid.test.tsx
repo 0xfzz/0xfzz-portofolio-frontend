@@ -56,9 +56,11 @@ describe("TagFilterGrid", () => {
   it("renders the empty state with the exact pinned classes and message", () => {
     renderGrid([{ slug: "a", title: "A", technologies: ["React"] }]);
     fireEvent.click(screen.getByRole("button", { name: "Security" }));
-    expect(screen.getByText("No projects found for this tag.").className).toBe("text-muted-foreground");
+    expect(screen.getByText("No projects found for this tag.").className).toBe(
+      "text-sm text-muted-foreground leading-relaxed"
+    );
     expect(screen.getByText("No projects found for this tag.").parentElement!.className).toBe(
-      "col-span-full py-12 text-center"
+      "py-8 text-center col-span-full"
     );
   });
 
@@ -79,43 +81,43 @@ describe("TagFilterGrid", () => {
     expect(header).toHaveBeenCalledWith("All", expect.any(Function));
   });
 
-  it("supports the pinned BlogList wrapper grid class string", () => {
+  it("supports the pinned BlogList wrapper list class string", () => {
     const { container } = render(
       <TagFilterGrid
         items={projects}
         uniqueTags={["All"]}
         getTags={(p) => p.technologies}
         getKey={(p) => p.slug}
-        gridClassName="grid grid-cols-1 gap-6"
+        gridClassName="flex flex-col gap-3"
         emptyMessage="No articles found for this tag."
         header={() => null}
         renderItem={(p) => <article>{p.title}</article>}
       />
     );
-    expect(container.querySelector("div.grid")!.className).toBe("grid grid-cols-1 gap-6");
+    expect(container.querySelector("div.flex.flex-col.gap-3")!.className).toBe("flex flex-col gap-3");
   });
 
-  it("supports the pinned ProjectList wrapper grid class string", () => {
+  it("supports the pinned ProjectList wrapper list class string", () => {
     const { container } = render(
       <TagFilterGrid
         items={projects}
         uniqueTags={["All"]}
         getTags={(p) => p.technologies}
         getKey={(p) => p.slug}
-        gridClassName="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        gridClassName="flex flex-col gap-3"
         emptyMessage="No projects found for this tag."
         header={() => null}
         renderItem={(p) => <article>{p.title}</article>}
       />
     );
-    expect(container.querySelector("div.grid")!.className).toBe("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8");
+    expect(container.querySelector("div.flex.flex-col.gap-3")!.className).toBe("flex flex-col gap-3");
   });
 
   it("renders the empty state for a zero-item list without any interaction", () => {
     renderGrid([]);
     expect(screen.getByText("No projects found for this tag.")).toBeInTheDocument();
     expect(screen.getByText("No projects found for this tag.").parentElement!.className).toBe(
-      "col-span-full py-12 text-center"
+      "py-8 text-center col-span-full"
     );
   });
 

@@ -64,9 +64,9 @@ describe("BlogList wrapper wiring", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Post Two" })).toBeInTheDocument();
   });
 
-  it("renders the pinned grid class grid grid-cols-1 gap-6", () => {
+  it("renders the pinned list class flex flex-col gap-3", () => {
     const { container } = render(<BlogList articles={articles} uniqueTags={["All", "React", "Security"]} />);
-    expect(container.querySelector("div.grid")!.className).toBe("grid grid-cols-1 gap-6");
+    expect(container.lastElementChild!.className).toBe("flex flex-col gap-3");
   });
 
   it("filters by article.tags through getTags", () => {
@@ -90,8 +90,8 @@ describe("BlogList wrapper wiring", () => {
     fireEvent.click(screen.getByText("Security"));
     const msg = screen.getByText("No articles found for this tag.");
     expect(msg).toBeInTheDocument();
-    expect(msg.className).toBe("text-muted-foreground");
-    expect(msg.parentElement!.className).toBe("col-span-full py-12 text-center");
+    expect(msg.className).toBe("text-sm text-muted-foreground leading-relaxed");
+    expect(msg.parentElement!.className).toBe("py-8 text-center col-span-full");
   });
 });
 
@@ -108,10 +108,10 @@ describe("ProjectList wrapper wiring", () => {
     expect(screen.getByText("Proj Two")).toBeInTheDocument();
   });
 
-  it("renders the pinned grid class grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8", () => {
+  it("renders the pinned list class flex flex-col gap-3", () => {
     const { container } = render(<ProjectList projects={projects} uniqueTags={["All", "Next.js", "Security"]} />);
-    expect(container.querySelector("div.grid")!.className).toBe(
-      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    expect(container.lastElementChild!.className).toBe(
+      "flex flex-col gap-3"
     );
   });
 
@@ -127,7 +127,7 @@ describe("ProjectList wrapper wiring", () => {
     fireEvent.click(screen.getByText("Security"));
     const msg = screen.getByText("No projects found for this tag.");
     expect(msg).toBeInTheDocument();
-    expect(msg.className).toBe("text-muted-foreground");
-    expect(msg.parentElement!.className).toBe("col-span-full py-12 text-center");
+    expect(msg.className).toBe("text-sm text-muted-foreground leading-relaxed");
+    expect(msg.parentElement!.className).toBe("py-8 text-center col-span-full");
   });
 });

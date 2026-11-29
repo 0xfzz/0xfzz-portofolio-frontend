@@ -26,7 +26,7 @@ export async function getJsonFile<T>(filename: string, baseDir: string = DEFAULT
     const content = await fs.readFile(filePath, "utf-8");
     return JSON.parse(content);
   } catch (error) {
-    if ((error as any).code === 'ENOENT') {
+    if (typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "ENOENT") {
       throw new Error(`Content file not found: ${filename}. Please ensure it exists in the content directory.`);
     }
     throw new Error(`Failed to parse content file ${filename}: ${(error as Error).message}`);

@@ -83,6 +83,6 @@ describe("verify-css.mjs probe contract (D10)", () => {
     // W3.1: the @theme block declares exactly Inter (sans) + Fira Code (mono) — the third
     // font entry is gone. Structural check, so this file carries no retired-font literal.
     const fontTokens = [...source.matchAll(/--font-[a-z-]+(?=\s*:)/g)].map((m) => m[0]);
-    expect(fontTokens).toEqual(["--font-sans", "--font-mono"]);
+    expect(fontTokens).toEqual(["--font-sans", "--font-mono", "--font-nerd"]);
   });
 });

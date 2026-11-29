@@ -24,7 +24,7 @@ export function ProjectList({
       uniqueTags={uniqueTags}
       getTags={p => p.technologies}
       getKey={p => p.slug}
-      gridClassName="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      gridClassName="flex flex-col gap-3"
       emptyMessage="No projects found for this tag."
       header={(activeTag, onTagClick) => (
         <TagFilterHeader title={title} subtitle={subtitle} tags={uniqueTags} activeTag={activeTag} onTagClick={onTagClick} />

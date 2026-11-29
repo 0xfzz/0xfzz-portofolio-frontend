@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { Stack } from "@/components/ui/layout";
+import { Text } from "@/components/ui/typography";
 
 interface PageHeaderProps {
   title: string;
@@ -8,29 +9,25 @@ interface PageHeaderProps {
   className?: string;
 }
 
-export function PageHeader({ 
-  title, 
-  subtitle, 
-  children, 
-  className 
+export function PageHeader({
+  title,
+  subtitle,
+  children,
+  className,
 }: PageHeaderProps) {
   return (
-    <div className={cn("space-y-4 mb-8 md:mb-10", className)}>
-      <div className="space-y-4">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-tight">
+    <Stack gap="sm-md" margin="bottom-header" className={className}>
+      <Stack gap="xs">
+        <Text as="h1" variant="h1">
           {title}
-        </h1>
+        </Text>
         {subtitle && (
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+          <Text variant="body" measure="lg">
             {subtitle}
-          </p>
+          </Text>
         )}
-      </div>
-      {children && (
-        <div className="pt-2">
-          {children}
-        </div>
-      )}
-    </div>
+      </Stack>
+      {children}
+    </Stack>
   );
 }

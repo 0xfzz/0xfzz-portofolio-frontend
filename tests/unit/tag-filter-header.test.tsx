@@ -55,11 +55,11 @@ describe("TagFilterHeader", () => {
     expect(container.textContent).not.toContain("   ");
   });
 
-  it("keeps the pinned flex flex-wrap gap-4 chip row", () => {
+  it("keeps the pinned flex flex-wrap gap-2 chip row", () => {
     const { container } = render(
       <TagFilterHeader title="T" subtitle="s" tags={["All"]} activeTag="All" onTagClick={vi.fn()} />
     );
-    expect(container.querySelector("div.flex.flex-wrap.gap-4")).not.toBeNull();
+    expect(container.querySelector("div.flex.flex-wrap.gap-2")).not.toBeNull();
   });
 
   it("renders title/subtitle through PageHeader (heading + paragraph)", () => {

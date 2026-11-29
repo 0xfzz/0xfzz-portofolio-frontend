@@ -1,9 +1,20 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+  font-family: "NerdFontsSymbols";
+  src: url("/fonts/SymbolsNerdFont.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-fira-code), monospace;
+  --font-sans: var(--font-inter), "NerdFontsSymbols", system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), "NerdFontsSymbols", monospace;
+  --font-nerd: "NerdFontsSymbols", monospace;
+
+  --leading-display: 1.1;
   
   --color-background: #ffffff;
   --color-foreground: #000000;
@@ -22,8 +33,12 @@
   
   --color-border: #e5e7eb;
   --color-border-subtle: #e4e4e4;
+  --color-border-hover: #d4d4d8;
   --color-input: #e5e7eb;
   --color-ring: #171717;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
 
   --color-chip: #e5e7eb;
 
@@ -119,6 +134,13 @@
 /* Spacing utility for lists */
 .content-list {
   @apply flex flex-col gap-4 my-8;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* --- Animations --- */
