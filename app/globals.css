@@ -251,3 +251,113 @@
     will-change: auto;
   }
 }
+:root {
+  --hl-0: #1b7479;
+  --hl-1: #2d9772;
+  --hl-2: #1a5b67;
+  --hl-3: #7bc4b4;
+  --hl-4: #b7e0d2;
+  --hl-5: #0e3746;
+  --hl-6: #1d626b;
+  --hl-7: #62bc83;
+  --hl-8: #185460;
+  --hl-9: #347955;
+  --hl-10: #194a50;
+  --hl-11: #2a8f6d;
+  --hl-12: #319d75;
+  --hl-13: #393a3e;
+  --hl-14: #6a4c41;
+  --hl-15: #2a8787;
+  --hl-16: #d2c097;
+  --hl-17: #609e59;
+  --hl-18: #57b57e;
+  --hl-19: #504643;
+  --hl-20: #f8f0d3;
+  --hl-21: #8e694d;
+  --hl-22: #b36143;
+  --hl-23: #795846;
+  --hl-24: #cd764c;
+  --hl-25: #9ed5c7;
+  --hl-26: #9c523c;
+  --hl-27: #a0927c;
+  --hl-28: #66b9a6;
+  --hl-29: #9b7d60;
+  --hl-30: #bea17d;
+  --hl-31: #1a4959;
+  --hl-32: #49a392;
+}
+
+.dark {
+  --hl-0: #2040ab;
+  --hl-1: #3161ff;
+  --hl-2: #152555;
+  --hl-3: #709aff;
+  --hl-4: #b3ccff;
+  --hl-5: #09090b;
+  --hl-6: #152555;
+  --hl-7: #709aff;
+  --hl-8: #152555;
+  --hl-9: #2040ab;
+  --hl-10: #152555;
+  --hl-11: #3161ff;
+  --hl-12: #3161ff;
+  --hl-13: #09090b;
+  --hl-14: #152555;
+  --hl-15: #2040ab;
+  --hl-16: #b3ccff;
+  --hl-17: #3161ff;
+  --hl-18: #709aff;
+  --hl-19: #152555;
+  --hl-20: #fafafa;
+  --hl-21: #2040ab;
+  --hl-22: #2040ab;
+  --hl-23: #2040ab;
+  --hl-24: #3161ff;
+  --hl-25: #b3ccff;
+  --hl-26: #2040ab;
+  --hl-27: #3161ff;
+  --hl-28: #709aff;
+  --hl-29: #3161ff;
+  --hl-30: #709aff;
+  --hl-31: #b3ccff;
+  --hl-32: #3161ff;
+}
+
+
+/* --- Hero landscape motion --- */
+.hl-bird {
+  transform-box: fill-box;
+  transform-origin: center;
+  shape-rendering: geometricPrecision;
+  will-change: transform;
+  animation:
+    hl-flap 0.7s ease-in-out infinite alternate,
+    hl-bird-drift 6s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--hl-i) * 0.12s),
+    calc(var(--hl-i) * -1.1s);
+}
+
+@keyframes hl-flap {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 1 0.78;
+  }
+}
+
+@keyframes hl-bird-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 3px -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-bird {
+    animation: none;
+  }
+}

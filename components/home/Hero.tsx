@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroLandscape } from "@/components/home/HeroLandscape";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
 import { Button } from "@/components/ui/button";
 import { Container, Section, Stack } from "@/components/ui/layout";
@@ -70,24 +71,7 @@ export function Hero({
           </Stack>
         </Container>
       </Section>
-      <Image
-        src="/images/hero-landscape-light.svg"
-        alt=""
-        width={384}
-        height={114}
-        sizes="100vw"
-        loading="eager"
-        className="w-full h-auto select-none dark:hidden"
-      />
-      <Image
-        src="/images/hero-landscape-dark.svg"
-        alt=""
-        width={384}
-        height={114}
-        sizes="100vw"
-        loading="eager"
-        className="hidden w-full h-auto select-none dark:block"
-      />
+      <HeroLandscape />
     </>
   );
 }
