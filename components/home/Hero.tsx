@@ -27,7 +27,7 @@ export function Hero({
               {data.title.split(" ").map((word, index) => (
                 <Stack key={index} direction="row" align="end" gap="sm-md">
                   {index === 2 && (
-                    <Stack margin="bottom-xs" motion="float">
+                    <Stack margin="bottom-xs" motion="float" placement="relative">
                       <Image
                         className="rounded-2xl -rotate-8 shadow-2xl w-12 h-auto md:w-20"
                         src={images.hero || "/face.JPEG"}
@@ -36,6 +36,16 @@ export function Hero({
                         height={140}
                         priority
                       />
+                      <Stack placement="photo-badge" motion="fly-in">
+                        <Image
+                          className="cup-badge w-10 h-auto md:w-16 select-none"
+                          src="/images/coffee-cup.svg"
+                          alt=""
+                          width={38}
+                          height={36}
+                          loading="eager"
+                        />
+                      </Stack>
                     </Stack>
                   )}
                   <Text

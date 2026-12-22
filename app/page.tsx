@@ -20,7 +20,7 @@ export default async function Home() {
         name={siteConfig.metadata.name}
         images={siteConfig.images}
       />
-      <Section rhythm="section" border="top">
+      <Section rhythm="section">
         <Container>
           <Stack direction="col-md-row" align="start" justify="between" gap="lg">
             <AboutMe summary={siteConfig.summary} />

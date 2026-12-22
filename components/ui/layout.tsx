@@ -207,6 +207,7 @@ const stackVariants = cva("flex", {
     motion: {
       none: "",
       float: "animate-float",
+      "fly-in": "animate-fly-in",
     },
     opacity: {
       default: "",
@@ -217,6 +218,7 @@ const stackVariants = cva("flex", {
       relative: "relative",
       "dropdown-menu": "absolute right-0 top-full mt-1.5 z-50 min-w-28",
       "dropdown-menu-up": "absolute left-0 right-0 bottom-full mb-1.5 z-50",
+      "photo-badge": "absolute left-1/2 -translate-x-1/2 -bottom-5 md:-bottom-7 z-10 w-max",
     },
   },
   defaultVariants: {
