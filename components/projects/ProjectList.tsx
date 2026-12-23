@@ -3,6 +3,7 @@
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { TagFilterGrid } from "@/components/shared/TagFilterGrid";
 import { TagFilterHeader } from "@/components/shared/TagFilterHeader";
+import { PageHeaderArt } from "@/components/layout/PageHeaderArt";
 import { Project } from "@/lib/content";
 
 interface ProjectListProps {
@@ -27,7 +28,24 @@ export function ProjectList({
       gridClassName="flex flex-col gap-3"
       emptyMessage="No projects found for this tag."
       header={(activeTag, onTagClick) => (
-        <TagFilterHeader title={title} subtitle={subtitle} tags={uniqueTags} activeTag={activeTag} onTagClick={onTagClick} />
+        <TagFilterHeader
+          title={title}
+          subtitle={subtitle}
+          tags={uniqueTags}
+          activeTag={activeTag}
+          onTagClick={onTagClick}
+          art={
+            <PageHeaderArt
+              src="/images/cat-project-pixel.svg"
+              width={159}
+              height={149}
+              mobileSrc="/images/cat-project-mobile-pixel.svg"
+              mobileWidth={112}
+              mobileHeight={105}
+              variant="wide"
+            />
+          }
+        />
       )}
       renderItem={p => <ProjectCard {...p} />}
     />

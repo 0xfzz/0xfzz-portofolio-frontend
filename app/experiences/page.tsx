@@ -13,6 +13,7 @@ import {
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PageHeaderArt } from "@/components/layout/PageHeaderArt";
 import { Section, Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import type { Metadata } from "next";
@@ -49,6 +50,17 @@ export default async function ExperiencesPage() {
       <PageHeader
         title={siteConfig.pages?.experiences?.title || "Experience"}
         subtitle={siteConfig.pages?.experiences?.subtitle}
+        art={
+          <PageHeaderArt
+            src="/images/cat-bucket-pixel.svg"
+            width={158}
+            height={145}
+            mobileSrc="/images/cat-bucket-mobile-pixel.svg"
+            mobileWidth={110}
+            mobileHeight={102}
+            variant="wide"
+          />
+        }
       />
 
       <Section rhythm="section" border="top">

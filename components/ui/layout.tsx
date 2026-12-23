@@ -154,6 +154,7 @@ const stackVariants = cva("flex", {
       "hero-words": "gap-x-3 md:gap-x-5 gap-y-0",
       meta: "gap-x-4 gap-y-2",
       baseline: "gap-x-3",
+      header: "gap-4 md:gap-6",
     },
     align: {
       stretch: "items-stretch",
