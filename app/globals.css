@@ -356,8 +356,34 @@
   }
 }
 
+.hl-cat-img {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+.hl-cat {
+  will-change: transform;
+  animation: hl-cat-peek 12s ease-in-out infinite;
+}
+
+@keyframes hl-cat-peek {
+  0%,
+  6% {
+    translate: 0 80px;
+  }
+  20%,
+  74% {
+    translate: 0 0;
+  }
+  90%,
+  100% {
+    translate: 0 80px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hl-bird {
+  .hl-bird,
+  .hl-cat {
     animation: none;
   }
 }
