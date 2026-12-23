@@ -369,7 +369,7 @@
 @keyframes hl-cat-peek {
   0%,
   6% {
-    translate: 0 80px;
+    translate: 0 140px;
   }
   20%,
   74% {
@@ -377,7 +377,7 @@
   }
   90%,
   100% {
-    translate: 0 80px;
+    translate: 0 140px;
   }
 }
 
