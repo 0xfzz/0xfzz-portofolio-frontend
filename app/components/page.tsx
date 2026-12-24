@@ -15,12 +15,18 @@ import { ContactCard } from "@/components/contact/ContactCard";
 import { ExperienceItem } from "@/components/experiences/ExperienceItem";
 import { CollaboratingCTA } from "@/components/shared/CollaboratingCTA";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Component Gallery | 0xfzz",
-  description:
-    "Living design system gallery showcasing unified primitives, Nerd Font icons, cohesive type scale, and composed portfolio components.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    title: "Component Gallery",
+    description:
+      "Living design system gallery showcasing unified primitives, Nerd Font icons, cohesive type scale, and composed portfolio components.",
+    path: "/components",
+    noIndex: true,
+    follow: true,
+  });
+}
 
 const TEXT_RUNGS = [
   { name: "display", label: "Display (Hero)", sample: "Hiii, I'm Faiz" },
@@ -386,7 +392,7 @@ export default function ComponentsGalleryPage() {
               <ProjectCard
                 title="Git-Based Portfolio"
                 description="Modular Next.js portfolio powered by Git submodules, strict design tokens, and Nerd Font icons."
-                slug="git-based-portofolio-system"
+                slug="git-based-portfolio-system"
                 technologies={["TypeScript", "Next.js"]}
               />
               <BlogCard
@@ -409,7 +415,7 @@ export default function ComponentsGalleryPage() {
                 icon="Linkedin"
                 title="LinkedIn"
                 subtext="Professional Network"
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/faiz-nurdiana-b02965231/"
               />
               <ContactCard
                 icon="Mail"

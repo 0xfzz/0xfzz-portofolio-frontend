@@ -166,6 +166,23 @@ const eslintConfig = defineConfig([
       "shadcn/no-arbitrary-values": "off",
     },
   },
+  {
+    files: [
+      "app/**/opengraph-image.tsx",
+      "app/**/twitter-image.tsx",
+      "lib/og-image.tsx",
+      "lib/og-theme.ts",
+    ],
+    rules: {
+      // ImageResponse (Satori) only accepts inline styles and literal colors;
+      // it cannot read CSS variables or design-system classes.
+      "shadcn/no-inline-styles": "off",
+      "shadcn/no-raw-colors": "off",
+      "shadcn/no-arbitrary-values": "off",
+      "shadcn/no-unknown-classes": "off",
+      "shadcn/require-static-classes": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

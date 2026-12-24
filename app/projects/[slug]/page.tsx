@@ -1,10 +1,20 @@
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getProjectSummaries, getSiteConfig } from "@/lib/content";
+import {
+  getProjectBySlug,
+  getProjectSummaries,
+  getRelatedProjects,
+  getSiteConfig,
+} from "@/lib/content";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ProjectHeader } from "@/components/project-details/ProjectHeader";
 import { ProjectSidebar } from "@/components/project-details/ProjectSidebar";
 import { ProjectContent } from "@/components/project-details/ProjectContent";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { RelatedProjects } from "@/components/shared/RelatedItems";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/layout";
+import { buildMetadata, getGeneratedOgImagePath } from "@/lib/seo";
+import { getBreadcrumbSchema, getProjectSchema } from "@/lib/seo/schema";
 import type { Metadata } from "next";
 
 export const dynamicParams = false;
@@ -29,28 +39,31 @@ export async function generateMetadata({
   if (!project || siteConfig.visibility?.projects === false) {
     return {
       title: "Project Not Found",
+      description: "The requested project could not be found.",
+      robots: { index: false, follow: false },
     };
   }
 
-  return {
-    title: `${project.title} | ${siteConfig.metadata.name}`,
+  const technologies = project.technologies.filter(
+    (tech) => tech && tech.trim() !== ""
+  );
+
+  return buildMetadata({
+    title: project.title,
     description: project.description,
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      type: "article",
-      images: project.image ? [{ url: project.image }] : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: project.title,
-      description: project.description,
-      images: project.image ? [project.image] : undefined,
-    },
-    alternates: {
-      canonical: `https://www.0xfzz.my.id/projects/${slug}`,
-    },
-  };
+    path: `/projects/${slug}`,
+    type: "article",
+    image: project.image || getGeneratedOgImagePath(`/projects/${slug}`),
+    imageAlt: `${project.title} — ${siteConfig.metadata.name}`,
+    ...(project.image ? {} : { imageWidth: 1200, imageHeight: 630 }),
+    ...(project.dateISO ? { publishedTime: project.dateISO } : {}),
+    ...(project.updatedISO ?? project.dateISO
+      ? { modifiedTime: project.updatedISO ?? project.dateISO }
+      : {}),
+    authors: [siteConfig.metadata.name],
+    section: "Projects",
+    tags: technologies,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -59,15 +72,32 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
-  const siteConfig = await getSiteConfig();
+  const [project, siteConfig] = await Promise.all([
+    getProjectBySlug(slug),
+    getSiteConfig(),
+  ]);
 
   if (!project || siteConfig.visibility?.projects === false) {
     notFound();
   }
 
+  const [related, projectSchema] = await Promise.all([
+    getRelatedProjects(slug),
+    getProjectSchema(project),
+  ]);
+
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: project.title, path: `/projects/${slug}` },
+  ];
+
   return (
     <PageContainer>
+      <JsonLd
+        data={[getBreadcrumbSchema(breadcrumbItems), projectSchema]}
+      />
+      <Breadcrumbs items={breadcrumbItems} />
       <ProjectHeader
         title={project.title}
         technologies={project.technologies}
@@ -90,6 +120,7 @@ export default async function ProjectDetailPage({
           content={project.body}
         />
       </Section>
+      <RelatedProjects projects={related} />
     </PageContainer>
   );
 }

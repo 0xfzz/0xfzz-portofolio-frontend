@@ -12,6 +12,7 @@ const articles = [
   {
     title: "Post One",
     date: "2026-01-01",
+    dateISO: "2026-01-01T00:00:00.000Z",
     tags: ["React"],
     slug: "post-one",
     description: "First post",
@@ -20,6 +21,7 @@ const articles = [
   {
     title: "Post Two",
     date: "2026-02-01",
+    dateISO: "2026-02-01T00:00:00.000Z",
     tags: ["Security"],
     slug: "post-two",
     description: "Second post",

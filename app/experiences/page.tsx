@@ -17,18 +17,28 @@ import { Section, Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import type { Metadata } from "next";
 import { Experience } from "@/lib/types";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { getWebPageSchema } from "@/lib/seo/schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
-  return {
-    title: `Experiences | ${siteConfig.metadata.name}`,
+
+  if (siteConfig.visibility?.experiences === false) {
+    return {
+      title: "Page Not Found",
+      description: "The requested page could not be found.",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return buildMetadata({
+    title: siteConfig.navigation?.experiences || "Experiences",
     description:
       siteConfig.pages?.experiences?.subtitle ||
       `Explore the professional journey of ${siteConfig.metadata.name}.`,
-    alternates: {
-      canonical: "https://www.0xfzz.my.id/experiences",
-    },
-  };
+    path: "/experiences",
+  });
 }
 
 export default async function ExperiencesPage() {
@@ -42,11 +52,21 @@ export default async function ExperiencesPage() {
   const otherExperiences = await getOtherExperiencesData();
   const educationData = await getEducationData();
   const awardsData = await getAwardsData();
+  const pageTitle = siteConfig.pages?.experiences?.title || "Experience";
+  const pageDescription =
+    siteConfig.pages?.experiences?.subtitle ||
+    `Explore the professional journey of ${siteConfig.metadata.name}.`;
+  const webPageSchema = getWebPageSchema({
+    name: pageTitle,
+    description: pageDescription,
+    path: "/experiences",
+  });
 
   return (
     <PageContainer>
+      <JsonLd data={webPageSchema} />
       <PageHeader
-        title={siteConfig.pages?.experiences?.title || "Experience"}
+        title={pageTitle}
         subtitle={siteConfig.pages?.experiences?.subtitle}
         art={
           <PageHeaderArt

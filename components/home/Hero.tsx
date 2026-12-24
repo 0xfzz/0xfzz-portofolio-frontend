@@ -18,6 +18,7 @@ function buildSrcSet(extension: "avif" | "webp" | "jpg") {
 export function Hero({
   data,
   resumeLabel,
+  name,
   images,
 }: {
   data: HeroConfig;
@@ -56,7 +57,7 @@ export function Hero({
                             src="/images/hero-avatar-256.jpg"
                             srcSet={buildSrcSet("jpg")}
                             sizes="(min-width: 768px) 80px, 48px"
-                            alt="smile"
+                            alt={name ?? "Faiz Nurdiana"}
                             width={110}
                             height={140}
                             fetchPriority="high"
@@ -67,7 +68,7 @@ export function Hero({
                         <Image
                           className="rounded-2xl -rotate-8 shadow-2xl w-12 h-auto md:w-20"
                           src={heroImage}
-                          alt="smile"
+                          alt={name ?? "Faiz Nurdiana"}
                           width={110}
                           height={140}
                           loading="eager"
@@ -79,6 +80,7 @@ export function Hero({
                           className="cup-badge w-10 h-auto md:w-16 select-none"
                           src="/images/coffee-cup.svg"
                           alt=""
+                          aria-hidden="true"
                           width={38}
                           height={36}
                         />

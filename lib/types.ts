@@ -4,6 +4,7 @@ export interface SiteMetadata {
   title: string;
   name: string;
   description: string;
+  keywords?: string[];
 }
 
 export interface VisibilityConfig {
@@ -131,6 +132,9 @@ export interface TechStackData {
 export interface Article {
   title: string;
   date: string;
+  dateISO: string;
+  updated?: string;
+  updatedISO?: string;
   tags: string[];
   slug: string;
   image?: string;
@@ -142,6 +146,10 @@ export interface Article {
 export interface Project {
   title: string;
   description: string;
+  date?: string;
+  dateISO?: string;
+  updated?: string;
+  updatedISO?: string;
   image?: string;
   slug: string;
   technologies: string[];

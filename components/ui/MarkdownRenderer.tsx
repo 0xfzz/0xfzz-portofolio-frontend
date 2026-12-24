@@ -10,6 +10,29 @@ interface MarkdownRendererProps {
   placeholder?: string;
 }
 
+function nodeToText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(nodeToText).join("");
+  }
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return nodeToText(node.props.children);
+  }
+  return "";
+}
+
+function slugifyHeading(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export function MarkdownRenderer({
   content,
   placeholder = "*Start writing to see the preview...*",
@@ -18,26 +41,50 @@ export function MarkdownRenderer({
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
-        h1: ({ children }) => (
-          <h1 className="text-2xl md:text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0">
-            {children}
-          </h1>
-        ),
-        h2: ({ children }) => (
-          <h2 className="text-xl md:text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0">
-            {children}
-          </h2>
-        ),
-        h3: ({ children }) => (
-          <h3 className="text-lg text-subtitle mt-5 mb-2">
-            {children}
-          </h3>
-        ),
-        h4: ({ children }) => (
-          <h4 className="text-base text-subtitle mt-4 mb-1.5">
-            {children}
-          </h4>
-        ),
+        h1: ({ children }) => {
+          const id = slugifyHeading(nodeToText(children));
+          return (
+            <h2
+              id={id || undefined}
+              className="text-2xl md:text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0"
+            >
+              {children}
+            </h2>
+          );
+        },
+        h2: ({ children }) => {
+          const id = slugifyHeading(nodeToText(children));
+          return (
+            <h3
+              id={id || undefined}
+              className="text-xl md:text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0"
+            >
+              {children}
+            </h3>
+          );
+        },
+        h3: ({ children }) => {
+          const id = slugifyHeading(nodeToText(children));
+          return (
+            <h4
+              id={id || undefined}
+              className="text-lg text-subtitle mt-5 mb-2"
+            >
+              {children}
+            </h4>
+          );
+        },
+        h4: ({ children }) => {
+          const id = slugifyHeading(nodeToText(children));
+          return (
+            <h5
+              id={id || undefined}
+              className="text-base text-subtitle mt-4 mb-1.5"
+            >
+              {children}
+            </h5>
+          );
+        },
         p: ({ children }) => (
           <p className="text-base text-muted-foreground leading-relaxed mb-3.5 last:mb-0 text-pretty break-words">
             {children}
@@ -163,15 +210,25 @@ export function MarkdownRenderer({
         tr: ({ children }) => (
           <tr className="hover:bg-table-row-hover transition-colors">{children}</tr>
         ),
-        img: ({ src, alt }) => (
-          // Markdown images come from dynamic content with arbitrary dimensions
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={alt || ""}
-            className="max-w-full h-auto rounded-xl border border-border-subtle my-6"
-          />
-        ),
+        img: ({ src, alt }) => {
+          const altText = alt || "";
+          if (process.env.NODE_ENV !== "production" && !altText.trim()) {
+            console.warn(
+              `Markdown image is missing alt text: ${typeof src === "string" ? src : "[unknown src]"}`
+            );
+          }
+          return (
+            // Markdown images come from dynamic content with arbitrary dimensions
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={src}
+              alt={altText}
+              loading="lazy"
+              decoding="async"
+              className="max-w-full h-auto rounded-xl border border-border-subtle my-6"
+            />
+          );
+        },
         a: ({ children, href, title }) => {
           const isExternal = href?.startsWith("http");
           return (

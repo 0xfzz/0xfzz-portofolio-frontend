@@ -42,6 +42,31 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects/git-based-portofolio-system",
+        destination: "/projects/git-based-portfolio-system",
+        statusCode: 301,
+      },
+      {
+        source:
+          "/blog/first-blog-content-upcoming-fun-projects-and-little-bit-introduction",
+        destination: "/blog/introduction-and-upcoming-projects",
+        statusCode: 301,
+      },
+      {
+        source: "/site.webmanifest",
+        destination: "/manifest.webmanifest",
+        statusCode: 301,
+      },
+      {
+        source: "/feed.xml",
+        destination: "/rss.xml",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -69,12 +94,16 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: ASSET_CACHE }],
       },
       {
-        source: "/site.webmanifest",
+        source: "/manifest.webmanifest",
         headers: [{ key: "Cache-Control", value: ASSET_CACHE }],
       },
       {
         source: "/llms.txt",
         headers: [{ key: "Cache-Control", value: ASSET_CACHE }],
+      },
+      {
+        source: "/rss.xml",
+        headers: [{ key: "Cache-Control", value: HTML_CACHE }],
       },
       {
         source: "/blog/:slug*",

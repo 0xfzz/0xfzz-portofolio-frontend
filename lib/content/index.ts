@@ -1,5 +1,6 @@
 // Main SDK Entry Point
 export * from "./config";
+export * from "./git";
 export * from "./markdown";
 export * from "./resume";
 
