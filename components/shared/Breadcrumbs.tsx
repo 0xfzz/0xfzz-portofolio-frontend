@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 
@@ -28,7 +27,9 @@ export function Breadcrumbs({ items }: { items: BreadcrumbNavItem[] }) {
             gap="xs"
           >
             {index > 0 && (
-              <Icon name="ChevronRight" size="xs" tone="meta" />
+              <Text as="span" variant="meta" aria-hidden="true">
+                ›
+              </Text>
             )}
             {isLast ? (
               <Text as="span" variant="meta" aria-current="page">
