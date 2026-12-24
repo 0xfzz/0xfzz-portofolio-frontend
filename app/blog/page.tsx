@@ -1,5 +1,5 @@
 import { BlogList } from "@/components/blog/BlogList";
-import { getArticles, getSiteConfig } from "@/lib/content";
+import { getArticleSummaries, getSiteConfig } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
 import type { Metadata } from 'next';
@@ -22,7 +22,7 @@ export default async function BlogPage() {
     notFound();
   }
 
-  const articles = await getArticles();
+  const articles = await getArticleSummaries();
 
   // Extract unique tags and sort them
   const allTags = articles.flatMap(article => article.tags);

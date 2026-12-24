@@ -1,132 +1,9 @@
-"use client";
-
-import React, { useCallback, useEffect, useRef, useState } from "react";
-
-const LANDSCAPE_WIDTH = 384;
-
-// Topmost opaque pixel per column of the main landscape art (mountain,
-// houses, Tugu, trees, carriage). The cat is only visible in the sky above it,
-// so nothing leaks through transparent holes at the bottom dissolve.
-const SKYLINE: number[] = [41,41,40,40,39,39,38,37,36,36,35,34,33,32,31,31,30,29,28,27,26,25,24,24,23,22,21,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,3,3,4,4,5,5,5,5,6,6,6,6,5,5,5,4,4,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,30,30,31,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,46,47,47,47,48,48,49,50,51,52,53,54,55,56,57,58,58,59,59,59,59,59,59,59,59,59,59,58,58,58,57,57,57,57,57,57,57,57,57,58,58,58,59,59,60,60,60,61,61,61,62,62,62,62,62,62,62,63,63,63,63,64,64,64,65,65,65,65,65,66,66,66,66,66,66,66,66,66,67,67,68,68,68,68,69,69,69,69,69,70,70,70,70,70,71,71,71,72,72,72,73,73,73,73,73,73,73,72,72,71,71,71,70,70,70,70,70,70,69,69,69,69,69,69,69,70,70,70,69,69,68,68,68,67,67,67,66,66,66,66,66,65,65,65,64,64,64,63,63,63,63,63,63,63,63,63,63,63,63,62,59,59,59,60,59,58,60,60,61,65,65,65,65,65,65,66,63,62,61,61,59,59,59,59,58,57,54,53,51,51,50,49,49,49,49,48,47,46,46,46,46,46,46,46,47,48,49,49,49,49,50,51,52,53,52,52,52,49,27,26,26,25,19,15,19,25,26,26,27,49,52,52,52,51,50,49,48,45,43,42,42,41,39,38,38,38,39,39,39,38,36,35,35,36,35,34,34,33,33,34,34,34,35,35,36,36,36,36,37,38,38,38,38,39,41,42];
+import type { CSSProperties } from "react";
+import { PeekingCats } from "./PeekingCats";
 
 const SKY_CLIP = "M0 0H384V42H383V41H382V39H381V38H380V38H379V38H378V38H377V37H376V36H375V36H374V36H373V36H372V35H371V35H370V34H369V34H368V34H367V33H366V33H365V34H364V34H363V35H362V36H361V35H360V35H359V36H358V38H357V39H356V39H355V39H354V38H353V38H352V38H351V39H350V41H349V42H348V42H347V43H346V45H345V48H344V49H343V50H342V51H341V52H340V52H339V52H338V49H337V27H336V26H335V26H334V25H333V19H332V15H331V19H330V25H329V26H328V26H327V27H326V49H325V52H324V52H323V52H322V53H321V52H320V51H319V50H318V49H317V49H316V49H315V49H314V48H313V47H312V46H311V46H310V46H309V46H308V46H307V46H306V46H305V47H304V48H303V49H302V49H301V49H300V49H299V50H298V51H297V51H296V53H295V54H294V57H293V58H292V59H291V59H290V59H289V59H288V61H287V61H286V62H285V63H284V66H283V65H282V65H281V65H280V65H279V65H278V65H277V61H276V60H275V60H274V58H273V59H272V60H271V59H270V59H269V59H268V62H267V63H266V63H265V63H264V63H263V63H262V63H261V63H260V63H259V63H258V63H257V63H256V63H255V64H254V64H253V64H252V65H251V65H250V65H249V66H248V66H247V66H246V66H245V66H244V67H243V67H242V67H241V68H240V68H239V68H238V69H237V69H236V70H235V70H234V70H233V69H232V69H231V69H230V69H229V69H228V69H227V69H226V70H225V70H224V70H223V70H222V70H221V70H220V71H219V71H218V71H217V72H216V72H215V73H214V73H213V73H212V73H211V73H210V73H209V73H208V72H207V72H206V72H205V71H204V71H203V71H202V70H201V70H200V70H199V70H198V70H197V69H196V69H195V69H194V69H193V69H192V68H191V68H190V68H189V68H188V67H187V67H186V66H185V66H184V66H183V66H182V66H181V66H180V66H179V66H178V66H177V65H176V65H175V65H174V65H173V65H172V64H171V64H170V64H169V63H168V63H167V63H166V63H165V62H164V62H163V62H162V62H161V62H160V62H159V62H158V61H157V61H156V61H155V60H154V60H153V60H152V59H151V59H150V58H149V58H148V58H147V57H146V57H145V57H144V57H143V57H142V57H141V57H140V57H139V57H138V58H137V58H136V58H135V59H134V59H133V59H132V59H131V59H130V59H129V59H128V59H127V59H126V59H125V58H124V58H123V57H122V56H121V55H120V54H119V53H118V52H117V51H116V50H115V49H114V48H113V48H112V47H111V47H110V47H109V46H108V46H107V45H106V44H105V43H104V42H103V41H102V40H101V39H100V38H99V37H98V36H97V35H96V34H95V33H94V32H93V31H92V31H91V30H90V30H89V30H88V29H87V28H86V27H85V26H84V25H83V24H82V23H81V22H80V21H79V20H78V19H77V17H76V16H75V15H74V14H73V13H72V12H71V11H70V10H69V9H68V8H67V7H66V6H65V5H64V4H63V4H62V4H61V5H60V5H59V5H58V6H57V6H56V6H55V6H54V5H53V5H52V5H51V5H50V4H49V4H48V3H47V3H46V3H45V4H44V5H43V6H42V7H41V8H40V9H39V10H38V11H37V12H36V13H35V14H34V15H33V16H32V17H31V18H30V19H29V20H28V21H27V21H26V22H25V23H24V24H23V24H22V25H21V26H20V27H19V28H18V29H17V30H16V31H15V31H14V32H13V33H12V34H11V35H10V36H9V36H8V37H7V38H6V39H5V39H4V40H3V40H2V41H1V41H0V0Z";
 
-type PeekCat = {
-  src: string;
-  width: number;
-  height: number;
-  contentTop: number;
-  eyeBox: { x0: number; x1: number; bottom: number };
-};
-
-// Both cats have the same 90x92 native pixel content, so they render at the
-// same monster scale in the landscape.
-const PEEK_CATS: PeekCat[] = [
-  {
-    src: "/images/cat2-pixel.svg",
-    width: 128,
-    height: 128,
-    contentTop: 18,
-    eyeBox: { x0: 38, x1: 84, bottom: 55 },
-  },
-  {
-    src: "/images/cat-pixel.svg",
-    width: 103,
-    height: 102,
-    contentTop: 5,
-    eyeBox: { x0: 34, x1: 68, bottom: 42 },
-  },
-];
-
-type CatPlacement = { src: string; x: number; y: number };
-
-function skyMin(x0: number, x1: number): number {
-  let min = 114;
-  for (let x = Math.max(0, x0); x <= Math.min(LANDSCAPE_WIDTH - 1, x1); x++) {
-    min = Math.min(min, SKYLINE[x]);
-  }
-  return min;
-}
-
-function placementsFor(cat: PeekCat): { x: number; y: number }[] {
-  const out: { x: number; y: number }[] = [];
-  for (let x = 0; x <= LANDSCAPE_WIDTH - cat.width; x++) {
-    // Raise the cat just enough that its eyes clear the foreground silhouette.
-    const top = skyMin(x + cat.eyeBox.x0, x + cat.eyeBox.x1);
-    const minY = -cat.contentTop;
-    const y = Math.max(minY, top - cat.eyeBox.bottom - 2);
-    if (top - cat.eyeBox.bottom - 2 >= minY) out.push({ x, y });
-  }
-  return out;
-}
-
-const CAT_PLACEMENTS = PEEK_CATS.map((cat) => placementsFor(cat));
-
-const DOUBLE_PLACEMENTS: [CatPlacement, CatPlacement][] = [];
-for (const a of CAT_PLACEMENTS[0]) {
-  for (const b of CAT_PLACEMENTS[1]) {
-    const gap = 12;
-    if (a.x + PEEK_CATS[0].width + gap <= b.x || b.x + PEEK_CATS[1].width + gap <= a.x) {
-      DOUBLE_PLACEMENTS.push([
-        { src: PEEK_CATS[0].src, x: a.x, y: a.y },
-        { src: PEEK_CATS[1].src, x: b.x, y: b.y },
-      ]);
-    }
-  }
-}
-
-function randomPlacement(catIndex: number): CatPlacement {
-  const list = CAT_PLACEMENTS[catIndex];
-  const spot = list[Math.floor(Math.random() * list.length)];
-  return { src: PEEK_CATS[catIndex].src, x: spot.x, y: spot.y };
-}
-
-function randomPeeks(prev: CatPlacement[]): CatPlacement[] {
-  const both = Math.random() < 0.35;
-  if (both && DOUBLE_PLACEMENTS.length > 0) {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const pair = DOUBLE_PLACEMENTS[Math.floor(Math.random() * DOUBLE_PLACEMENTS.length)];
-      const same =
-        prev.length === pair.length &&
-        pair[0].x === prev[0].x &&
-        pair[1].x === prev[1].x;
-      if (!same) return pair;
-    }
-    return DOUBLE_PLACEMENTS[0];
-  }
-  const catIndex = Math.floor(Math.random() * PEEK_CATS.length);
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const next = randomPlacement(Math.floor(Math.random() * PEEK_CATS.length));
-    const same = prev.length === 1 && prev[0].src === next.src && prev[0].x === next.x;
-    if (!same) return [next];
-  }
-  return [randomPlacement(catIndex)];
-}
-
-const INITIAL_PEEK: CatPlacement[] = [
-  { src: PEEK_CATS[1].src, x: CAT_PLACEMENTS[1][0].x, y: CAT_PLACEMENTS[1][0].y },
-];
-
 export function HeroLandscape() {
-  const [peeks, setPeeks] = useState<CatPlacement[]>(INITIAL_PEEK);
-  const lastPickRef = useRef(0);
-
-  const pickNextPeek = useCallback(() => {
-    setPeeks((prev) => randomPeeks(prev));
-  }, []);
-
-  const handleIteration = useCallback(() => {
-    const now = performance.now();
-    if (now - lastPickRef.current < 500) return;
-    lastPickRef.current = now;
-    pickNextPeek();
-  }, [pickNextPeek]);
-
-  useEffect(() => {
-    const id = window.setTimeout(pickNextPeek, 0);
-    return () => window.clearTimeout(id);
-  }, [pickNextPeek]);
-
   return (
     <svg
       viewBox="0 0 384 114"
@@ -142,23 +19,7 @@ export function HeroLandscape() {
         </clipPath>
       </defs>
       {/* Peeking cats, drawn behind every foreground layer */}
-      {peeks.map((peek) => {
-        const cat = PEEK_CATS.find((item) => item.src === peek.src) ?? PEEK_CATS[1];
-        return (
-          <g key={peek.src} aria-hidden="true" clipPath="url(#hl-cat-clip)">
-            <g className="hl-cat" onAnimationIteration={handleIteration}>
-              <image
-                href={cat.src}
-                x={peek.x}
-                y={peek.y}
-                width={cat.width}
-                height={cat.height}
-                className="hl-cat-img"
-              />
-            </g>
-          </g>
-        );
-      })}
+      <PeekingCats />
       {/* Static base: mountain, houses, Tugu Jogja, ground, dissolve */}
       <g>
         <path fill="var(--hl-0)" d="M61 5h1v1h-1zM49 6h1v1h-1zM59 6h3v1h-3zM51 7h11v1h-11zM52 8h9v1h-9zM39 9h1v1h-1zM54 9h6v1h-6zM38 10h2v1h-2zM43 10h1v1h-1zM55 10h4v1h-4zM37 11h3v1h-3zM42 11h1v1h-1zM56 11h3v1h-3zM36 12h3v1h-3zM41 12h2v1h-2zM56 12h2v1h-2zM35 13h3v1h-3zM40 13h3v1h-3zM56 13h3v1h-3zM34 14h4v1h-4zM40 14h2v1h-2zM57 14h2v1h-2zM33 15h4v1h-4zM39 15h2v1h-2zM57 15h2v1h-2zM32 16h4v1h-4zM37 16h3v1h-3zM58 16h1v1h-1zM31 17h8v1h-8zM44 17h1v1h-1zM59 17h1v1h-1zM30 18h8v1h-8zM42 18h2v1h-2zM48 18h1v1h-1zM59 18h1v1h-1zM29 19h8v1h-8zM41 19h3v1h-3zM48 19h1v1h-1zM60 19h1v1h-1zM28 20h8v1h-8zM40 20h4v1h-4zM47 20h1v1h-1zM60 20h2v1h-2zM26 21h9v1h-9zM39 21h4v1h-4zM47 21h1v1h-1zM49 21h1v1h-1zM61 21h1v1h-1zM25 22h9v1h-9zM36 22h6v1h-6zM46 22h2v1h-2zM49 22h1v1h-1zM61 22h2v1h-2zM24 23h9v1h-9zM35 23h7v1h-7zM46 23h4v1h-4zM61 23h3v1h-3zM22 24h19v1h-19zM45 24h5v1h-5zM62 24h3v1h-3zM21 25h9v1h-9zM32 25h9v1h-9zM44 25h5v1h-5zM64 25h2v1h-2zM20 26h9v1h-9zM32 26h8v1h-8zM43 26h6v1h-6zM65 26h4v1h-4zM19 27h9v1h-9zM29 27h11v1h-11zM42 27h6v1h-6zM66 27h3v1h-3zM76 27h1v1h-1zM18 28h9v1h-9zM28 28h12v1h-12zM42 28h6v1h-6zM50 28h1v1h-1zM67 28h3v1h-3zM76 28h2v1h-2zM17 29h22v1h-22zM41 29h5v1h-5zM49 29h2v1h-2zM67 29h4v1h-4zM16 30h9v1h-9zM26 30h13v1h-13zM40 30h5v1h-5zM49 30h1v1h-1zM58 30h1v1h-1zM68 30h4v1h-4zM14 31h24v1h-24zM39 31h6v1h-6zM48 31h2v1h-2zM58 31h1v1h-1zM68 31h5v1h-5zM13 32h25v1h-25zM39 32h5v1h-5zM48 32h3v1h-3zM57 32h3v1h-3zM69 32h5v1h-5zM80 32h2v1h-2zM12 33h32v1h-32zM48 33h3v1h-3zM57 33h3v1h-3zM69 33h6v1h-6zM81 33h2v1h-2zM11 34h33v1h-33zM47 34h3v1h-3zM56 34h4v1h-4zM70 34h2v1h-2zM73 34h3v1h-3zM82 34h2v1h-2zM10 35h9v1h-9zM24 35h20v1h-20zM47 35h3v1h-3zM56 35h4v1h-4zM64 35h2v1h-2zM71 35h1v1h-1zM75 35h2v1h-2zM84 35h1v1h-1zM8 36h7v1h-7zM16 36h1v1h-1zM26 36h17v1h-17zM47 36h3v1h-3zM56 36h4v1h-4zM64 36h3v1h-3zM71 36h1v1h-1zM76 36h1v1h-1zM85 36h1v1h-1zM7 37h6v1h-6zM27 37h1v1h-1zM30 37h13v1h-13zM46 37h4v1h-4zM56 37h5v1h-5zM65 37h3v1h-3zM71 37h2v1h-2zM6 38h3v1h-3zM31 38h12v1h-12zM45 38h6v1h-6zM57 38h4v1h-4zM66 38h3v1h-3zM71 38h3v1h-3zM4 39h4v1h-4zM31 39h11v1h-11zM44 39h7v1h-7zM57 39h4v1h-4zM67 39h8v1h-8zM2 40h3v1h-3zM32 40h5v1h-5zM39 40h13v1h-13zM57 40h4v1h-4zM68 40h8v1h-8zM0 41h4v1h-4zM40 41h13v1h-13zM58 41h3v1h-3zM70 41h6v1h-6zM0 42h2v1h-2zM42 42h11v1h-11zM58 42h3v1h-3zM72 42h5v1h-5zM88 42h1v1h-1zM0 43h2v1h-2zM41 43h11v1h-11zM59 43h3v1h-3zM73 43h5v1h-5zM88 43h2v1h-2zM0 44h1v1h-1zM43 44h9v1h-9zM55 44h1v1h-1zM60 44h2v1h-2zM75 44h4v1h-4zM89 44h3v1h-3zM100 44h2v1h-2zM45 45h6v1h-6zM54 45h2v1h-2zM60 45h3v1h-3zM76 45h4v1h-4zM90 45h4v1h-4zM100 45h3v1h-3zM46 46h5v1h-5zM53 46h4v1h-4zM60 46h4v1h-4zM77 46h4v1h-4zM90 46h5v1h-5zM102 46h2v1h-2zM46 47h4v1h-4zM52 47h7v1h-7zM60 47h5v1h-5zM78 47h5v1h-5zM92 47h5v1h-5zM103 47h2v1h-2zM46 48h4v1h-4zM51 48h15v1h-15zM71 48h2v1h-2zM79 48h5v1h-5zM87 48h1v1h-1zM93 48h6v1h-6zM104 48h2v1h-2zM38 49h1v1h-1zM47 49h2v1h-2zM51 49h16v1h-16zM71 49h4v1h-4zM80 49h10v1h-10zM94 49h9v1h-9zM105 49h2v1h-2zM47 50h1v1h-1zM50 50h17v1h-17zM69 50h8v1h-8zM81 50h11v1h-11zM96 50h4v1h-4zM104 50h4v1h-4zM46 51h2v1h-2zM50 51h18v1h-18zM72 51h7v1h-7zM82 51h12v1h-12zM97 51h5v1h-5zM106 51h4v1h-4zM46 52h1v1h-1zM49 52h19v1h-19zM74 52h6v1h-6zM83 52h21v1h-21zM105 52h5v1h-5zM49 53h20v1h-20zM75 53h7v1h-7zM83 53h29v1h-29zM50 54h21v1h-21zM77 54h9v1h-9zM89 54h9v1h-9zM101 54h13v1h-13zM51 55h22v1h-22zM79 55h8v1h-8zM90 55h8v1h-8zM104 55h12v1h-12zM52 56h24v1h-24zM80 56h7v1h-7zM91 56h8v1h-8zM107 56h12v1h-12zM52 57h9v1h-9zM62 57h16v1h-16zM80 57h7v1h-7zM95 57h5v1h-5zM109 57h11v1h-11zM53 58h3v1h-3zM61 58h25v1h-25zM95 58h6v1h-6zM110 58h15v1h-15zM54 59h1v1h-1zM61 59h24v1h-24zM96 59h5v1h-5zM111 59h15v1h-15zM54 60h1v1h-1zM62 60h2v1h-2zM65 60h21v1h-21zM95 60h7v1h-7zM115 60h13v1h-13zM61 61h25v1h-25zM96 61h7v1h-7zM118 61h12v1h-12zM54 62h1v1h-1zM62 62h10v1h-10zM73 62h3v1h-3zM78 62h8v1h-8zM93 62h2v1h-2zM96 62h2v1h-2zM100 62h3v1h-3zM120 62h12v1h-12zM55 63h2v1h-2zM63 63h8v1h-8zM78 63h7v1h-7zM90 63h1v1h-1zM94 63h4v1h-4zM101 63h4v1h-4zM110 63h4v1h-4zM122 63h11v1h-11zM55 64h1v1h-1zM58 64h3v1h-3zM62 64h9v1h-9zM78 64h7v1h-7zM87 64h4v1h-4zM94 64h4v1h-4zM102 64h5v1h-5zM109 64h7v1h-7zM123 64h13v1h-13zM52 65h3v1h-3zM57 65h14v1h-14zM79 65h6v1h-6zM86 65h3v1h-3zM90 65h9v1h-9zM103 65h3v1h-3zM110 65h9v1h-9zM125 65h13v1h-13zM50 66h20v1h-20zM80 66h8v1h-8zM90 66h13v1h-13zM111 66h10v1h-10zM126 66h3v1h-3zM131 66h12v1h-12zM51 67h18v1h-18zM80 67h7v1h-7zM89 67h4v1h-4zM94 67h10v1h-10zM112 67h11v1h-11zM132 67h14v1h-14zM52 68h17v1h-17zM80 68h7v1h-7zM89 68h17v1h-17zM113 68h1v1h-1zM116 68h8v1h-8zM134 68h12v1h-12zM53 69h15v1h-15zM81 69h6v1h-6zM89 69h21v1h-21zM112 69h1v1h-1zM118 69h8v1h-8zM135 69h12v1h-12zM54 70h14v1h-14zM89 70h19v1h-19zM110 70h4v1h-4zM119 70h13v1h-13zM135 70h18v1h-18zM58 71h2v1h-2zM62 71h2v1h-2zM89 71h2v1h-2zM93 71h5v1h-5zM101 71h2v1h-2zM104 71h7v1h-7zM112 71h2v1h-2zM119 71h16v1h-16zM136 71h18v1h-18zM96 72h1v1h-1zM104 72h10v1h-10zM119 72h38v1h-38zM104 73h9v1h-9zM119 73h8v1h-8zM133 73h11v1h-11zM105 74h10v1h-10zM119 74h6v1h-6zM126 74h1v1h-1zM374 74h1v1h-1zM377 74h1v1h-1zM382 74h2v1h-2zM105 75h11v1h-11zM119 75h3v1h-3zM373 75h2v1h-2zM376 75h2v1h-2zM379 75h5v1h-5zM106 76h12v1h-12zM119 76h3v1h-3zM373 76h2v1h-2zM376 76h2v1h-2zM379 76h5v1h-5zM108 77h16v1h-16zM132 77h3v1h-3zM374 77h2v1h-2zM377 77h1v1h-1zM379 77h5v1h-5zM110 78h9v1h-9zM121 78h2v1h-2zM131 78h1v1h-1zM378 78h2v1h-2zM382 78h2v1h-2zM112 79h6v1h-6zM137 79h1v1h-1zM381 79h3v1h-3zM346 80h5v1h-5zM382 80h2v1h-2zM333 81h4v1h-4zM344 81h11v1h-11zM356 81h1v1h-1zM335 82h6v1h-6zM344 82h9v1h-9zM337 83h5v1h-5zM345 83h5v1h-5zM351 83h1v1h-1zM360 83h1v1h-1zM365 83h1v1h-1zM350 84h3v1h-3zM280 85h1v1h-1zM350 85h9v1h-9zM372 85h1v1h-1zM0 86h1v1h-1zM11 86h2v1h-2zM337 86h1v1h-1zM351 86h5v1h-5zM357 86h1v1h-1zM359 86h1v1h-1zM361 86h1v1h-1zM0 87h2v1h-2zM274 87h1v1h-1zM351 87h1v1h-1zM0 88h2v1h-2zM6 88h1v1h-1zM10 88h1v1h-1zM81 88h1v1h-1zM343 88h1v1h-1zM364 88h1v1h-1zM132 90h1v1h-1zM135 91h1v1h-1zM145 91h1v1h-1zM203 92h1v1h-1zM83 93h3v1h-3zM162 94h1v1h-1zM237 94h1v1h-1zM239 94h2v1h-2zM355 94h2v1h-2zM41 96h1v1h-1zM240 96h1v1h-1zM31 97h3v1h-3zM35 97h1v1h-1zM38 97h1v1h-1zM35 98h1v1h-1zM346 98h1v1h-1zM45 99h1v1h-1zM336 99h1v1h-1zM339 99h1v1h-1zM339 100h1v1h-1zM31 101h2v1h-2zM35 101h2v1h-2zM335 101h1v1h-1zM334 102h3v1h-3zM336 103h2v1h-2zM49 104h1v1h-1zM56 104h2v1h-2zM312 108h2v1h-2zM317 108h3v1h-3z"/>
@@ -251,28 +112,28 @@ export function HeroLandscape() {
       </g>
       {/* Birds */}
       <g>
-        <g className="hl-bird" style={{ "--hl-i": 0 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 0 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M82 11h1v1h-1zM88 11h1v1h-1zM83 12h1v1h-1zM87 12h1v1h-1zM84 13h1v1h-1zM86 13h1v1h-1zM85 14h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 1 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 1 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M90 6h1v1h-1zM94 6h1v1h-1zM91 7h1v1h-1zM93 7h1v1h-1zM92 8h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 2 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 2 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M91 16h1v1h-1zM95 16h1v1h-1zM92 17h1v1h-1zM94 17h1v1h-1zM93 18h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 3 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 3 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M99 10h1v1h-1zM105 10h1v1h-1zM100 11h1v1h-1zM104 11h1v1h-1zM101 12h1v1h-1zM103 12h1v1h-1zM102 13h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 4 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 4 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M344 18h1v1h-1zM350 18h1v1h-1zM345 19h1v1h-1zM349 19h1v1h-1zM346 20h1v1h-1zM348 20h1v1h-1zM347 21h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 5 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 5 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M352 13h1v1h-1zM356 13h1v1h-1zM353 14h1v1h-1zM355 14h1v1h-1zM354 15h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 6 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 6 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M352 24h1v1h-1zM356 24h1v1h-1zM353 25h1v1h-1zM355 25h1v1h-1zM354 26h1v1h-1z"/>
         </g>
-        <g className="hl-bird" style={{ "--hl-i": 7 } as React.CSSProperties}>
+        <g className="hl-bird" style={{ "--hl-i": 7 } as CSSProperties}>
           <path fill="var(--hl-31)" d="M359 19h1v1h-1zM363 19h1v1h-1zM360 20h1v1h-1zM362 20h1v1h-1zM361 21h1v1h-1z"/>
         </g>
       </g>

@@ -3,19 +3,17 @@ import { AboutMe } from "@/components/home/AboutMe";
 import { TechStack } from "@/components/home/TechStack";
 import { Projects } from "@/components/home/Projects";
 import { Container, Section, Stack } from "@/components/ui/layout";
-import { getSiteConfig, getProjects, getTechStackData, getResumeData } from "@/lib/content";
+import { getSiteConfig, getProjectSummaries, getTechStackData } from "@/lib/content";
 
 export default async function Home() {
   const siteConfig = await getSiteConfig();
   const techStackData = await getTechStackData();
-  const projects = await getProjects();
-  const resumeData = await getResumeData();
+  const projects = await getProjectSummaries();
 
   return (
     <main className="relative flex flex-col text-foreground">
       <Hero
         data={siteConfig.hero}
-        resumeData={resumeData}
         resumeLabel="Download Resume"
         name={siteConfig.metadata.name}
         images={siteConfig.images}

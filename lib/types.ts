@@ -151,6 +151,9 @@ export interface Project {
   published?: boolean;
 }
 
+export type ArticleSummary = Omit<Article, "body">;
+export type ProjectSummary = Omit<Project, "body">;
+
 // --- Aggregated Types ---
 
 export interface ResumeData {

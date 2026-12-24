@@ -8,7 +8,6 @@ import {
   getSiteConfig,
   getEducationData,
   getAwardsData,
-  getResumeData,
 } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -43,7 +42,6 @@ export default async function ExperiencesPage() {
   const otherExperiences = await getOtherExperiencesData();
   const educationData = await getEducationData();
   const awardsData = await getAwardsData();
-  const resumeData = await getResumeData();
 
   return (
     <PageContainer>
@@ -100,7 +98,7 @@ export default async function ExperiencesPage() {
         title={siteConfig.pages?.experiences?.sections?.awards}
       />
       <Section rhythm="section" border="top">
-        <CollaboratingCTA resumeData={resumeData} />
+        <CollaboratingCTA />
       </Section>
     </PageContainer>
   );

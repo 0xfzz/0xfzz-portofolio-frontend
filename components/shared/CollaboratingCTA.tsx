@@ -4,14 +4,12 @@ import { Card } from "@/components/ui/card";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 import { DownloadCVButton } from "@/components/resume/DownloadCVButton";
-import type { ResumeData } from "@/lib/types";
 
 interface CollaboratingCTAProps {
   title?: string;
   description?: string;
   primaryActionLabel?: string;
   secondaryActionLabel?: string;
-  resumeData?: ResumeData;
 }
 
 export function CollaboratingCTA({
@@ -19,7 +17,6 @@ export function CollaboratingCTA({
   description = "I am always open to discussing architecture or potential leadership opportunities.",
   primaryActionLabel = "Download Resume",
   secondaryActionLabel = "Get in Touch",
-  resumeData,
 }: CollaboratingCTAProps) {
   return (
     <Card variant="callout" padding="lg">
@@ -33,7 +30,6 @@ export function CollaboratingCTA({
       </Stack>
       <Stack direction="wrap" justify="center" gap="sm-md" className="w-full lg:w-auto">
         <DownloadCVButton
-          data={resumeData}
           label={primaryActionLabel}
           variant="ink"
           size="lg"

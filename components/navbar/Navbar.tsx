@@ -9,7 +9,6 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Container, Stack } from "@/components/ui/layout";
-import type { ResumeData } from "@/lib/types";
 import { MobileMenu } from "./MobileMenu";
 import { Logo } from "./Logo";
 
@@ -28,10 +27,9 @@ interface NavbarProps {
     blog?: boolean;
     contact?: boolean;
   };
-  resumeData?: ResumeData;
 }
 
-export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
+export function Navbar({ navigation, visibility }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -115,7 +113,6 @@ export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
             </div>
             <div className="hidden md:block">
               <DownloadCVButton
-                data={resumeData}
                 label="Download CV"
                 variant="ink"
                 size="sm"
@@ -138,7 +135,6 @@ export function Navbar({ navigation, visibility, resumeData }: NavbarProps) {
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         navigation={activeLinks}
-        resumeData={resumeData}
       />
     </div>
   );

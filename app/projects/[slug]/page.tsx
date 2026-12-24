@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getProjects, getSiteConfig } from "@/lib/content";
+import { getProjectBySlug, getProjectSummaries, getSiteConfig } from "@/lib/content";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ProjectHeader } from "@/components/project-details/ProjectHeader";
 import { ProjectSidebar } from "@/components/project-details/ProjectSidebar";
@@ -7,8 +7,11 @@ import { ProjectContent } from "@/components/project-details/ProjectContent";
 import { Section } from "@/components/ui/layout";
 import type { Metadata } from "next";
 
+export const dynamicParams = false;
+export const dynamic = "force-static";
+
 export async function generateStaticParams() {
-  const projects = await getProjects();
+  const projects = await getProjectSummaries();
   return projects.map((project) => ({
     slug: project.slug,
   }));

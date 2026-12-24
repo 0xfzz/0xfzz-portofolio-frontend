@@ -12,7 +12,6 @@ import { ProjectContent } from "@/components/project-details/ProjectContent";
 import { ProjectSidebar } from "@/components/project-details/ProjectSidebar";
 import { Hero } from "@/components/home/Hero";
 import { Badge } from "@/components/ui/badge";
-import type { ResumeData } from "@/lib/types";
 
 vi.mock("@/components/resume/DownloadCVButton", () => ({
   DownloadCVButton: (props: { label?: string }) => <button type="button">{props.label}</button>,
@@ -276,7 +275,6 @@ describe("ProjectSidebar", () => {
 describe("Hero", () => {
   const base = {
     data: { title: "Hi There Folks", subtitle: "Backend engineer" },
-    resumeData: {} as ResumeData,
     resumeLabel: "Download Resume",
     name: "Faiz",
     images: {},

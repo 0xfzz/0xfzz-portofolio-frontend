@@ -4,10 +4,10 @@ import { BlogCard } from "./BlogCard";
 import { TagFilterGrid } from "@/components/shared/TagFilterGrid";
 import { TagFilterHeader } from "@/components/shared/TagFilterHeader";
 import { PageHeaderArt } from "@/components/layout/PageHeaderArt";
-import type { Article } from "@/lib/content";
+import type { ArticleSummary } from "@/lib/content";
 
 interface BlogListProps {
-  articles: Article[];
+  articles: ArticleSummary[];
   uniqueTags: string[];
   title?: string;
   subtitle?: string;

@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getBaseUrl } from '@/lib/utils';
-import { getProjects, getArticles, getSiteConfig } from '@/lib/content';
+import { getProjectSummaries, getArticleSummaries, getSiteConfig } from '@/lib/content';
+
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteConfig = await getSiteConfig();
@@ -38,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     // Add individual projects
-    const projects = await getProjects();
+    const projects = await getProjectSummaries();
     projects.forEach((project) => {
       routes.push({
         url: `${baseUrl}/projects/${project.slug}`,
@@ -59,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     // Add individual blog posts
-    const articles = await getArticles();
+    const articles = await getArticleSummaries();
     articles.forEach((article) => {
       routes.push({
         url: `${baseUrl}/blog/${article.slug}`,

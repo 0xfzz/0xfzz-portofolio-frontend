@@ -8,17 +8,15 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Section, Stack } from "@/components/ui/layout";
-import type { ResumeData } from "@/lib/types";
 import { Logo } from "./Logo";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   navigation: { label: string; href: string }[];
-  resumeData?: ResumeData;
 }
 
-export function MobileMenu({ isOpen, onClose, navigation, resumeData }: MobileMenuProps) {
+export function MobileMenu({ isOpen, onClose, navigation }: MobileMenuProps) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -88,7 +86,6 @@ export function MobileMenu({ isOpen, onClose, navigation, resumeData }: MobileMe
         <Stack margin="auto-top" gap="sm" padding="top-xl" border="top">
           <ThemeToggle placement="up" fullWidth className="w-full" />
           <DownloadCVButton
-            data={resumeData}
             label="Download CV"
             variant="ink"
             className="w-full"

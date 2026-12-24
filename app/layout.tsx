@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fira_Code } from "next/font/google";
+import Script from "next/script";
+import { preload } from "react-dom";
 import "./globals.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -17,7 +19,7 @@ const firaCode = Fira_Code({
   display: 'swap',
 });
 
-import { getSiteConfig, getResumeData, getContactData } from "@/lib/content";
+import { getSiteConfig, getContactData } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
@@ -69,7 +71,6 @@ export const viewport = {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
 export default async function RootLayout({
   children,
@@ -77,8 +78,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const siteConfig = await getSiteConfig();
-  const resumeData = await getResumeData();
   const contactData = await getContactData();
+
+  preload("/fonts/SymbolsNerdFont.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
 
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
@@ -91,7 +97,6 @@ export default async function RootLayout({
             title={siteConfig.metadata.title}
             navigation={siteConfig.navigation}
             visibility={siteConfig.visibility}
-            resumeData={resumeData}
           />
           {children}
           <Footer
@@ -101,7 +106,16 @@ export default async function RootLayout({
           />
         </ThemeProvider>
         <JsonLd />
-        <GoogleAnalytics gaId="G-N92LKQB8QN" />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-N92LKQB8QN"
+          strategy="lazyOnload"
+        />
+        <Script id="google-analytics-init" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-N92LKQB8QN');`}
+        </Script>
       </body>
     </html>
   );

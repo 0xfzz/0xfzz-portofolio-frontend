@@ -1,8 +1,7 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { Highlight, themes } from "prism-react-renderer";
 import { MermaidRenderer } from "./MermaidRenderer";
 import { Icon } from "./icon";
 
@@ -74,7 +73,7 @@ export function MarkdownRenderer({
         em: ({ children }) => (
           <em className="italic text-inherit">{children}</em>
         ),
-        code: ({ inline, className, children, ...props }: { inline?: boolean; className?: string; children?: React.ReactNode }) => {
+        code: ({ inline, className, children }: { inline?: boolean; className?: string; children?: React.ReactNode }) => {
           const match = /language-(\w+)/.exec(className || "");
           const language = match ? match[1] : "";
           const codeContent = String(children).replace(/\n$/, "");
@@ -97,21 +96,36 @@ export function MarkdownRenderer({
                   </div>
                 </div>
                 {match ? (
-                  <SyntaxHighlighter
-                    {...props}
-                    style={vscDarkPlus}
-                    language={language}
-                    PreTag="div"
-                    customStyle={{
-                      margin: 0,
-                      padding: "1.25rem 1.5rem",
-                      fontSize: "13px",
-                      lineHeight: "1.7",
-                      backgroundColor: "#1e1e1e",
-                    }}
-                  >
-                    {codeContent}
-                  </SyntaxHighlighter>
+                  <Highlight theme={themes.vsDark} code={codeContent} language={language}>
+                    {({ className: highlightClassName, style, tokens, getLineProps, getTokenProps }) => (
+                      <pre
+                        className={`${highlightClassName} m-0 overflow-x-auto bg-code-block`}
+                        style={{
+                          ...style,
+                          backgroundColor: "transparent",
+                          margin: 0,
+                          padding: "1.25rem 1.5rem",
+                          fontSize: "13px",
+                          lineHeight: "1.7",
+                        }}
+                      >
+                        {tokens.map((line, lineIndex) => {
+                          const lineProps = getLineProps({ line });
+                          return (
+                            <span
+                              key={lineIndex}
+                              {...lineProps}
+                              className={`${lineProps.className} block`}
+                            >
+                              {line.map((token, tokenIndex) => (
+                                <span key={tokenIndex} {...getTokenProps({ token })} />
+                              ))}
+                            </span>
+                          );
+                        })}
+                      </pre>
+                    )}
+                  </Highlight>
                 ) : (
                   <pre className="p-4 md:p-6 overflow-x-auto text-sm font-mono leading-relaxed text-code-text bg-code-block m-0">
                     {codeContent}

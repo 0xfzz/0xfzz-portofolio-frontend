@@ -1,13 +1,16 @@
 import { BlogDetailHeader } from "@/components/blog/BlogDetailHeader";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
-import { getArticleBySlug, getArticles, getSiteConfig } from "@/lib/content";
+import { getArticleBySlug, getArticleSummaries, getSiteConfig } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Section } from "@/components/ui/layout";
 import type { Metadata } from "next";
 
+export const dynamicParams = false;
+export const dynamic = "force-static";
+
 export async function generateStaticParams() {
-  const articles = await getArticles();
+  const articles = await getArticleSummaries();
   return articles.map((article) => ({
     slug: article.slug,
   }));

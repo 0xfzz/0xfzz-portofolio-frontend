@@ -4,14 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Container, Section, Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
-import { Project } from "@/lib/content";
+import type { ProjectSummary } from "@/lib/content";
 
 export function Projects({
   projects,
   title = "Featured Projects",
   subtitle,
 }: {
-  projects: Project[];
+  projects: ProjectSummary[];
   title?: string;
   subtitle?: string;
 }) {

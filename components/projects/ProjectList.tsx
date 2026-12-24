@@ -4,10 +4,10 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { TagFilterGrid } from "@/components/shared/TagFilterGrid";
 import { TagFilterHeader } from "@/components/shared/TagFilterHeader";
 import { PageHeaderArt } from "@/components/layout/PageHeaderArt";
-import { Project } from "@/lib/content";
+import type { ProjectSummary } from "@/lib/content";
 
 interface ProjectListProps {
-  projects: Project[];
+  projects: ProjectSummary[];
   uniqueTags: string[];
   title?: string;
   subtitle?: string;

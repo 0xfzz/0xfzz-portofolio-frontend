@@ -1,5 +1,5 @@
 import { ProjectList } from "@/components/projects/ProjectList";
-import { getProjects, getSiteConfig } from "@/lib/content";
+import { getProjectSummaries, getSiteConfig } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/PageContainer";
 import type { Metadata } from 'next';
@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
     notFound();
   }
 
-  const projects = await getProjects();
+  const projects = await getProjectSummaries();
 
   // Extract unique technologies and sort them
   const allTech = projects.flatMap(project => project.technologies);
