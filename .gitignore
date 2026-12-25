@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local design backup (not shipped)
 public/images/hero-landscape-color-backup.svg
+
+# local agent/tooling directories
+.artifact/
+.commandcode/

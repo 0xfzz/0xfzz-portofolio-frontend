@@ -17,6 +17,8 @@ const textVariants = cva("", {
       "meta-accent": "text-xs text-subtitle whitespace-nowrap",
       mono: "font-mono text-base md:text-lg text-foreground",
       "mono-xs": "font-mono text-xs text-meta",
+      "logo-mark": "font-mono",
+      "logo-name": "",
       "logo-sep": "text-muted-foreground/30",
     },
     tone: {
@@ -94,7 +96,18 @@ const textVariants = cva("", {
   },
 });
 
-type TextElement = "h1" | "h2" | "h3" | "h4" | "p" | "span" | "div";
+type TextElement =
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "p"
+  | "span"
+  | "div"
+  | "li"
+  | "blockquote";
 
 export interface TextProps
   extends React.HTMLAttributes<HTMLElement>,

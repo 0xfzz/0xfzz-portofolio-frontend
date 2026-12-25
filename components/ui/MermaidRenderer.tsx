@@ -76,7 +76,7 @@ export function MermaidRenderer({ chart }: MermaidRendererProps) {
                 secondaryColor: "#18181d",
                 tertiaryColor: "#111114",
                 fontSize: "14px",
-                fontFamily: "monospace",
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
               }
             : {
                 primaryColor: "#ffffff",
@@ -86,7 +86,7 @@ export function MermaidRenderer({ chart }: MermaidRendererProps) {
                 secondaryColor: "#f9f9f9",
                 tertiaryColor: "#ffffff",
                 fontSize: "14px",
-                fontFamily: "monospace",
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
               },
           securityLevel: "loose",
         });

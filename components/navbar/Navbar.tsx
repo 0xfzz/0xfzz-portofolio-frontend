@@ -76,7 +76,7 @@ export function Navbar({ navigation, visibility }: NavbarProps) {
         )}
       >
         <Container rhythm="navbar">
-          <Logo className="text-lg md:text-2xl" />
+          <Logo className="text-sm" />
 
           {/* Desktop Links */}
           <Stack direction="row" align="center" gap="lg" className="hidden md:flex">

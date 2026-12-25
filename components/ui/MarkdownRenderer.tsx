@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { Highlight, themes } from "prism-react-renderer";
 import { MermaidRenderer } from "./MermaidRenderer";
 import { Icon } from "./icon";
+import { Text } from "./typography";
 
 interface MarkdownRendererProps {
   content: string;
@@ -44,51 +45,59 @@ export function MarkdownRenderer({
         h1: ({ children }) => {
           const id = slugifyHeading(nodeToText(children));
           return (
-            <h2
+            <Text
+              as="h2"
+              variant="h1"
               id={id || undefined}
-              className="text-2xl md:text-3xl text-foreground tracking-tight leading-tight mt-8 mb-3 first:mt-0"
+              className="mt-8 mb-3 first:mt-0"
             >
               {children}
-            </h2>
+            </Text>
           );
         },
         h2: ({ children }) => {
           const id = slugifyHeading(nodeToText(children));
           return (
-            <h3
+            <Text
+              as="h3"
+              variant="h2"
               id={id || undefined}
-              className="text-xl md:text-2xl text-foreground tracking-tight mt-6 mb-3 border-t border-table-border pt-5 first:mt-0 first:pt-0 first:border-0"
+              className="mt-8 mb-3 first:mt-0"
             >
               {children}
-            </h3>
+            </Text>
           );
         },
         h3: ({ children }) => {
           const id = slugifyHeading(nodeToText(children));
           return (
-            <h4
+            <Text
+              as="h4"
+              variant="h3"
               id={id || undefined}
-              className="text-lg text-subtitle mt-5 mb-2"
+              className="mt-6 mb-2 first:mt-0"
             >
               {children}
-            </h4>
+            </Text>
           );
         },
         h4: ({ children }) => {
           const id = slugifyHeading(nodeToText(children));
           return (
-            <h5
+            <Text
+              as="h5"
+              variant="label"
               id={id || undefined}
-              className="text-base text-subtitle mt-4 mb-1.5"
+              className="mt-5 mb-2 first:mt-0"
             >
               {children}
-            </h5>
+            </Text>
           );
         },
         p: ({ children }) => (
-          <p className="text-base text-muted-foreground leading-relaxed mb-3.5 last:mb-0 text-pretty break-words">
+          <Text as="p" variant="body" className="mb-3.5 last:mb-0 text-pretty break-words">
             {children}
-          </p>
+          </Text>
         ),
         ul: ({ children }) => (
           <ul className="my-3 space-y-1.5 pl-0 list-none">
@@ -101,21 +110,25 @@ export function MarkdownRenderer({
           </ol>
         ),
         li: ({ children }) => (
-          <li className="flex items-start gap-2.5 text-base text-muted-foreground leading-relaxed">
+          <Text as="li" variant="body" className="flex items-start gap-2.5">
             <span className="mt-2 shrink-0 w-1.5 h-1.5 rounded-full bg-list-dot" />
             <span>{children}</span>
-          </li>
+          </Text>
         ),
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-quote-border pl-4 my-4 text-meta italic">
+          <Text
+            as="blockquote"
+            variant="body"
+            className="border-l-4 border-quote-border pl-4 my-4 italic"
+          >
             {children}
-          </blockquote>
+          </Text>
         ),
         hr: () => (
           <hr className="my-6 border-none border-t border-hr" />
         ),
         strong: ({ children }) => (
-          <strong className="text-foreground">{children}</strong>
+          <strong className="font-normal text-foreground">{children}</strong>
         ),
         em: ({ children }) => (
           <em className="italic text-inherit">{children}</em>
@@ -131,7 +144,7 @@ export function MarkdownRenderer({
 
           if (!inline && codeContent.includes("\n")) {
             return (
-              <div className="my-6 rounded-md overflow-hidden border border-table-border shadow-sm">
+              <div className="my-6 rounded-md overflow-hidden border border-table-border bg-code-block shadow-sm">
                 <div className="bg-window-bar px-4 py-2.5 flex items-center justify-between border-b border-window-bar-border">
                   <span className="text-xs font-mono text-window-label">
                     {language || "plaintext"}
@@ -146,14 +159,10 @@ export function MarkdownRenderer({
                   <Highlight theme={themes.vsDark} code={codeContent} language={language}>
                     {({ className: highlightClassName, style, tokens, getLineProps, getTokenProps }) => (
                       <pre
-                        className={`${highlightClassName} m-0 overflow-x-auto bg-code-block`}
+                        className={`${highlightClassName} m-0 overflow-x-auto px-6 py-5 font-mono text-sm leading-relaxed`}
                         style={{
                           ...style,
                           backgroundColor: "transparent",
-                          margin: 0,
-                          padding: "1.25rem 1.5rem",
-                          fontSize: "13px",
-                          lineHeight: "1.7",
                         }}
                       >
                         {tokens.map((line, lineIndex) => {

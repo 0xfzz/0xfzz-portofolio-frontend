@@ -2,6 +2,16 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Font tokens reference the next/font CSS variables, which live on <body>.
+ * `@theme inline` inlines the reference into the utility so it resolves on the
+ * element that actually carries --font-inter / --font-fira-code.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), "NerdFontsSymbols", system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), "NerdFontsSymbols", monospace;
+}
+
 @font-face {
   font-family: "NerdFontsSymbols";
   src: url("/fonts/SymbolsNerdFont.woff2") format("woff2");
@@ -11,8 +21,6 @@
 }
 
 @theme {
-  --font-sans: var(--font-inter), "NerdFontsSymbols", system-ui, sans-serif;
-  --font-mono: var(--font-fira-code), "NerdFontsSymbols", monospace;
   --font-nerd: "NerdFontsSymbols", monospace;
 
   --leading-display: 1.1;
@@ -165,8 +173,11 @@
 .mermaid {
   @apply flex justify-center my-10 bg-surface p-6 rounded-2xl border border-border shadow-sm overflow-x-auto transition-all hover:shadow-md;
 }
+.mermaid > div {
+  @apply flex justify-center w-full min-w-0;
+}
 .mermaid svg {
-  @apply max-w-full h-auto;
+  @apply w-full max-w-full h-auto;
 }
 
 /* Global Typography tweaks for detail pages */

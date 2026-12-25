@@ -19,13 +19,13 @@ export function Logo({ className, onClick }: LogoProps) {
       )}
     >
       <Stack as="span" direction="row" align="center" gap="sm">
-        <Text as="span" variant="mono" hover="link-color" whitespace="nowrap">
+        <Text as="span" variant="logo-mark" hover="link-color" whitespace="nowrap">
           0xfzz
         </Text>
         <Text as="span" variant="logo-sep">
           |
         </Text>
-        <Text as="span" variant="mono" hover="link-color" whitespace="nowrap">
+        <Text as="span" variant="logo-name" hover="link-color" whitespace="nowrap">
           Faiz Nurdiana
         </Text>
       </Stack>

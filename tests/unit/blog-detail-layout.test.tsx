@@ -18,14 +18,9 @@ describe("BlogDetailHeader (blog article layout contract)", () => {
     expect(root.className).not.toContain("px-4");
   });
 
-  it("keeps the back-link to /blog with a leading Nerd Font ArrowLeft icon", () => {
-    const { container } = render(<BlogDetailHeader {...HEADER_BASE} />);
-    const link = screen.getByRole("link", { name: /Back to Blog/ });
-    expect(link).toHaveAttribute("href", "/blog");
-    const caret = link.querySelector('[data-icon="ArrowLeft"]');
-    expect(caret).not.toBeNull();
-    expect(caret).toHaveClass("font-nerd", "w-4", "h-4");
-    expect(container.textContent).toContain("Back to Blog");
+  it("does not duplicate navigation with a back-link because breadcrumbs own it", () => {
+    render(<BlogDetailHeader {...HEADER_BASE} />);
+    expect(screen.queryByRole("link", { name: /Back to Blog/ })).not.toBeInTheDocument();
   });
 
   it("renders a wrapping meta row with clean text date (no decorative calendar icon)", () => {
@@ -42,9 +37,8 @@ describe("BlogDetailHeader (blog article layout contract)", () => {
 
     const root = container.firstElementChild!;
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(root.children[0].tagName).toBe("A");
-    expect(root.children[1]).toBe(h1);
-    expect(root.children[2]).toBe(metaRow);
+    expect(root.children[0]).toBe(h1);
+    expect(root.children[1]).toBe(metaRow);
   });
 
   it("pins the unified h1 scale (text-xl md:text-2xl) with text-balance and no weight bump", () => {

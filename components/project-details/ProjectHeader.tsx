@@ -1,9 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Icon } from "@/components/ui/icon";
 import { Stack } from "@/components/ui/layout";
 import { Text } from "@/components/ui/typography";
 
@@ -17,13 +14,6 @@ interface ProjectHeaderProps {
 export function ProjectHeader({ title, technologies, description, image }: ProjectHeaderProps) {
   return (
     <Stack gap="md" margin="bottom-xl">
-      <Button asChild variant="back" size="inline" className="self-start">
-        <Link href="/projects">
-          <Icon name="ArrowLeft" size="sm" motion="back" />
-          Back to Projects
-        </Link>
-      </Button>
-
       <Stack gap="sm">
         <Stack direction="wrap" gap="sm">
           {technologies
